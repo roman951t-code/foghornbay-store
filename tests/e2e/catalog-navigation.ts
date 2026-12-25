@@ -92,6 +92,7 @@ async function checkPromotions(page: Page, prefix: string, theme: string, artifa
   if (prefix) await capture(page.locator('.home-catalog'), join(artifacts, 'home-promos-' + theme + '.png'));
   await viewport.press('End');
   await promo.locator('.home-promo-controls [aria-live]').filter({hasText: /^3\D/}).waitFor();
+  await promo.locator('.home-promo').last().locator('img').evaluate((image: HTMLImageElement) => image.decode());
   await viewport.press('Home');
   await promo.locator('.home-promo-controls [aria-live]').filter({hasText: /^1\D/}).waitFor();
 }
@@ -139,6 +140,11 @@ export async function compareCatalog(page: Page, artifacts: string) {
   const first = home.locator('.department-trigger').first();
   const panel = home.locator('.department-panel');
   const trigger = home.locator('.department-catalog');
+  let homeReads = 0;
+  const watchTree = (request: import('playwright-core').Request) => {
+    if (new URL(request.url()).pathname === '/api/catalog/tree') homeReads++;
+  };
+  page.on('request', watchTree);
   const dialog = page.locator('.catalog-modal');
   const rows = dialog.locator('summary');
   for (const [locale, copy] of [['uk', uk], ['en', en]] as const) {
@@ -232,8 +238,12 @@ export async function compareCatalog(page: Page, artifacts: string) {
       await trigger.and(page.locator(':focus')).waitFor();
     }
   }
-  // A fresh document starts without the earlier successful tree response.
-  await page.reload();
+  page.off('request', watchTree);
+  assert.equal(homeReads, 0, 'Home already has the localized tree');
+  // A separate document without a home tree must still show loading and allow retry.
+  await page.setViewportSize({width: 800, height: 900});
+  await page.goto('/faq');
+  const headerTrigger = page.locator('.header-catalog');
   await page.locator('header').getByRole('button', {name: en.Auth.signin, exact: true}).waitFor();
   const release = Promise.withResolvers<void>();
   await page.route('**/api/catalog/tree?*', async route => {
@@ -242,7 +252,7 @@ export async function compareCatalog(page: Page, artifacts: string) {
   }, {times: 1});
   const loading = dialog.locator('.store-skeleton');
   try {
-    await trigger.click();
+    await headerTrigger.click();
     await loading.waitFor();
     assert.equal(await loading.getAttribute('aria-hidden'), 'true');
     assert.equal(await dialog.getByRole('status').textContent(), en.CatalogDialog.loading);
@@ -261,13 +271,13 @@ export async function compareCatalog(page: Page, artifacts: string) {
     reads++;
     return route.fulfill({json: []});
   });
-  await trigger.click();
+  await headerTrigger.click();
   await rows.first().waitFor();
   assert.equal(reads, 0);
   await page.keyboard.press('Escape');
   await page.reload();
   await page.locator('header').getByRole('button', {name: en.Auth.signin, exact: true}).waitFor();
-  await trigger.click();
+  await headerTrigger.click();
   await dialog.getByText(en.CatalogDialog.empty).waitFor();
   assert.equal(reads, 1);
   await dialog.getByRole('link', {name: en.CatalogDialog.viewAll}).click();

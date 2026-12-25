@@ -5,6 +5,8 @@ import {ChevronDown, X} from 'lucide-react';
 import {useTranslations} from 'next-intl';
 import {useCallback, useEffect, useId, useRef, useState, type ReactNode} from 'react';
 import {CatalogGroups, CategoryAction, CategoryPhoto} from './catalog-groups';
+import {rememberHomeTree} from '@/lib/catalog-cache';
+import type {StoreLocale} from '@/i18n/routing';
 import type {CatalogBranch} from '@/lib/catalog-query';
 import {CatalogDialog} from './catalog-dialog';
 import './home-catalog.css';
@@ -27,7 +29,12 @@ function DepartmentPanel({department, id, onClose}: {department: CatalogBranch; 
   </section>;
 }
 
-export function HomeCatalog({categories, children}: {categories: CatalogBranch[]; children: ReactNode}) {
+export function HomeCatalog({locale, categories, readAt, children}: {
+  locale: StoreLocale; categories: CatalogBranch[]; readAt?: number; children: ReactNode;
+}) {
+  useEffect(() => {
+    if (readAt !== undefined) rememberHomeTree(locale, categories, readAt);
+  }, [locale, categories, readAt]);
   const t = useTranslations('CatalogDialog');
   const directory = useTranslations('Directory');
   const [showDepartments, setShowDepartments] = useState(false);

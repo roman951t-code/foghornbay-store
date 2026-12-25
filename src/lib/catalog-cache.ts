@@ -6,6 +6,15 @@ import type {StoreLocale} from '@/i18n/routing';
 function catalogCache<T>(capacity: number, lifetime: number, valid: (value: T) => boolean) {
   const entries = new Map<string, {value: T; expires: number}>();
 
+  function remember(url: string, value: T, readAt: number) {
+    const expires = readAt + lifetime;
+    const now = Date.now();
+    if (readAt > now || expires <= now || (entries.get(url)?.expires ?? 0) >= expires) return;
+    entries.delete(url);
+    if (entries.size >= capacity) entries.delete(entries.keys().next().value!);
+    entries.set(url, {value, expires});
+  }
+
   async function read(url: string, signal: AbortSignal): Promise<T> {
     signal.throwIfAborted();
     const cached = entries.get(url);
@@ -23,21 +32,26 @@ function catalogCache<T>(capacity: number, lifetime: number, valid: (value: T) =
     signal.throwIfAborted();
     if (!valid(value)) throw new Error('Invalid catalog response');
 
-    entries.delete(url);
-    if (entries.size >= capacity) entries.delete(entries.keys().next().value!);
-    entries.set(url, {value, expires: Date.now() + lifetime});
+    remember(url, value, Date.now());
     return value;
   }
 
-  return {read, clear: () => entries.clear()};
+  return {read, remember, clear: () => entries.clear()};
 }
 
 const trees = catalogCache<CatalogBranch[]>(2, 60_000, Array.isArray);
 const suggestions = catalogCache<SearchSuggestions>(20, 30_000,
   data => Array.isArray(data?.products) && Array.isArray(data?.categories));
 
+const treeUrl = (locale: StoreLocale) => '/api/catalog/tree?locale=' + locale;
+
+// A restored or prefetched home page must not refresh the lifetime of an older tree.
+export function rememberHomeTree(locale: StoreLocale, value: CatalogBranch[], readAt: number) {
+  if (Number.isFinite(readAt)) trees.remember(treeUrl(locale), value, readAt);
+}
+
 export function loadCatalogTree(locale: StoreLocale, signal: AbortSignal) {
-  return trees.read('/api/catalog/tree?locale=' + locale, signal);
+  return trees.read(treeUrl(locale), signal);
 }
 
 export function loadSuggestions(locale: StoreLocale, term: string, signal: AbortSignal) {

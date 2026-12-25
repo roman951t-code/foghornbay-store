@@ -23,6 +23,7 @@
     "perf:pages": "node scripts/measure-pages.mjs",
     "perf:preview": "tsx scripts/performance-preview.ts",
     "perf:queries": "node --conditions=react-server --import tsx scripts/measure-performance.ts",
+    "check:quotas": "tsx scripts/operations/check-quotas.ts",
     "check:docs": "node scripts/check-docs.mjs",
     "diagnostics:locate": "node scripts/diagnostic-location.mjs",
     "verify": "npm run lint && npm run typecheck && npm run test:integration && npm run check:docs",

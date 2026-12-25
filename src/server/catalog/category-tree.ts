@@ -142,7 +142,7 @@ export async function getCatalogDirectory(db: Pick<PrismaClient, '$transaction'>
       select: {media: {orderBy: [{sortOrder: 'asc'}, {id: 'asc'}], take: 1, select: {url: true}}}
     });
     const defaultImage = products.find(product => product.media[0]?.url)?.media[0].url ?? null;
-    return {categories, defaultImage, hasProducts: products.length > 0};
+    return {categories, defaultImage, hasProducts: products.length > 0, readAt: Date.now()};
   }, {isolationLevel: 'RepeatableRead'});
 }
 

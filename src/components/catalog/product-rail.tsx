@@ -13,7 +13,7 @@ export function ProductRail({id, title, href, products, locale}: {
 }) {
   const t = useTranslations('ProductCard');
   return <section aria-labelledby={id} aria-roledescription={t('carousel')} className="product-rail">
-    <Carousel mode="rail" heading={<h2 id={id}>{href ? <Link href={href}>{title}</Link> : title}</h2>}>{products.map(product =>
+    <Carousel mode="rail" heading={<h2 id={id}>{href ? <Link href={href} prefetch={false}>{title}</Link> : title}</h2>}>{products.map(product =>
       <div key={product.id} className="rail-slide"><ProductCard product={cardData(product)} locale={locale} /></div>)}</Carousel>
   </section>;
 }

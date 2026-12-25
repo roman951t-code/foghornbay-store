@@ -6,6 +6,26 @@ import {useTranslations} from 'next-intl';
 import {useStoreCarousel} from './catalog/use-store-carousel';
 import {useAnimationPause} from './use-animation-pause';
 
+// The widest layout shows three promotions. Mount later photos near the visible slides.
+// Keep every heading, link and slide in the document, including before hydration.
+export function LaterPromotionPhoto({children}: {children: ReactNode}) {
+  const marker = useRef<HTMLSpanElement>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const slide = marker.current?.closest('.home-promo');
+    if (!slide) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        setReady(true);
+      }
+    }, {root: slide.closest('.carousel-viewport'), rootMargin: '0px 40%'});
+    observer.observe(slide);
+    return () => observer.disconnect();
+  }, []);
+  return ready ? children : <span hidden ref={marker} />;
+}
+
 export function HomePromotions({children}: {children: ReactNode[]}) {
   const t = useTranslations('Home');
   const card = useTranslations('ProductCard');

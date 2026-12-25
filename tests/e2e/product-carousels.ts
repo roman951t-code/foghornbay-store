@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {checkCardFonts, checkTypography} from './typography';
 import {join} from 'node:path';
 import type {Client} from 'pg';
-import type {Locator, Page} from 'playwright-core';
+import type {Locator, Page, Request} from 'playwright-core';
 import en from '../../messages/en.json';
 import uk from '../../messages/uk.json';
 import {collections} from '../../prisma/fixtures/demo/taxonomy.json';
@@ -112,6 +112,16 @@ export async function checkProductRails(page: Page, _email: string, artifacts: s
   const discount = await sql.query(`INSERT INTO "VariantMarkdown" ("variantId", "basisPoints")
     SELECT id, 2000 FROM "ProductVariant" WHERE sku = 'FB-ARS-GRA' RETURNING "variantId"`);
   assert.equal(discount.rowCount, 1);
+  await page.goto('/catalog?collection=demo-desk-essentials');
+  const direct = page.locator('main .product-grid [data-product="deskbeam"] .card-cart-action:enabled');
+  const cartShape = await direct.locator('svg').innerHTML();
+  for (const added of [true, false]) {
+    await direct.click();
+    await direct.and(page.locator('[aria-pressed=' + added + ']:enabled')).waitFor();
+    assert.equal(await direct.locator('svg').innerHTML(), cartShape);
+    await direct.hover();
+    assert.equal(await direct.locator('.card-action-caption').innerText(), added ? en.ProductCard.remove : en.ProductCard.confirm);
+  }
   const rail = listening(page);
   const card = rail.locator('[data-product="arco-studio"]');
   const cart = card.locator('.card-cart-action');
@@ -135,6 +145,8 @@ export async function checkProductRails(page: Page, _email: string, artifacts: s
   assert.ok(await caption.isHidden());
   await cart.hover();
   await caption.waitFor();
+  assert.equal(await caption.innerText(), uk.ProductCard.remove);
+  assert.equal(await cart.locator('svg').innerHTML(), cartShape);
   await page.mouse.move(1, 1);
   await caption.waitFor({state: 'hidden'});
   const wishCaption = heart.locator('.card-action-caption');
@@ -159,6 +171,8 @@ export async function checkProductRails(page: Page, _email: string, artifacts: s
       await page.locator('html.' + theme).waitFor();
       await cart.and(page.locator('[aria-pressed=true]')).waitFor();
       await heart.and(page.locator('[aria-pressed=true]')).waitFor();
+      assert.equal(await cart.locator('svg').innerHTML(), cartShape);
+      assert.equal(await caption.textContent(), copy.ProductCard.remove);
       await checkCardFonts(page, '.product-rail .product-card');
       await cart.press('Enter');
       await dialog.locator('[name=sku]').first().check();
@@ -230,6 +244,8 @@ export async function checkProductRails(page: Page, _email: string, artifacts: s
   await page.reload();
   await cart.and(page.locator('[aria-pressed=false]:enabled')).waitFor();
   await heart.and(page.locator('[aria-pressed=false]:enabled')).waitFor();
+  assert.equal(await cart.locator('svg').innerHTML(), cartShape);
+  assert.equal(await caption.textContent(), en.ProductCard.confirm);
   await sql.query('DELETE FROM "VariantMarkdown" WHERE "variantId" = $1', [discount.rows[0].variantId]);
 
   const desk = collections[0];
@@ -276,6 +292,12 @@ async function checkLoop(carousel: Locator) {
 }
 
 async function checkCarouselMotion(page: Page) {
+  const speculative: string[] = [];
+  const trackProduct = (request: Request) => {
+    const path = new URL(request.url()).pathname;
+    if (request.method() === 'GET' && path.startsWith('/p/')) speculative.push(path);
+  };
+  page.on('request', trackProduct);
   await page.emulateMedia({reducedMotion: 'no-preference'});
   try {
     await page.goto('/');
@@ -284,14 +306,26 @@ async function checkCarouselMotion(page: Page) {
     await rail.locator('.rail-heading button').first().waitFor();
     if (await rail.evaluate(node => node.getBoundingClientRect().top > innerHeight + 480)) {
       assert.equal(await photos.locator('button').count(), 0);
-      assert.ok(await photos.locator('img').count() > 1);
+      assert.ok(await photos.locator('.card-photo').count() > 1);
     }
     await rail.scrollIntoViewIfNeeded();
     await photos.locator('button').first().waitFor();
+    assert.equal(await photos.locator('img').count(), 1);
+    await photos.locator('.carousel-viewport').focus();
+    await photos.locator('.card-photo').nth(1).locator('img').waitFor({state: 'attached'});
+    const card = rail.locator('[data-product="arco-studio"]');
+    for (const link of ['.card-title a', '.card-reviews a']) {
+      await card.locator(link).hover();
+      await card.locator(link).focus();
+    }
     await checkLoop(photos);
     await checkLoop(rail.locator('.rail'));
     await rail.locator('.rail-heading [aria-live]').filter({hasText: /^1\D/}).waitFor();
-  } finally {await page.emulateMedia({reducedMotion: 'reduce'});}
+    assert.deepEqual(speculative, [], 'Product cards only navigate on activation');
+  } finally {
+    page.off('request', trackProduct);
+    await page.emulateMedia({reducedMotion: 'reduce'});
+  }
 }
 
 export async function checkTouchRail(page: Page, artifacts: string) {
@@ -322,6 +356,7 @@ export async function checkTouchRail(page: Page, artifacts: string) {
   })));
   await card.locator('.photos .carousel-controls button').last().tap();
   await card.locator('.photos [aria-live]').filter({hasText: /^2\D/}).waitFor();
+  await card.locator('.card-photo').nth(1).locator('img').evaluate((img: HTMLImageElement) => img.decode());
   await snapshot(page, rail, join(artifacts, 'product-rail-mobile.png'));
   const cart = card.locator('.card-cart-action');
   await cart.tap();

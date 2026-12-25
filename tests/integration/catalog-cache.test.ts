@@ -16,6 +16,23 @@ afterEach(() => {
 });
 
 describe('in-memory catalog lookups', () => {
+  it('reuses a fresh home tree by locale without extending a restored snapshot or replacing newer data', async () => {
+    const {loadCatalogTree, rememberHomeTree} = await import('@/lib/catalog-cache');
+    const home = [{name: 'Audio', productCount: 2, href: '/audio', children: [], products: [], image: null}];
+    const now = Date.now();
+    rememberHomeTree('uk', home, now - 50_000);
+    expect(await loadCatalogTree('uk', signal)).toBe(home);
+    await loadCatalogTree('en', signal);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(10_000);
+    rememberHomeTree('uk', home, now - 50_000);
+    expect(await loadCatalogTree('uk', signal)).toEqual([]);
+    rememberHomeTree('uk', home, now);
+    rememberHomeTree('uk', home, now + 80_000);
+    expect(await loadCatalogTree('uk', signal)).toEqual([]);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
   it('serves each tree for one minute without extending expiry on a hit', async () => {
     const {loadCatalogTree} = await import('@/lib/catalog-cache');
     await loadCatalogTree('uk', signal);
