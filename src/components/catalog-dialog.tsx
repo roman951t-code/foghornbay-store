@@ -5,6 +5,8 @@ import {ChevronDown} from 'lucide-react';
 import {useLocale, useTranslations} from 'next-intl';
 import {useEffect, useRef, useState} from 'react';
 import {Link} from '@/i18n/navigation';
+import {loadCatalogTree} from '@/lib/catalog-cache';
+import type {StoreLocale} from '@/i18n/routing';
 import type {CatalogBranch} from '@/lib/catalog-query';
 import {CatalogGroups, CategoryAction, CategoryPhoto} from './catalog-groups';
 import {ButtonIcon, Button} from './ui/button';
@@ -38,7 +40,7 @@ function Branch({node}: {node: CatalogBranch}) {
 }
 
 export function CatalogDialog({label, className, plain = false}: {label: string; className?: string; plain?: boolean}) {
-  const locale = useLocale();
+  const locale = useLocale() as StoreLocale;
   const t = useTranslations('CatalogDialog');
   const [open, setOpen] = useState(false);
   const [tree, setTree] = useState<CatalogBranch[] | null>(null);
@@ -51,9 +53,7 @@ export function CatalogDialog({label, className, plain = false}: {label: string;
     const controller = new AbortController();
     async function load() {
       try {
-        const response = await fetch('/api/catalog/tree?locale=' + locale, {signal: controller.signal, cache: 'no-store'});
-        if (!response.ok) throw new Error('Catalog unavailable');
-        const data: CatalogBranch[] = await response.json();
+        const data = await loadCatalogTree(locale, controller.signal);
         if (!controller.signal.aborted) setTree(data);
       } catch {
         if (!controller.signal.aborted) setFailed(true);

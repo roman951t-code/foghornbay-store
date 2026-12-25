@@ -52,6 +52,10 @@ export function checkoutRequest(lifetime: AbortSignal, owner: string, locale: St
     const response = await fetch(path, {method: 'POST', cache: 'no-store', signal,
       headers: {'Content-Type': 'application/json', 'X-Store-Locale': locale, 'X-Checkout-User': owner,
         ...(key && {'Idempotency-Key': key})}, body: JSON.stringify(body)});
+    // A platform refusal can be plain text. Preserve the pending attempt and its original key.
+    if (response.status === 429 && !response.headers.get('content-type')?.includes('application/json')) {
+      throw new CheckoutError('RATE_LIMITED', '', response.status, false);
+    }
     const result = await response.json();
     if (!response.ok) throw new CheckoutError(result.code, result.message, response.status,
       response.status === 409 && response.headers.get('X-Checkout-Outcome') === 'not-placed');

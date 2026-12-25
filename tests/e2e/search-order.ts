@@ -86,6 +86,7 @@ export async function checkSearchOrder(page: Page, locale: 'en' | 'uk') {
   }
   await input.fill('Slope');
   await current.waitFor();
+  assert.equal(await page.evaluate(() => window.searchProbe.requests.filter(q => q === 'Slope').length), 1);
   await input.press('ArrowDown');
   assert.equal(await current.getAttribute('aria-selected'), 'true');
   await input.press('Enter');

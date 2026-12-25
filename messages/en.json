@@ -216,6 +216,7 @@
     "changed": "Review the updated summary and total before placing your order.",
     "contactInvalid": "Check the recipient’s name (200 characters maximum) and enter a valid email or international phone number, for example +380501234567.",
     "network": "We couldn’t load the order summary. Check your connection and refresh the summary.",
+    "rateLimited": "Too many checkout requests. Wait a moment and try again.",
     "quoteTimeout": "The order summary took too long to load. Refresh it to check the current total.",
     "storage": "Enable tab storage to place an order and recover its confirmation if the connection drops.",
     "promo": "Promo code",

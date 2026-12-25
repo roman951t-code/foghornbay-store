@@ -64,6 +64,15 @@ describe('quote review and placement', () => {
       expect(init[0][0]).toMatchObject({'Idempotency-Key': attempt.key, 'X-Checkout-User': 'owner'});
     });
 
+  it('keeps the original attempt after a plain-text edge refusal', async () => {
+    const fetch = vi.fn<typeof globalThis.fetch>(async () => new Response('Rate limited', {status: 429}));
+    vi.stubGlobal('fetch', fetch);
+    await expect(checkoutRequest(new AbortController().signal, 'owner', 'en', '/api/checkout', body, attempt.key))
+      .rejects.toMatchObject({status: 429, code: 'RATE_LIMITED', notPlaced: false});
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(fetch.mock.calls[0][1]?.headers).toMatchObject({'Idempotency-Key': attempt.key});
+  });
+
   it('rejects a late quote when the active shopper changes', async () => {
     const owner = new AbortController();
     const late = Promise.withResolvers<Response>();

@@ -10,6 +10,12 @@ The [card photo](../src/components/catalog/card-photo.tsx) uses the browser's re
 
 [Category navigation](../src/server/catalog/category-tree.ts) groups published products by category, ranks localized examples and chooses a photo independently. This keeps a category's count correct when a product has several photos or none. The server rolls direct groups up into the tree. The [public home query](../src/server/content/public-content.ts) reads shared collection cards once and restores editorial order.
 
+## Reuse catalog data in a browser tab
+
+The [catalog cache](../src/lib/catalog-cache.ts) stores two public category trees for up to 60 seconds and 20 suggestion results for up to 30 seconds. Keys include the locale and normalized search text where applicable. Reuse does not extend expiry. Failed and cancelled requests can be retried immediately. The cache lives in the document and clears suggestions when the visitor clears search history. HTTP reads still use `no-store`. Purchase prices, inventory and account data stay outside this cache.
+
+Open the category dialog twice and repeat a query with the network panel open. Expect one request per successful look-up within its window. Reload for a cold comparison. The [cache tests](../tests/integration/catalog-cache.test.ts) also cover expiry and bounded eviction.
+
 ## Reproduce a measurement
 
 Use a production build, the same catalog and a fresh browser profile. Record the browser, viewport, device scale, locale and whether the server image cache is cold. Measure several visits before comparing medians. Separate mobile simulation from desktop and direct network throttling. Check the largest painted image, transferred bytes, time blocked on the main thread and layout shifts. Lab results depend on the host and are separate from real visitor data.

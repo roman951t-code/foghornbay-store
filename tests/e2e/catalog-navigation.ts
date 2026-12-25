@@ -232,6 +232,9 @@ export async function compareCatalog(page: Page, artifacts: string) {
       await trigger.and(page.locator(':focus')).waitFor();
     }
   }
+  // A fresh document starts without the earlier successful tree response.
+  await page.reload();
+  await page.locator('header').getByRole('button', {name: en.Auth.signin, exact: true}).waitFor();
   const release = Promise.withResolvers<void>();
   await page.route('**/api/catalog/tree?*', async route => {
     await release.promise;
@@ -253,9 +256,20 @@ export async function compareCatalog(page: Page, artifacts: string) {
   await dialog.getByRole('button', {name: en.CatalogDialog.retry}).click();
   await rows.first().waitFor();
   await dialog.getByRole('button', {name: en.CatalogDialog.dismiss, exact: true}).click();
-  await page.route('**/api/catalog/tree?*', route => route.fulfill({json: []}), {times: 1});
+  let reads = 0;
+  await page.route('**/api/catalog/tree?*', route => {
+    reads++;
+    return route.fulfill({json: []});
+  });
+  await trigger.click();
+  await rows.first().waitFor();
+  assert.equal(reads, 0);
+  await page.keyboard.press('Escape');
+  await page.reload();
+  await page.locator('header').getByRole('button', {name: en.Auth.signin, exact: true}).waitFor();
   await trigger.click();
   await dialog.getByText(en.CatalogDialog.empty).waitFor();
+  assert.equal(reads, 1);
   await dialog.getByRole('link', {name: en.CatalogDialog.viewAll}).click();
   await page.waitForURL('**/catalog');
 }

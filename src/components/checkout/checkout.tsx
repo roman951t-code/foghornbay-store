@@ -142,9 +142,12 @@ function AccountCheckout({owner, locale, profile: initial, countries, guestCarri
       ? t('totalChanged', {before: formatMoney(locale, previous.total), after: formatMoney(locale, next.total)}) : '';
     return [reason, amounts, t('changed')].filter(Boolean).join(' ');
   }
+  function errorMessage(error: CheckoutError) {
+    return error.status === 429 && !error.message ? t('rateLimited') : error.message;
+  }
   function report(error: unknown) {
     const timeout = error instanceof DOMException && error.name === 'TimeoutError';
-    const feedback = error instanceof CheckoutError ? error.message : t(timeout ? 'quoteTimeout' : 'network');
+    const feedback = error instanceof CheckoutError ? errorMessage(error) : t(timeout ? 'quoteTimeout' : 'network');
     if (!(error instanceof CheckoutError)) setQuote(null);
     focusRecovery.current = true;
     setMessage(feedback);
@@ -239,7 +242,7 @@ function AccountCheckout({owner, locale, profile: initial, countries, guestCarri
         setPending(null); setFields(reset); storeCheckout(owner, reset, null, detailsSaved); setQuote(null);
         throw error;
       }
-      const notice = error instanceof CheckoutError && [401,403,429].includes(error.status) ? error.message : t('recover');
+      const notice = error instanceof CheckoutError && [401,403,429].includes(error.status) ? errorMessage(error) : t('recover');
       setMessage(notice);
       toast('warning', notice, 'inline');
       if (error instanceof CheckoutError && (error.status === 401 || error.status === 403)) void refresh();
