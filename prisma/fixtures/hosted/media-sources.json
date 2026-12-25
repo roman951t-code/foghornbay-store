@@ -1,0 +1,622 @@
+{
+  "generator": "OpenAI imagegen",
+  "templates": {
+    "main": [
+      "Use case: product-mockup. Produce a single square premium ecommerce studio photograph of ",
+      ". Show the complete item clearly, centered, occupying about 80% of frame, at an appealing three-quarter angle on a warm ivory seamless background. Photorealistic industrial design, natural proportions and manufacturable details, soft indirect window light and subtle contact shadows, crisp edges and honest material detail. One product model only. No branding, logos, watermark, text overlays, grids, boxes, people or other props."
+    ],
+    "view": [
+      "A new square ecommerce product photograph. Use the supplied reference as the identity guide for this same physical model. Take a different camera angle, with a clear change in perspective. ",
+      " Seamless warm off-white studio surface, soft indirect daylight, crisp true materials and a soft contact shadow. Preserve the product's exact shape, component count, proportions, colors and textures. No people, added markings, logos, labels, text overlays, packaging, borders or collages. One photograph."
+    ]
+  },
+  "photos": {
+    "pulse-arc-detail": {
+      "reference": "/demo-catalog/pulse-arc.jpg",
+      "template": "view",
+      "subject": "Close side view of the black headphones, showing the soft ear cushion and headband joint."
+    },
+    "pebble-buds-detail": {
+      "reference": "/demo-catalog/pebble-buds.jpg",
+      "template": "view",
+      "subject": "Close-up of a white earbud with its silicone tip and speaker grille."
+    },
+    "ember-driver-detail": {
+      "reference": "/demo-catalog/ember-driver.jpg",
+      "template": "view",
+      "subject": "Angled view of the yellow cone, black rubber surround and mounting frame."
+    },
+    "pocket-play-detail": {
+      "reference": "/demo-catalog/pocket-play.jpg",
+      "template": "view",
+      "subject": "Side view across the raised white thumbstick and the yellow console shell."
+    },
+    "axis-pad-detail": {
+      "reference": "/demo-catalog/axis-pad.jpg",
+      "template": "view",
+      "subject": "Close-up of the black gamepad's thumbstick and textured grip."
+    },
+    "relay-pad-detail": {
+      "reference": "/demo-catalog/relay-pad.jpg",
+      "template": "view",
+      "subject": "Angled close view of the directional pad and left analog stick."
+    },
+    "vector-mini-detail": {
+      "reference": "/demo-catalog/vector-mini.jpg",
+      "template": "view",
+      "subject": "Low side view of the blue mouse with its patterned buttons and scroll wheel."
+    },
+    "linen-keys-detail": {
+      "reference": "/demo-catalog/linen-keys.jpg",
+      "template": "view",
+      "subject": "Low profile of the white keyboard showing the slim base and flat keycaps."
+    },
+    "fieldbook-14-detail": {
+      "reference": "/demo-catalog/fieldbook-14.jpg",
+      "template": "view",
+      "subject": "Low-angle view of the metal notebook deck, trackpad and black keyboard."
+    },
+    "forge-tower-detail": {
+      "reference": "/demo-catalog/forge-tower.jpg",
+      "template": "view",
+      "subject": "Detail of the tower's illuminated fans and liquid cooling hoses."
+    },
+    "citrine-duo-detail": {
+      "reference": "/demo-catalog/citrine-duo.jpg",
+      "template": "view",
+      "subject": "Ultra close macro of the yellow phone's corner ONLY. Fill the square frame with the TWO camera lenses, flash and the side edge. The center of the back panel must be completely outside the frame. Unmarked yellow surfaces with no logos, no lettering."
+    },
+    "coral-cam-detail": {
+      "reference": "/demo-catalog/coral-cam.jpg",
+      "template": "view",
+      "subject": "Close-up of the coral phone's rounded camera panel and textured back."
+    },
+    "prism-pro-detail": {
+      "reference": "/demo-catalog/prism-pro.jpg",
+      "template": "view",
+      "subject": "Tight macro showing ONLY the blue top corner with its raised camera lenses. Lower half of phone completely outside the frame. Eliminate ALL branding and lettering."
+    },
+    "tempo-square-detail": {
+      "reference": "/demo-catalog/tempo-square.jpg",
+      "template": "view",
+      "subject": "Side view showing the watch crown and the dark strap attachment."
+    },
+    "canvas-eight-detail": {
+      "reference": "/demo-catalog/canvas-eight.jpg",
+      "template": "view",
+      "subject": "Low-angle view of the black tablet bezel and colorful screen tiles."
+    },
+    "folio-dock-detail": {
+      "reference": "/demo-catalog/folio-dock.jpg",
+      "template": "view",
+      "subject": "Side view of the folio hinge and keyboard supporting the tablet."
+    },
+    "mint-instant-detail": {
+      "reference": "/demo-catalog/mint-instant.jpg",
+      "template": "view",
+      "subject": "Extreme macro of the round lens barrel of the pale green instant camera. Tight framing around the lens, exclude top and upper corner of body from the shot. NO visible writing or lettering of any kind on the mint green plastic."
+    },
+    "finder-mirror-detail": {
+      "reference": "/demo-catalog/finder-mirror.jpg",
+      "template": "view",
+      "subject": "Close-up of the camera's rear viewfinder and control dial."
+    },
+    "travel-duo-detail": {
+      "reference": "/demo-catalog/travel-duo.jpg",
+      "template": "view",
+      "subject": "A tight macro studio detail photograph of ONLY the two European metal pins emerging from the blank end face of this same white wall adapter. Crop out the rest of the charger and cables. The white plastic is entirely blank. Zero writing, logos, marks or labels."
+    },
+    "lounge-screen-detail": {
+      "reference": "/demo-catalog/lounge-screen.jpg",
+      "template": "view",
+      "subject": "Detail of the television's narrow black bezel and tabletop foot."
+    },
+    "lark-clip-detail": {
+      "reference": "/demo-catalog/lark-clip.jpg",
+      "template": "view",
+      "subject": "Side profile of one microphone transmitter showing the clip and foam windscreen."
+    },
+    "rill-podcast-detail": {
+      "reference": "/demo-catalog/rill-podcast.jpg",
+      "template": "view",
+      "subject": "Close-up of the silver microphone's mesh and side pivot."
+    },
+    "reed-pocket-detail": {
+      "reference": "/demo-catalog/reed-pocket.jpg",
+      "template": "view",
+      "subject": "Detail of the radio's round tuner and dark fabric grille."
+    },
+    "switchline-65-detail": {
+      "reference": "/demo-catalog/switchline-65.jpg",
+      "template": "view",
+      "subject": "Side view of the orange escape key beside cream and slate keycaps."
+    },
+    "framecam-1080-detail": {
+      "reference": "/demo-catalog/framecam-1080.jpg",
+      "template": "view",
+      "subject": "Close-up of the glass lens and sliding privacy cover."
+    },
+    "dockline-seven-detail": {
+      "reference": "/demo-catalog/dockline-seven.jpg",
+      "template": "view",
+      "subject": "Close-up of the metal hub edge with HDMI and blue USB ports."
+    },
+    "grain-drive-detail": {
+      "reference": "/demo-catalog/grain-drive.jpg",
+      "template": "view",
+      "subject": "Detail of the USB-C socket recessed into the orange bumper."
+    },
+    "deskbeam-detail": {
+      "reference": "/demo-catalog/deskbeam.jpg",
+      "template": "view",
+      "subject": "Rear view showing the curved mounting clip on the monitor bar."
+    },
+    "paperleaf-detail": {
+      "reference": "/demo-catalog/paperleaf.jpg",
+      "template": "view",
+      "subject": "Detail of the matte e-reader screen and textured bezel."
+    },
+    "slate-pen-detail": {
+      "reference": "/demo-catalog/slate-pen.jpg",
+      "template": "view",
+      "subject": "Close-up of the stylus's fine grey tip and white tapered barrel."
+    },
+    "kiln-65-detail": {
+      "reference": "/demo-catalog/kiln-65.jpg",
+      "template": "view",
+      "subject": "Straight-on view of the two USB-C outlets on the ivory charger."
+    },
+    "reserve-10-detail": {
+      "reference": "/demo-catalog/reserve-10.jpg",
+      "template": "view",
+      "subject": "Detail of the navy power bank's USB-C port and four charge indicators."
+    },
+    "loop-braid-detail": {
+      "reference": "/demo-catalog/loop-braid.jpg",
+      "prompt": "Create one square second ecommerce photograph of the exact same dark woven USB-C cable shown in the reference. Macrophotograph from slightly above of ONE satin gray USB-C plug and its black strain relief transitioning into the braided cable on a warm off-white studio backdrop. Focus on the connector opening and the intricate weave, natural contact shadow, subtle out-of-focus remainder. The cable runs out of the frame. Keep original proportions, metal colors, textures and construction. No people, text, watermarks or other objects."
+    },
+    "steadypod-detail": {
+      "reference": "/demo-catalog/steadypod.jpg",
+      "template": "view",
+      "subject": "Close-up of the ball head, mounting screw and side locking knob."
+    },
+    "glow-panel-detail": {
+      "reference": "/demo-catalog/glow-panel.jpg",
+      "template": "view",
+      "subject": "Side view of the amber control dial and ventilation slots."
+    },
+    "snap-reader-detail": {
+      "reference": "/demo-catalog/snap-reader.jpg",
+      "template": "view",
+      "subject": "Close view of the two card slots in the teal reader."
+    },
+    "orbit-pad-detail": {
+      "reference": "/demo-catalog/orbit-pad.jpg",
+      "template": "view",
+      "subject": "Detail of the charging pad's woven surface, rim and indicator."
+    },
+    "nocturne-lamp-detail": {
+      "reference": "/demo-catalog/nocturne-lamp.jpg",
+      "template": "view",
+      "subject": "Close-up of the green lamp shade and adjustable metal hinge."
+    },
+    "tick-display-detail": {
+      "reference": "/demo-catalog/tick-display.jpg",
+      "template": "view",
+      "subject": "Side detail of the rounded maple case and amber clock digits."
+    },
+    "hush-fold": {
+      "template": "main",
+      "subject": "matte almond ivory wireless over-ear headphones with folded pivoting cups, a soft taupe inner headband and a single fine brass trim ring around each oval shell"
+    },
+    "tide-fins": {
+      "template": "main",
+      "subject": "two navy blue in-ear wireless sports earbuds with small flexible cyan ear fins, silicone tips and a matching open oval charging case, buds beside case"
+    },
+    "dot-ceramic": {
+      "template": "main",
+      "subject": "pair of small glossy cream stemless wireless earbuds with circular bronze touch discs resting together in a shallow round open charging case"
+    },
+    "port-ribbon": {
+      "template": "main",
+      "subject": "a horizontal rectangular Bluetooth speaker with a dark forest green fabric front, recycled charcoal rubber base and a short leather carry tab on its right side"
+    },
+    "halo-talk": {
+      "template": "main",
+      "subject": "a short cream desktop USB conference microphone with an all-round perforated grille on a round base and a copper mute button on the top"
+    },
+    "marina-fm": {
+      "template": "main",
+      "subject": "a retro ocean blue portable FM radio with a silver analog tuning scale, two black knobs, speaker grille and a hinged top carrying handle"
+    },
+    "willow-fm": {
+      "template": "main",
+      "subject": "a slim vertical olive and cream pocket FM radio with a ribbed thumb dial, round grille and thin dark wrist cord"
+    },
+    "drift-compact": {
+      "template": "main",
+      "subject": "a compact low-profile Bluetooth keyboard without a number pad, rounded matte pale blue keycaps, dark blue spacebar, aluminum rim"
+    },
+    "marble-track": {
+      "template": "main",
+      "subject": "an ergonomic Bluetooth trackball mouse with a large crimson thumb ball in a sculpted stone gray matte shell, angled split buttons and a scroll wheel"
+    },
+    "quay-cube": {
+      "template": "main",
+      "subject": "one compact square desktop mini computer, brushed dark silver aluminum, two front USB ports, round black power button, charcoal ribbed ventilation around the base"
+    },
+    "kitebook-14": {
+      "template": "main",
+      "subject": "a slim dark blue 14 inch laptop open on the desk, black keyboard, touchpad and matte display with a simple abstract amber and indigo wallpaper"
+    },
+    "span-station": {
+      "template": "main",
+      "subject": "a charcoal vertical USB-C desktop docking station on a matching thin pedestal, with card slots and USB ports along the narrow leading edge, rear HDMI"
+    },
+    "creek-hub": {
+      "template": "main",
+      "subject": "a compact low-profile ivory USB-C multiport hub with a detachable cable, HDMI socket, two USB ports, SD slot and cork top panel"
+    },
+    "pico-arcade": {
+      "template": "main",
+      "subject": "a horizontal pocket game console with a muted purple shell, central blank dark screen, black D-pad, two recessed sticks, four apricot circular buttons"
+    },
+    "terra-play": {
+      "template": "main",
+      "subject": "a small vertical retro gaming handheld, cream shell with charcoal screen at top and a dark cross pad and two burgundy buttons below"
+    },
+    "summit-grip": {
+      "template": "main",
+      "subject": "a midnight-blue wireless gamepad with two symmetrical analog sticks, textured handles, amber triggers and four unmarked face buttons"
+    },
+    "sprig-mini": {
+      "template": "main",
+      "subject": "one light sage green compact smartphone shown back up, satin finish, two separate dark circular cameras vertically aligned at upper left, small flash"
+    },
+    "atlas-slate": {
+      "template": "main",
+      "subject": "a compact eight-inch landscape tablet, brushed silver body, thin charcoal bezel displaying an abstract aerial dune wallpaper, rounded corners"
+    },
+    "sprout-tab": {
+      "template": "main",
+      "subject": "an eight-inch portrait tablet protected by a thick orange bumper with rounded reinforced corners, screen showing a playful mountain landscape illustration"
+    },
+    "snow-page": {
+      "template": "main",
+      "subject": "an ivory six-inch e-ink reader with a broad right grip, two oval page buttons and black-and-white ink drawing of a snowy cabin on the display"
+    },
+    "ink-sleeve": {
+      "template": "main",
+      "subject": "a dark navy six-inch e-reader in a matching open textile folio, monochrome outline of a sailboat on its screen"
+    },
+    "luna-round": {
+      "template": "main",
+      "subject": "a round brushed silver smartwatch standing up with a sage silicone strap and a dark analog face with fine white ticks and a thin orange second hand"
+    },
+    "stripe-fit": {
+      "template": "main",
+      "subject": "a slim black fitness band with a narrow glossy capsule display showing three colored activity arcs, mustard yellow perforated sport strap"
+    },
+    "charcoal-pencil": {
+      "template": "main",
+      "subject": "a long hexagonal dark graphite active tablet pen with one apricot side switch, slightly darker replaceable nib, lying diagonally"
+    },
+    "trail-cell": {
+      "template": "main",
+      "subject": "a rugged olive green portable battery with a single orange fabric loop, USB-C port, four tiny LED indicators and protective ribbed edges"
+    },
+    "chalk-cell": {
+      "template": "main",
+      "subject": "a slim flat rectangular white pocket power bank with a short built-in pale gray USB-C charging lead, LED indicators and gently rounded corners"
+    },
+    "split-plug": {
+      "template": "main",
+      "subject": "a deep navy compact GaN wall adapter with two round European pins and two stacked USB-C ports on its orange front panel"
+    },
+    "dash-weave": {
+      "template": "main",
+      "subject": "an emerald green braided USB-C to USB-C charging cable loosely coiled with two silver connector ends and a small matching tie"
+    },
+    "rise-stand": {
+      "template": "main",
+      "subject": "a slim black desktop wireless charging stand, angled circular charging surface on a silver stem rising from a black oval base, empty"
+    },
+    "orbit-snap": {
+      "template": "main",
+      "subject": "an unbranded pastel blue instant film camera with white circular lens barrel, small flash and a red round shutter button on the front"
+    },
+    "trail-tripod": {
+      "template": "main",
+      "subject": "a folded-height tabletop travel tripod standing on three splayed dark green telescoping legs with black twist collars, silver ball head and small threaded mounting screw"
+    },
+    "grip-pod": {
+      "template": "main",
+      "subject": "a small flexible camera tripod with three bendable black ribbed legs, teal rubber feet and a compact threaded ball mount, one leg curved"
+    },
+    "sun-tile": {
+      "template": "main",
+      "subject": "a square on-camera LED light with an ivory casing, matte diffuser front, turquoise side dimmer wheel, black shoe mount"
+    },
+    "line-light": {
+      "template": "main",
+      "subject": "a long slim rectangular portable camera light panel, dark frame with frosted white face, twin black controls at the short edge, cold shoe foot below"
+    },
+    "pine-time": {
+      "template": "main",
+      "subject": "a compact forest green rectangular digital alarm clock with a deep black display, simple white digits 06:45 and a long cream top button"
+    },
+    "ring-time": {
+      "template": "main",
+      "subject": "a round white digital desk clock with an inset dark display showing amber digits 08:20, on a short brushed metal stand"
+    },
+    "arch-task": {
+      "template": "main",
+      "subject": "a tall elegant terracotta metal desk lamp with a curved neck, domed shade and small brass knob on its round base"
+    },
+    "pocket-vault": {
+      "template": "main",
+      "subject": "a small cobalt-blue portable SSD with a diagonal ribbed metal face and a recessed USB-C socket, shown alone"
+    },
+    "slim-vault": {
+      "template": "main",
+      "subject": "a flat, credit-card-sized silver portable solid state drive with rounded corners and a black stripe across one end, USB-C socket"
+    },
+    "silver-slot": {
+      "template": "main",
+      "subject": "a rectangular brushed aluminum memory card reader with an integrated USB-C connector and two separate slots for SD and microSD cards"
+    },
+    "twin-stream": {
+      "template": "main",
+      "subject": "a compact cream USB webcam with a large round glass lens set into a black circle, on an ivory hinged spring clip for monitors"
+    },
+    "screen-arc": {
+      "template": "main",
+      "subject": "a thin black widescreen 43 inch television on two small splayed legs, showing a panoramic misty green alpine landscape, isolated with both feet visible"
+    },
+    "hush-fold-detail": {
+      "reference": "/hosted-catalog/hush-fold.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Padded headband and pivoting ear cup hinge."
+    },
+    "tide-fins-detail": {
+      "reference": "/hosted-catalog/tide-fins.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Close detail of a single ear fin and silicone tip."
+    },
+    "dot-ceramic-detail": {
+      "reference": "/hosted-catalog/dot-ceramic.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Bronze touch surface and the curved case lip."
+    },
+    "port-ribbon-detail": {
+      "reference": "/hosted-catalog/port-ribbon.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Detail of the leather tab and woven grille."
+    },
+    "halo-talk-detail": {
+      "reference": "/hosted-catalog/halo-talk.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Copper mute button and tiny grille perforations."
+    },
+    "marina-fm-detail": {
+      "reference": "/hosted-catalog/marina-fm.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Close view of a tuning knob and silver analog scale."
+    },
+    "willow-fm-detail": {
+      "reference": "/hosted-catalog/willow-fm.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Ribbed side dial and wrist cord attachment."
+    },
+    "drift-compact-detail": {
+      "reference": "/hosted-catalog/drift-compact.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Low side view of the pale keys and dark blue spacebar."
+    },
+    "marble-track-detail": {
+      "reference": "/hosted-catalog/marble-track.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Red thumb ball in its sculpted recess."
+    },
+    "quay-cube-detail": {
+      "reference": "/hosted-catalog/quay-cube.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Front USB ports and perforated lower rim."
+    },
+    "kitebook-14-detail": {
+      "reference": "/hosted-catalog/kitebook-14.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Profile of the display hinge and dark blue keyboard deck."
+    },
+    "span-station-detail": {
+      "reference": "/hosted-catalog/span-station.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Card slots and front USB ports."
+    },
+    "creek-hub-detail": {
+      "reference": "/hosted-catalog/creek-hub.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Cork texture and the edge of the connector panel."
+    },
+    "pico-arcade-detail": {
+      "reference": "/hosted-catalog/pico-arcade.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Apricot face buttons and recessed thumbstick."
+    },
+    "terra-play-detail": {
+      "reference": "/hosted-catalog/terra-play.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Burgundy buttons and cross pad below the screen."
+    },
+    "summit-grip-detail": {
+      "reference": "/hosted-catalog/summit-grip.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Top view across the amber triggers and grip ridges."
+    },
+    "sprig-mini-detail": {
+      "reference": "/hosted-catalog/sprig-mini.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Side angle of the two camera rings and satin rim."
+    },
+    "atlas-slate-detail": {
+      "reference": "/hosted-catalog/atlas-slate.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Narrow display bezel and brushed silver edge."
+    },
+    "sprout-tab-detail": {
+      "reference": "/hosted-catalog/sprout-tab.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Reinforced bumper wrapping around a corner of the tablet."
+    },
+    "snow-page-detail": {
+      "reference": "/hosted-catalog/snow-page.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Two page buttons along the ivory grip."
+    },
+    "ink-sleeve-detail": {
+      "reference": "/hosted-catalog/ink-sleeve.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Close view of the fabric folio spine and slim reader."
+    },
+    "luna-round-detail": {
+      "reference": "/hosted-catalog/luna-round.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Round silver crown and strap pins."
+    },
+    "stripe-fit-detail": {
+      "reference": "/hosted-catalog/stripe-fit.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Strap perforations and the slim screen edge."
+    },
+    "charcoal-pencil-detail": {
+      "reference": "/hosted-catalog/charcoal-pencil.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Pencil nib and hexagonal barrel."
+    },
+    "trail-cell-detail": {
+      "reference": "/hosted-catalog/trail-cell.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Orange strap anchored to the ribbed body."
+    },
+    "chalk-cell-detail": {
+      "reference": "/hosted-catalog/chalk-cell.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Close detail of the built-in USB-C lead."
+    },
+    "split-plug-detail": {
+      "reference": "/hosted-catalog/split-plug.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Face-on view of the orange dual USB-C panel."
+    },
+    "dash-weave-detail": {
+      "reference": "/hosted-catalog/dash-weave.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Close-up of one silver plug and green woven jacket."
+    },
+    "rise-stand-detail": {
+      "reference": "/hosted-catalog/rise-stand.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Side view of the angled pad and its support."
+    },
+    "orbit-snap-detail": {
+      "reference": "/hosted-catalog/orbit-snap.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Close view of the shutter button beside the lens."
+    },
+    "trail-tripod-detail": {
+      "reference": "/hosted-catalog/trail-tripod.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Close view of the leg locking collars and joints."
+    },
+    "grip-pod-detail": {
+      "reference": "/hosted-catalog/grip-pod.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Detail of one curved ribbed leg and a rubber foot."
+    },
+    "sun-tile-detail": {
+      "reference": "/hosted-catalog/sun-tile.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Turquoise dimmer and white diffuser edge."
+    },
+    "line-light-detail": {
+      "reference": "/hosted-catalog/line-light.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Angled view of the two controls on the short edge."
+    },
+    "pine-time-detail": {
+      "reference": "/hosted-catalog/pine-time.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Close view of the top button and display rim."
+    },
+    "ring-time-detail": {
+      "reference": "/hosted-catalog/ring-time.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Side profile of the metal stand and the white housing."
+    },
+    "arch-task-detail": {
+      "reference": "/hosted-catalog/arch-task.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Brass knob and terracotta circular base."
+    },
+    "pocket-vault-detail": {
+      "reference": "/hosted-catalog/pocket-vault.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Detail of the USB-C socket and ribbed aluminum."
+    },
+    "slim-vault-detail": {
+      "reference": "/hosted-catalog/slim-vault.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Thin edge of the case and black end strip."
+    },
+    "silver-slot-detail": {
+      "reference": "/hosted-catalog/silver-slot.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Close view along the two card slots."
+    },
+    "twin-stream-detail": {
+      "reference": "/hosted-catalog/twin-stream.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Glass lens ring and monitor clip hinge."
+    },
+    "screen-arc-detail": {
+      "reference": "/hosted-catalog/screen-arc.jpg",
+      "template": "view",
+      "subject": "Produce a studio macro close-up. Low angle of the narrow black lower bezel and one splayed foot."
+    },
+    "hush-fold-side": {
+      "reference": "/hosted-catalog/hush-fold.jpg",
+      "template": "view",
+      "subject": "A full side profile of the headphones with the headband extended against a pale studio backdrop."
+    },
+    "span-station-side": {
+      "reference": "/hosted-catalog/span-station.jpg",
+      "template": "view",
+      "subject": "An oblique rear view of the standing dock showing the HDMI and USB connectors on the back."
+    },
+    "terra-play-side": {
+      "reference": "/hosted-catalog/terra-play.jpg",
+      "template": "view",
+      "subject": "A very low profile towards the bottom edge of the cream handheld console, revealing the thickness and raised controls."
+    },
+    "luna-round-side": {
+      "reference": "/hosted-catalog/luna-round.jpg",
+      "template": "view",
+      "subject": "Overhead full view of the round watch laid flat with the sage strap unbuckled and extended."
+    },
+    "luna-round-back": {
+      "reference": "/hosted-catalog/luna-round.jpg",
+      "template": "view",
+      "subject": "Rear three-quarter view of the watch showcasing the circular sensor window on the back."
+    },
+    "trail-tripod-side": {
+      "reference": "/hosted-catalog/trail-tripod.jpg",
+      "template": "view",
+      "subject": "Side profile of the complete tripod with all three green legs folded together for storage."
+    },
+    "trail-tripod-back": {
+      "reference": "/hosted-catalog/trail-tripod.jpg",
+      "template": "view",
+      "subject": "Detailed close-up of the silver ball head and its mounting screw viewed from above."
+    }
+  }
+}

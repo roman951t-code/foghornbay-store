@@ -1,0 +1,40 @@
+.review-panel {min-width: 0; padding: clamp(.75rem, 2vw, 1.25rem); border: 1px solid var(--border); border-radius: .5rem; background: var(--surface); overflow-wrap: anywhere;}
+.review-heading, .review-actions, .review-meta, .review-meta > span {display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem;}
+.review-heading, .review-meta {justify-content: space-between;}
+.review-actions {justify-content: end;}
+.review-meta {font-size: max(var(--text-xs), .9rem);}
+.review-meta time, .review-feedback {color: var(--muted-foreground);}
+.review-content .review-meta > span {gap: .75rem; font-size: 1rem;}
+.review-content dl {
+  margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1.25rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem;
+}
+.review-content dt {display: flex; align-items: center; gap: .5rem; font-weight: 600;}
+.review-content dt svg {flex: none; width: 1.25rem; height: 1.25rem; color: var(--review-comment);}
+.review-content [data-section="advantages"] svg {color: var(--review-positive);}
+.review-content [data-section="disadvantages"] svg {color: var(--review-negative);}
+.review-content dd {
+  margin-block-start: .25rem; margin-inline-start: 1.75rem; max-width: 80ch;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.review-form {display: grid; gap: .85rem;}
+.review-field {display: grid; gap: .25rem; font-size: .95rem; font-weight: 600;}
+.review-field textarea {font-size: var(--store-input-size, inherit); min-width: 0; width: 100%; padding: .55rem; border: 1px solid var(--control-border); border-radius: .3rem; background: var(--surface); color: var(--foreground); font-weight: 500;}
+.review-rating {display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; border: 1px solid var(--border); padding: .5rem .8rem; border-radius: .4rem;}
+.review-rating select {border-bottom: 1px solid var(--field-line); min-height: 2.75rem; margin-inline-start: .5rem; background: var(--surface);}
+.review-form .review-actions > button:only-child {width: 100%;}
+/* Keep actions together even when a status message appears after editing. */
+:is(.review-heading, .review-content):has(> .review-tools) {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem;
+}
+:is(.review-heading, .review-content):has(> .review-tools) > :first-child {grid-row: span 2;}
+.review-tools {display: contents;}
+.review-tools .review-feedback, .review-content > dl {grid-column: 1 / -1; order: 1;}
+.review-icon-wrap {position: relative; display: inline-flex; grid-column: 2;}
+.review-icon-wrap .store-button {background: transparent; border: 0; color: var(--review-tool-ink);}
+.review-icon-wrap .store-button:is(:hover, :focus-visible) {background: var(--review-tool-hover); color: var(--review-tool-active);}
+.review-tip {
+  position: absolute; z-index: 10; inset-inline-end: 100%; top: 50%; transform: translateY(-50%);
+  width: max-content; padding-inline-end: .375rem; font-size: var(--text-sm); white-space: nowrap;
+}
+.review-tip > span {display: block; padding: .3rem .65rem; border-radius: .35rem; color: var(--background); background: var(--foreground);}

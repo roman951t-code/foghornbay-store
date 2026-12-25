@@ -1,0 +1,741 @@
+{
+  "categories": {
+    "electronics": {
+      "slug": "electronics",
+      "name": "Electronics"
+    },
+    "audio": {
+      "slug": "audio",
+      "name": "Audio"
+    },
+    "listening": {
+      "slug": "personal-audio",
+      "name": "Personal audio"
+    },
+    "headphones": {
+      "slug": "headphones",
+      "name": "Headphones"
+    },
+    "earbuds": {
+      "slug": "earbuds",
+      "name": "Earbuds"
+    },
+    "speakers": {
+      "slug": "speakers",
+      "name": "Speakers and drivers"
+    },
+    "microphones": {
+      "slug": "microphones",
+      "name": "Microphones"
+    },
+    "radios": {
+      "slug": "radios",
+      "name": "Portable radios"
+    },
+    "computing": {
+      "slug": "computing",
+      "name": "Computing"
+    },
+    "input": {
+      "slug": "input-devices",
+      "name": "Input devices"
+    },
+    "keyboards": {
+      "slug": "keyboards",
+      "name": "Keyboards"
+    },
+    "mice": {
+      "slug": "mice",
+      "name": "Mice"
+    },
+    "computers": {
+      "slug": "computers",
+      "name": "Computers"
+    },
+    "connectivity": {
+      "slug": "hubs-and-storage",
+      "name": "USB hubs"
+    },
+    "gaming": {
+      "slug": "gaming",
+      "name": "Gaming"
+    },
+    "handhelds": {
+      "slug": "handhelds",
+      "name": "Handheld consoles"
+    },
+    "controllers": {
+      "slug": "controllers",
+      "name": "Game controllers"
+    },
+    "mobile": {
+      "slug": "mobile",
+      "name": "Mobile devices"
+    },
+    "phones": {
+      "slug": "phones",
+      "name": "Smartphones"
+    },
+    "tablets": {
+      "slug": "tablets",
+      "name": "Tablets"
+    },
+    "readers": {
+      "slug": "e-readers",
+      "name": "E-readers"
+    },
+    "wearables": {
+      "slug": "wearables",
+      "name": "Watches and wearables"
+    },
+    "tablet-accessories": {
+      "slug": "tablet-accessories",
+      "name": "Tablet accessories"
+    },
+    "power": {
+      "slug": "charging",
+      "name": "Charging and cables"
+    },
+    "imaging": {
+      "slug": "photo-and-video",
+      "name": "Photo and video"
+    },
+    "cameras": {
+      "slug": "cameras",
+      "name": "Cameras"
+    },
+    "camera-tools": {
+      "slug": "accessories",
+      "name": "Camera accessories"
+    },
+    "home": {
+      "slug": "home-and-desk",
+      "name": "Home and desk"
+    },
+    "displays": {
+      "slug": "displays",
+      "name": "Home displays"
+    },
+    "lighting": {
+      "slug": "lighting",
+      "name": "Desk lighting"
+    },
+    "clocks": {
+      "slug": "clocks",
+      "name": "Desk clocks"
+    },
+    "charging": {
+      "slug": "chargers",
+      "name": "Chargers"
+    },
+    "wall-chargers": {
+      "slug": "wall-chargers",
+      "name": "Wall chargers"
+    },
+    "power-banks": {
+      "slug": "power-banks",
+      "name": "Power banks"
+    },
+    "storage-devices": {
+      "slug": "data-storage",
+      "name": "Data storage"
+    },
+    "external-ssds": {
+      "slug": "external-ssds",
+      "name": "External SSDs"
+    },
+    "card-readers": {
+      "slug": "card-readers",
+      "name": "Card readers"
+    },
+    "streaming": {
+      "slug": "streaming",
+      "name": "Streaming"
+    },
+    "webcams": {
+      "slug": "webcams",
+      "name": "Webcams"
+    },
+    "video-lights": {
+      "slug": "video-lighting",
+      "name": "Video lighting"
+    }
+  },
+  "attributes": {
+    "band": {
+      "name": "Strap length",
+      "values": {
+        "long": "Long",
+        "short": "Short"
+      }
+    },
+    "capacity": {
+      "name": "Battery capacity",
+      "values": {
+        "10000-mah": "10000 mAh"
+      }
+    },
+    "connection": {
+      "name": "Connection",
+      "values": {
+        "audio-jack": "3.5 mm jack",
+        "bluetooth": "Bluetooth",
+        "speaker-terminals": "Speaker terminals",
+        "usb-c": "USB-C",
+        "usb-receiver": "USB receiver",
+        "wi-fi": "Wi-Fi",
+        "wireless-charging": "Wireless charging"
+      }
+    },
+    "display": {
+      "name": "Screen diagonal",
+      "values": {
+        "14-in": "14 in",
+        "43-in": "43 in",
+        "5-5-in": "5.5 in",
+        "6-1-in": "6.1 in",
+        "6-5-in": "6.5 in",
+        "6-7-in": "6.7 in",
+        "6-in": "6 in",
+        "8-in": "8 in"
+      }
+    },
+    "driver": {
+      "name": "Driver diameter",
+      "values": {
+        "10-mm": "10 mm",
+        "100-mm": "100 mm",
+        "40-mm": "40 mm",
+        "50-mm": "50 mm"
+      }
+    },
+    "finish": {
+      "name": "Finish",
+      "values": {
+        "black": "Black",
+        "blue": "Blue",
+        "cream": "Cream",
+        "graphite": "Graphite",
+        "gray": "Gray",
+        "ivory": "Ivory",
+        "lime": "Lime",
+        "navy": "Navy",
+        "red": "Red",
+        "sage": "Sage",
+        "sand": "Sand",
+        "silver": "Silver",
+        "white": "White",
+        "yellow": "Yellow"
+      }
+    },
+    "fit": {
+      "name": "Tablet fit",
+      "values": {
+        "10-in": "10 in",
+        "11-in": "11 in"
+      }
+    },
+    "format": {
+      "name": "Form factor",
+      "values": {
+        "active-stylus": "Active stylus",
+        "braided-cable": "Braided cable",
+        "card-reader": "Card reader",
+        "desk-lamp": "Desk lamp",
+        "gamepad": "Gamepad",
+        "instant-film": "Mini instant film",
+        "keyboard-folio": "Keyboard folio",
+        "led-panel": "LED panel",
+        "mirrorless": "Mirrorless",
+        "monitor-bar": "Monitor light bar",
+        "portable": "Portable",
+        "tabletop": "Tabletop",
+        "tripod": "Tripod",
+        "webcam": "Webcam"
+      }
+    },
+    "interface": {
+      "name": "Interface or mount",
+      "values": {
+        "cold-shoe": "Cold shoe",
+        "hdmi-usb-sd": "HDMI, USB and SD",
+        "instant-film": "Mini instant film",
+        "quarter-inch": "1/4-inch screw",
+        "sd-card": "SD card",
+        "sd-microsd": "SD and microSD",
+        "usb-3-2": "USB 3.2"
+      }
+    },
+    "kit": {
+      "name": "Kit",
+      "values": {
+        "body": "Body only",
+        "standard-lens": "With standard lens"
+      }
+    },
+    "layout": {
+      "name": "Keyboard layout",
+      "values": {
+        "65-percent": "65%",
+        "compact": "Compact"
+      }
+    },
+    "length": {
+      "name": "Cable length",
+      "values": {
+        "1-m": "1 m",
+        "2-m": "2 m"
+      }
+    },
+    "light": {
+      "name": "Light color",
+      "values": {
+        "adjustable-white": "Tunable white",
+        "warm-white": "Warm white"
+      }
+    },
+    "memory": {
+      "name": "Memory",
+      "values": {
+        "16-gb": "16 GB",
+        "32-gb": "32 GB"
+      }
+    },
+    "output": {
+      "name": "Rated power",
+      "values": {
+        "15-w": "15 W",
+        "20-w": "20 W",
+        "45-w": "45 W",
+        "60-w": "60 W",
+        "65-w": "65 W"
+      }
+    },
+    "pack": {
+      "name": "Pack size",
+      "values": {
+        "pair": "Pair",
+        "single": "Single unit"
+      }
+    },
+    "pickup": {
+      "name": "Pickup pattern",
+      "values": {
+        "cardioid": "Cardioid",
+        "omnidirectional": "Omnidirectional"
+      }
+    },
+    "power": {
+      "name": "Power source",
+      "values": {
+        "mains": "Wall outlet",
+        "passive": "Passive",
+        "rechargeable": "Rechargeable battery",
+        "replaceable-battery": "Replaceable batteries",
+        "usb-powered": "USB power"
+      }
+    },
+    "resolution": {
+      "name": "Video resolution",
+      "values": {
+        "1080p": "Full HD 1080p",
+        "4k": "4K UHD"
+      }
+    },
+    "resolution-dpi": {
+      "name": "Sensor resolution",
+      "values": {
+        "1600-dpi": "1600 DPI",
+        "3200-dpi": "3200 DPI"
+      }
+    },
+    "screen-tech": {
+      "name": "Display technology",
+      "values": {
+        "e-ink": "Electronic ink",
+        "led": "LED",
+        "oled": "OLED"
+      }
+    },
+    "storage": {
+      "name": "Storage",
+      "values": {
+        "1-tb": "1 TB",
+        "128-gb": "128 GB",
+        "16-gb": "16 GB",
+        "2-tb": "2 TB",
+        "256-gb": "256 GB",
+        "32-gb": "32 GB",
+        "512-gb": "512 GB",
+        "64-gb": "64 GB"
+      }
+    },
+    "switch-feel": {
+      "name": "Switch feel",
+      "values": {
+        "linear": "Linear",
+        "tactile": "Tactile"
+      }
+    },
+    "switch-type": {
+      "name": "Switch mechanism",
+      "values": {
+        "mechanical": "Mechanical"
+      }
+    },
+    "tuning": {
+      "name": "Radio band",
+      "values": {
+        "fm": "FM"
+      }
+    }
+  },
+  "promotions": {
+    "demo-workspace": {
+      "title": "At your desk",
+      "description": "Keyboards, storage and lighting for your workspace.",
+      "actionLabel": "Explore desk gear"
+    },
+    "demo-travel-kit": {
+      "title": "Pack for the weekend",
+      "description": "Reading, listening and charging on the move.",
+      "actionLabel": "Explore travel gear"
+    },
+    "demo-sound-studio": {
+      "title": "Set up for listening",
+      "description": "Headphones and speakers for your listening space.",
+      "actionLabel": "Explore audio"
+    },
+    "demo-recording": {
+      "title": "Ready to record",
+      "description": "Microphones, cameras and lights for your next video.",
+      "actionLabel": "Explore recording gear"
+    },
+    "demo-play": {
+      "title": "Game night",
+      "description": "Pick a controller for the big screen or take a game on the go.",
+      "actionLabel": "Explore gaming"
+    }
+  },
+  "collections": {
+    "demo-desk-essentials": {
+      "title": "Desk essentials",
+      "description": "A quiet workspace with input devices, storage and adjustable lighting."
+    },
+    "demo-weekend-bag": {
+      "title": "Weekend bag",
+      "description": "Portable gear for reading, listening and keeping small devices charged away from a desk."
+    },
+    "demo-creator-bench": {
+      "title": "Creator bench",
+      "description": "A small recording and photography setup, from the first take to the memory-card transfer."
+    },
+    "demo-listening-corner": {
+      "title": "Listening corner",
+      "description": "An editorial selection for private listening, shared playback and a simple studio desk."
+    },
+    "demo-game-night": {
+      "title": "Game night",
+      "description": "Handheld and desktop gaming gear, controllers, displays and headphones."
+    }
+  },
+  "products": {
+    "pulse-arc": {
+      "name": "Pulse Arc wireless headphones",
+      "description": "The padded over-ear cups use 40 mm drivers for a full stereo image. Bluetooth pairing keeps the cable off your desk, and the headset recharges by USB-C.",
+      "alt": {
+        "main": "Black over-ear headphones standing against a yellow background."
+      }
+    },
+    "pebble-buds": {
+      "name": "Pebble wireless earbuds",
+      "description": "Soft silicone tips seal the ear canal while each 10 mm driver plays its own stereo channel. The short stems make the earbuds easy to adjust with one hand.",
+      "alt": {
+        "main": "Two white in-ear earbuds with short stems and silicone tips on a pink surface."
+      }
+    },
+    "ember-driver": {
+      "name": "Ember 100 midrange driver",
+      "description": "A 100 mm cone mounts in a speaker enclosure and connects to an external amplifier through its terminals. Choose one driver for a repair or a matched-size pair for a stereo project.",
+      "alt": {
+        "main": "Close view of a yellow speaker cone and black surround against blue."
+      }
+    },
+    "pocket-play": {
+      "name": "Pocket Play handheld console",
+      "description": "The 5.5-inch display sits between integrated controls so the console travels as one piece. Physical buttons and a thumbstick suit short sessions away from the TV.",
+      "alt": {
+        "main": "Close-up of the thumbstick and buttons on a yellow handheld console."
+      }
+    },
+    "axis-pad": {
+      "name": "Axis wireless gamepad",
+      "description": "Two analog sticks and shoulder buttons put movement and camera control under separate fingers. Bluetooth handles the wireless connection, with USB-C available for charging.",
+      "alt": {
+        "main": "A handheld game controller lit in red and violet."
+      }
+    },
+    "relay-pad": {
+      "name": "Relay desk gamepad",
+      "description": "A USB-C connection carries both input and power for a fixed gaming setup. The sculpted grips and two sticks support longer play at a desk or media console.",
+      "alt": {
+        "main": "Front controls of a gamepad under green and purple desk lighting."
+      }
+    },
+    "vector-mini": {
+      "name": "Vector Mini travel mouse",
+      "description": "This compact optical mouse tracks at 1,600 DPI and connects through a USB receiver. Its low-profile body leaves room in a notebook sleeve for the rest of your travel kit.",
+      "alt": {
+        "main": "Blue compact mouse with a red and white pattern on a wooden surface."
+      }
+    },
+    "linen-keys": {
+      "name": "Linen low-profile keyboard",
+      "description": "Shallow scissor switches and a compact layout keep the mouse close to the typing hand. Pair the keyboard over Bluetooth for a desk setup with fewer cables.",
+      "alt": {
+        "main": "White low-profile keyboard on a pale pink desk beside small devices."
+      }
+    },
+    "fieldbook-14": {
+      "name": "Fieldbook 14 notebook",
+      "description": "A 14-inch screen, 16 GB of memory and a 512 GB SSD make room for documents and a photo library. The full keyboard and integrated trackpad keep the setup self-contained when moving between desks.",
+      "alt": {
+        "main": "Open notebook computer showing an app grid on a wooden desk."
+      }
+    },
+    "forge-tower": {
+      "name": "Forge desktop tower",
+      "description": "The tower combines 32 GB of memory and a 1 TB SSD with room for a full-size graphics card. A windowed side panel leaves the cooling loop and front fans visible.",
+      "alt": {
+        "main": "Interior of a desktop tower with a graphics card, liquid-cooling tubes and illuminated fans."
+      }
+    },
+    "citrine-duo": {
+      "name": "Citrine Duo smartphone",
+      "description": "The 6.1-inch display and dual rear cameras suit everyday messages, maps and snapshots. The storage options leave a choice between a lighter app library and more space for photos.",
+      "alt": {
+        "main": "Rear views of yellow and dark smartphones with two cameras."
+      }
+    },
+    "coral-cam": {
+      "name": "Coral Cam smartphone",
+      "description": "The 6.5-inch display gives photos and video room to fill the screen. A textured coral finish makes the phone easy to hold while framing a shot.",
+      "alt": {
+        "main": "Coral-colored smartphone held upright with its large rear camera panel visible."
+      }
+    },
+    "prism-pro": {
+      "name": "Prism Pro camera phone",
+      "description": "A 6.7-inch screen provides space to frame pictures and review them on the spot. The larger storage option accommodates longer recordings between transfers to a computer.",
+      "alt": {
+        "main": "Phone with a blue-to-coral back and a large multi-lens camera module outdoors."
+      }
+    },
+    "tempo-square": {
+      "name": "Tempo Square smartwatch",
+      "description": "A rectangular OLED screen presents app shortcuts and notifications from a paired phone. Two strap lengths fit the same watch case so the fit can be chosen independently of the display.",
+      "alt": {
+        "main": "Square-faced watch with colorful app icons and a dark strap."
+      }
+    },
+    "canvas-eight": {
+      "name": "Canvas 8 Wi-Fi tablet",
+      "description": "This eight-inch tablet fits a reading app, a video call or a second reference screen into a small bag. Wi-Fi provides the network connection, with local storage for offline files.",
+      "alt": {
+        "main": "Hands using a small black tablet with colorful tiles against an orange surface."
+      }
+    },
+    "folio-dock": {
+      "name": "Folio Dock keyboard case",
+      "description": "The folding cover supports a tablet in a landscape typing position. A Bluetooth keyboard travels with the case, with separate sizes for ten- and eleven-inch tablets.",
+      "alt": {
+        "main": "Dark keyboard folio holding a tablet upright on a desk."
+      }
+    },
+    "mint-instant": {
+      "name": "Mint instant camera",
+      "description": "An optical finder and built-in flash keep framing straightforward before a print emerges from the camera. It takes mini instant-film packs and runs on replaceable batteries.",
+      "alt": {
+        "main": "Pale yellow-green instant camera with a circular lens and built-in flash."
+      }
+    },
+    "finder-mirror": {
+      "name": "Finder mirrorless camera",
+      "description": "The interchangeable-lens body records images to an SD card for transfer to a computer. Choose a body for an existing lens set or the standard-lens kit for a first setup.",
+      "alt": {
+        "main": "Rear view of a dark camera beside a notebook computer and a phone."
+      }
+    },
+    "travel-duo": {
+      "name": "Travel 45 wall charging kit",
+      "description": "The compact mains adapter delivers up to 45 W to a compatible device. Its two round plug pins and included charging lead make it suitable for a European travel bag.",
+      "alt": {
+        "main": "White two-pin wall adapter and coiled accessories on a wooden surface."
+      }
+    },
+    "lounge-screen": {
+      "name": "Lounge 43 smart display",
+      "description": "A 43-inch 4K panel gives streaming interfaces and subtitles room to breathe in a living room. Connect the display to the home network or use an HDMI input for a console.",
+      "alt": {
+        "main": "Living-room television showing a grid of streaming apps behind a phone."
+      }
+    },
+    "arco-studio": {
+      "name": "Arco Studio monitor headphones",
+      "description": "Closed-back cups and 50 mm drivers suit a studio desk where the microphone should pick up as little headphone sound as possible. A detachable 3.5 mm cable runs from one cup and can be replaced separately.",
+      "alt": {
+        "main": "Graphite over-ear headphones with padded cups and a visible audio plug.",
+        "detail": "Close detail of the padded ear cup and cable connection."
+      }
+    },
+    "lark-clip": {
+      "name": "Lark Clip wireless microphone pair",
+      "description": "Two clip-on omnidirectional transmitters capture a conversation without sharing one microphone. The compact receiver plugs into a compatible USB-C phone for interviews on the move.",
+      "alt": {
+        "main": "Two clip-on transmitters beside a compact plug-in phone receiver."
+      }
+    },
+    "rill-podcast": {
+      "name": "Rill USB podcast microphone",
+      "description": "A side-address cardioid capsule focuses on the speaker seated in front of the microphone. The small desktop stand keeps the capsule upright, and USB supplies power and carries the recording.",
+      "alt": {
+        "main": "A desktop microphone with a metal grille on a low round stand."
+      }
+    },
+    "reed-pocket": {
+      "name": "Reed portable FM radio",
+      "description": "A rotary dial tunes the FM band and a telescopic antenna adjusts to the room. The wood-finished cabinet can move from a kitchen shelf to a bedside table on battery power.",
+      "alt": {
+        "main": "Wood-finished radio with a speaker grille, tuning dial and telescopic antenna."
+      }
+    },
+    "cove-mini": {
+      "name": "Cove Mini portable speaker",
+      "description": "The cylindrical fabric-covered body slips into a day bag, with a loop for carrying it by hand. Bluetooth playback and a rechargeable battery let it move between rooms.",
+      "alt": {
+        "main": "A small fabric-covered cylindrical speaker with a carrying loop.",
+        "detail": "Detail of the woven speaker cover and raised playback controls."
+      }
+    },
+    "switchline-65": {
+      "name": "Switchline 65 mechanical keyboard",
+      "description": "The 65% layout keeps dedicated arrow keys while freeing desk space beside the mouse. Choose smooth linear switches or tactile switches with a noticeable actuation point.",
+      "alt": {
+        "main": "Compact mechanical keyboard with contrasting keycaps and an accent escape key."
+      }
+    },
+    "slope-vertical": {
+      "name": "Slope vertical mouse",
+      "description": "The angled right-hand grip supports a handshake-like wrist position. A thumb rest and scroll wheel keep navigation controls within reach, and the sensor supports up to 3,200 DPI.",
+      "alt": {
+        "main": "Graphite vertical mouse with a sloped grip and a contrasting scroll wheel.",
+        "detail": "Close-up of the mouse thumb rest and its two side buttons."
+      }
+    },
+    "framecam-1080": {
+      "name": "FrameCam 1080 desktop webcam",
+      "description": "The hinged clip sits on the upper edge of a monitor for eye-level video calls. It records at 1080p and the sliding shutter covers the lens between calls.",
+      "alt": {
+        "main": "Webcam with a central lens, privacy shutter and a hinged monitor clip."
+      }
+    },
+    "dockline-seven": {
+      "name": "Dockline seven-port hub",
+      "description": "A short attached USB-C cable connects the aluminum hub to a notebook. Its seven ports include HDMI, USB and memory-card connections for a display, peripherals and a camera card.",
+      "alt": {
+        "main": "Slim metal hub with a short attached lead and several side ports."
+      }
+    },
+    "grain-drive": {
+      "name": "Grain portable SSD",
+      "description": "A shock-absorbing bumper surrounds a compact solid-state drive for moving projects between desks. USB 3.2 carries both data and power, with three capacities for different working libraries.",
+      "alt": {
+        "main": "Portable drive with a bright protective bumper and a short USB cable."
+      }
+    },
+    "deskbeam": {
+      "name": "Deskbeam monitor light",
+      "description": "A central counterweight clip holds the slim bar across the top of a monitor. Adjustable white light falls onto the work surface while the lamp leaves the desk footprint clear.",
+      "alt": {
+        "main": "Long, slim light bar with a central monitor mounting clip."
+      }
+    },
+    "paperleaf": {
+      "name": "Paperleaf 6 e-reader",
+      "description": "A matte six-inch electronic-ink screen keeps text legible in bright ambient light. Wi-Fi handles library transfers, and local storage keeps books available on a journey.",
+      "alt": {
+        "main": "Dark e-reader with a monochrome illustration on its matte screen."
+      }
+    },
+    "slate-pen": {
+      "name": "Slate active stylus",
+      "description": "The fine replaceable tip suits handwritten notes and line sketches on compatible tablets. A flat side steadies the stylus on a desk and a side button provides a quick shortcut.",
+      "alt": {
+        "main": "Slim white stylus with a fine tip and a side button."
+      }
+    },
+    "kiln-65": {
+      "name": "Kiln 65 dual USB-C charger",
+      "description": "Two USB-C outputs share up to 65 W from a compact European wall plug. Use one port for a compatible notebook or split the available power between two devices.",
+      "alt": {
+        "main": "Compact wall charger with two USB-C sockets and round European plug pins."
+      }
+    },
+    "reserve-10": {
+      "name": "Reserve 10 power bank",
+      "description": "The 10,000 mAh pack supplies up to 20 W over USB-C to a compatible phone. Four indicator lights show the approximate remaining charge without a separate screen.",
+      "alt": {
+        "main": "Slim power bank with a USB-C port and a row of battery indicator lights."
+      }
+    },
+    "loop-braid": {
+      "name": "Loop braided USB-C cable",
+      "description": "Reversible USB-C plugs at both ends connect a compatible charger and device. The braided jacket resists tangles, and the one- or two-meter lengths suit a bag or bedside outlet.",
+      "alt": {
+        "main": "Coiled dark braided cable with two USB-C plugs visible."
+      }
+    },
+    "steadypod": {
+      "name": "SteadyPod tabletop tripod",
+      "description": "Three short legs and a locking ball head position a compact camera on a table or shelf. A standard quarter-inch screw attaches the camera directly.",
+      "alt": {
+        "main": "Small tripod with three spread legs and an empty ball-head mount."
+      }
+    },
+    "glow-panel": {
+      "name": "Glow camera light panel",
+      "description": "A frosted diffuser spreads adjustable white light across a nearby subject. The cold-shoe foot mounts above a camera, and an edge dial puts brightness control within reach.",
+      "alt": {
+        "main": "Compact rectangular camera light with a frosted diffuser and a shoe mount."
+      }
+    },
+    "snap-reader": {
+      "name": "Snap USB-C card reader",
+      "description": "Full-size SD and microSD slots transfer files directly to a USB-C computer or tablet. The small plug-in body fits alongside spare cards in a camera pouch.",
+      "alt": {
+        "main": "Pocket card reader with a USB-C plug and two card slots."
+      }
+    },
+    "orbit-pad": {
+      "name": "Orbit wireless charging pad",
+      "description": "The fabric-topped pad supplies up to 15 W to a compatible phone placed at its center. A USB-C lead connects it to a power adapter while the phone rests flat.",
+      "alt": {
+        "main": "Round fabric-covered charging pad with its power lead."
+      }
+    },
+    "nocturne-lamp": {
+      "name": "Nocturne task lamp",
+      "description": "A small angled shade directs warm white light onto a notebook or keyboard. The weighted round base keeps the lamp steady without a clamp.",
+      "alt": {
+        "main": "A desk lamp with an angled shade, slender stem and round base."
+      }
+    },
+    "tick-display": {
+      "name": "Tick wooden desk clock",
+      "description": "Warm LED numerals sit behind a dark front panel in a small wood-finished case. USB power keeps the clock on a bedside shelf or among desk accessories.",
+      "alt": {
+        "main": "Small wood-finished clock with glowing digits on a dark face."
+      }
+    }
+  }
+}

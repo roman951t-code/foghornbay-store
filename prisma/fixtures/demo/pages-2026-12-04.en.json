@@ -1,0 +1,52 @@
+{
+  "privacy-policy": {
+    "title": "Privacy policy",
+    "sections": [
+      {
+        "anchor": "account",
+        "heading": "Account information",
+        "body": "The store uses sign-in details to identify your account. Your saved addresses, wishlist, viewing history and newsletter preference belong to that account. Published reviews show your public review information."
+      },
+      {
+        "anchor": "orders",
+        "heading": "Order information",
+        "body": "The receipt retains the recipient, contact details, delivery address and agreed amounts. Your checkout draft is held in the browser tab so you can retry an interrupted order. Use test details when trying the demo."
+      },
+      {
+        "anchor": "choices",
+        "heading": "Your choices",
+        "body": "In your account you can edit your profile, clear recently viewed items, change your newsletter preference and end a session. Choosing Delete account in the menu and confirming permanently deletes your account and all your data, including your orders and reviews."
+      }
+    ]
+  },
+  "cookie-policy": {
+    "title": "Cookie policy",
+    "sections": [
+      {
+        "anchor": "session",
+        "heading": "Session cookies",
+        "body": "The store uses essential cookies to keep you signed in and associate requests with your session. Signing out ends that session. Blocking these cookies can prevent sign-in and account checkout."
+      },
+      {
+        "anchor": "storage",
+        "heading": "Other browser storage",
+        "body": "The browser keeps your theme, recent searches, guest wishlist and guest cart on the device. Checkout uses temporary storage in its tab for the draft. Clearing site data can remove locally saved items and preferences."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms and conditions",
+    "sections": [
+      {
+        "anchor": "account",
+        "heading": "Using your account",
+        "body": "Use only details you are authorized to provide. Verify your sign-in method when requested and sign out on shared devices. You can review active sessions in your account."
+      },
+      {
+        "anchor": "checkout",
+        "heading": "Checkout terms",
+        "body": "Review the selected items, contact details, delivery address and total before submitting an order. The store simulates checkout and payment. No charge or shipment follows."
+      }
+    ]
+  }
+}

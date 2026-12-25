@@ -1,0 +1,50 @@
+.catalog-path ol, .catalog-path li { display: flex; align-items: center; gap: .5rem; }
+.catalog-path ol {
+  flex-wrap: wrap;
+  color: var(--breadcrumb-ink);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.catalog-path li { min-width: 0; overflow-wrap: anywhere; }
+.catalog-path li[aria-current] { color: var(--catalog-ink); font-weight: 600; text-wrap: pretty; }
+.catalog-path li:not(:last-child)::after {
+  content: "";
+  flex: none;
+  width: .4375rem;
+  height: .4375rem;
+  margin-inline-end: .125rem;
+  border-block-start: 2px solid var(--breadcrumb-divider);
+  border-inline-end: 2px solid var(--breadcrumb-divider);
+  transform: rotate(45deg);
+}
+.catalog-path a { min-width: 0; font-weight: 500; border-radius: .1875rem; }
+.catalog-path a:is(:hover, :focus-visible) {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: .1em;
+  text-underline-offset: .25em;
+}
+.catalog-path .path-catalog {
+  min-height: 1.875rem;
+  gap: .375rem;
+  border: 1px solid var(--button-outline);
+  padding-inline: .75rem;
+  border-radius: 2rem;
+  font-size: inherit;
+  color: var(--catalog-ink);
+  line-height: 1.25;
+  background: var(--catalog-surface);
+}
+.path-catalog svg { width: 1rem; height: 1rem; color: var(--button-outline); }
+.catalog-path .path-catalog:is(:hover, :focus-visible) {
+  background: var(--breadcrumb-hover);
+  outline-color: var(--breadcrumb-focus);
+  filter: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-path a { transition: color .15s ease; }
+}
+@media (pointer: coarse) {
+  .catalog-path :is(a, button) { position: relative; }
+  .catalog-path :is(a, button)::before { content: ""; position: absolute; inset: -.375rem 0; }
+}

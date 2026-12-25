@@ -1,0 +1,101 @@
+.account-profile {width: min(100%, 70rem); margin-inline: auto; display: grid; gap: 1rem; overflow-wrap: anywhere;}
+.profile-nav {display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; min-width: 0; border-bottom: 1px solid var(--catalog-line);}
+.profile-nav a {display: inline-flex; max-width: 100%; min-height: 2.75rem; align-items: center; gap: .5rem; padding: .5rem 1rem;
+  border-bottom: 2px solid transparent; color: var(--foreground); font-size: 1.0625rem; font-weight: 500;}
+.profile-nav svg {flex: none;}
+.profile-nav a span {min-width: 0; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.profile-nav a:hover {background: var(--catalog-hover);}
+.profile-nav a[aria-current] {border-bottom-color: var(--tab-accent);}
+@media (max-width: 39.99rem) {
+  .profile-nav {gap: .125rem .25rem;}
+  .profile-nav a {padding-inline: .5rem; font-size: .9375rem;}
+}
+.profile-panel {min-width: 0; padding: clamp(.9rem,2.2vw,1.6rem); border: 1px solid var(--border); border-radius: .6rem; background: var(--surface);}
+.profile-panel h2 {font-size: 1.15rem; font-weight: 600;}
+.profile-names, .profile-address-form fieldset {display: grid; min-width: 0; gap: .85rem; margin-top: 1rem;}
+.profile-actions, .profile-feedback {display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;}
+.profile-actions {justify-content: end;}
+.profile-contact {display: grid; min-width: 0; gap: 1rem; align-items: start;}
+.profile-muted {font-size: max(var(--text-xs), .9rem); color: var(--muted-foreground);}
+.profile-muted {margin-top: .75rem;}
+.profile-confirm, .profile-address-form {display: grid; gap: .8rem;}
+.profile-feedback:empty {display: none;}
+@media (min-width: 48rem) {
+  .profile-contact {grid-template-columns: repeat(2,minmax(0,1fr));}
+}
+@media (min-width: 40rem) {
+  .profile-names .checkout-field {grid-template-columns: minmax(9rem,23%) minmax(0,1fr); align-items: center;}
+}
+
+.session-panel > [role="status"] {margin-block: .5rem 1.25rem; font-size: .9375rem;}
+.session-list li {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 1rem 1.5rem;
+  padding-block: 1.25rem; border-top: 1px solid var(--catalog-line);
+}
+.session-list li:last-child {padding-bottom: 0;}
+.session-device, .session-current {display: flex; align-items: center; flex-wrap: wrap; gap: .5rem;}
+.session-device strong {font-weight: 500;}
+.session-device svg {color: var(--muted-foreground);}
+.session-current {width: fit-content; padding: .25rem .5rem; border: 1px solid var(--catalog-line); border-radius: .25rem; font-size: var(--text-sm);}
+.session-current::before {content: ''; width: .55rem; height: .55rem; border-radius: 50%; background: var(--session-active);}
+.session-times {display: flex; flex-wrap: wrap; gap: .625rem 2rem; font-size: .9375rem;}
+.session-times dt {color: var(--muted-foreground); margin-bottom: .125rem; font-size: var(--text-sm);}
+.session-end {justify-self: end;}
+.session-confirm {grid-column: 1 / -1; display: grid; gap: 1rem; padding: 1rem; background: var(--catalog-stripe); border-radius: .5rem;}
+@media (min-width: 40rem) {
+  .session-list li {grid-template-columns: minmax(0,1fr) max-content;}
+  .session-times {grid-column: 1;}
+  .session-end {grid-column: 2; grid-row: 1 / 3;}
+}
+@media (min-width: 64rem) {
+  .session-list li {grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) max-content;}
+  .session-times {grid-column: 2;}
+  .session-end {grid-column: 3; grid-row: 1;}
+}
+
+.cabinet-profile {width: 100%; gap: 1.5rem;}
+.cabinet-profile .profile-nav, .order-history .profile-nav {margin-bottom: clamp(.25rem, 2vw, 1.5rem);}
+.cabinet-profile > :is(.profile-panel, .profile-feedback) {width: min(100%, 72rem); margin-inline: auto;}
+.cabinet-profile .profile-panel {padding: clamp(1rem, 2vw, 1.5rem); background: var(--catalog-surface); border-color: var(--catalog-line); border-radius: .5rem;}
+.cabinet-profile .profile-panel h2 {font-size: 1.0625rem; font-weight: 500;}
+.cabinet-profile .profile-names {gap: 1.5rem; margin: 0;}
+.cabinet-profile .checkout-field {gap: .25rem;}
+.cabinet-profile .checkout-field > span, .profile-contact label {color: var(--foreground); font-size: var(--text-sm);}
+.profile-required {color: var(--danger-border);}
+.cabinet-profile .checkout-field :is(input, select) {
+  min-height: 2.5rem; padding: .375rem 0; font-size: var(--store-input-size, var(--text-sm)); border-bottom-color: var(--field-line);
+}
+.profile-contact .checkout-field {align-content: start;}
+.profile-contact label, .profile-contact small {display: inline-flex; align-items: center; gap: .5rem; min-width: 0;}
+.profile-contact :is(label, small) svg {flex: none;}
+.profile-contact-label, .profile-login-contact {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem .75rem;
+}
+.profile-contact small, #profile-contact-help {color: var(--muted-foreground); font-size: var(--text-caption);}
+#profile-contact-help {grid-column: 1 / -1;}
+.profile-contact .profile-actions {margin-top: .75rem;}
+.profile-contact [role="alert"] {color: var(--danger-border); font-size: var(--text-sm);}
+.cabinet-profile .profile-address-form fieldset {margin: 0; gap: 1.5rem;}
+@media (min-width: 40rem) {
+  .cabinet-profile .profile-names .checkout-field {width: min(100%, 56.5rem); margin-inline: auto; grid-template-columns: 7.5rem minmax(0,1fr); gap: 1rem;}
+  .cabinet-profile .checkout-grid {grid-template-columns: repeat(2,minmax(0,1fr));}
+  .cabinet-profile .checkout-field:has([name=addressLine1]), .cabinet-profile .checkout-field:has([name=addressLine2]) {grid-column: 1 / -1;}
+}
+
+.cabinet-profile .profile-notification {padding: 1rem;}
+.profile-notification fieldset {min-width: 0;}
+.profile-notification legend {margin-bottom: 1rem; font-size: 1rem; font-weight: 500;}
+.profile-notification fieldset > div {display: grid; gap: 1rem;}
+.profile-notification label {
+  display: flex; align-items: center; gap: .75rem; padding: 1rem; min-width: 0; min-height: 3.625rem;
+  border: 1px solid currentColor; border-radius: .25rem; font-size: var(--text-sm);
+}
+.profile-notification svg {flex: none; color: var(--muted-foreground);}
+.profile-notification input {margin-inline-start: auto;}
+.profile-notification label:has(:checked) {border-color: var(--radio-choice);}
+.profile-notification label:has(:disabled) {opacity: .5; border-color: var(--catalog-line);}
+.profile-notification button {display: flex; margin: 2rem 0 0 auto; width: 100%;}
+@media (min-width: 33.5rem) {
+  .profile-notification fieldset > div {grid-template-columns: repeat(2,minmax(0,1fr));}
+  .profile-notification button {width: auto;}
+}

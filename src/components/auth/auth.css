@@ -1,0 +1,177 @@
+.auth-dialog {
+  --auth-inset: clamp(1rem, 5vw, 1.5rem);
+  --foreground: var(--auth-ink);
+  color: var(--foreground);
+  background: var(--dialog-surface);
+  color-scheme: light;
+}
+.dark .auth-dialog { color-scheme: dark; }
+.auth-dialog > :first-child {
+  position: relative;
+  margin-inline: var(--auth-inset);
+  padding: 1.5rem 2rem .5rem 0;
+  border-color: var(--field-line);
+}
+.auth-dialog h2 { font-size: 1.25rem; line-height: 1.4; font-weight: 500; }
+.auth-dialog > :first-child > button {
+  position: absolute;
+  top: .5rem;
+  right: -1rem;
+  outline-offset: -3px;
+}
+.auth-dialog > :first-child svg { width: 1.25rem; height: 1.25rem; }
+.auth-dialog .auth-body {
+  min-height: 0;
+  padding: 1.5rem var(--auth-inset);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.auth-content {
+  margin-inline: auto;
+  max-width: 25rem;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+.auth-content, .auth-fields, .auth-options, .auth-verification {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.auth-content fieldset { min-width: 0; }
+.auth-field { display: grid; gap: .375rem; }
+.auth-field label { font-size: var(--text-sm); line-height: 1.25rem; font-weight: 500; }
+.auth-field label span { color: var(--danger-border); }
+.auth-field input {
+  width: 100%;
+  height: 2.5rem;
+  color: var(--foreground);
+  font-size: 1rem;
+  background: transparent;
+  border-bottom: 1px solid var(--field-line);
+  border-radius: 0;
+}
+.auth-reveal {
+  position: absolute;
+  inset: 50% 0 auto auto;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+  border-radius: .25rem;
+}
+.auth-reveal svg { width: 1rem; height: 1rem; }
+.auth-reveal:focus-visible { outline-offset: -4px; }
+.auth-content .store-button {
+  width: 100%;
+  min-height: 2.5rem;
+  gap: .75rem;
+  padding-inline: .5rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.newsletter-dialog .auth-content .auth-submit { padding-inline: 1rem; }
+.auth-content .store-button > svg { width: 1.125rem; height: 1.125rem; flex: none; }
+.auth-submit { margin-top: 2.5rem; }
+.auth-fields:has(> .auth-field:only-child) + .auth-submit { margin-top: 2rem; }
+.auth-password-hint, .auth-provider-note, .auth-consent small {
+  font-size: var(--text-caption);
+  line-height: 1.25rem;
+  color: var(--muted-foreground);
+}
+.auth-password-hint { margin-top: .5rem; }
+.auth-password-hint + .auth-submit { margin-top: .75rem; }
+.auth-consent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: 1.5rem;
+  min-height: 3.375rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--field-line);
+  border-radius: .25rem;
+  cursor: pointer;
+}
+.auth-consent:has(:checked) {
+  border-color: currentColor;
+  box-shadow: 0 0 0 1px currentColor;
+}
+.auth-consent input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  accent-color: var(--foreground);
+  cursor: pointer;
+}
+@media (forced-colors: none) {
+  .auth-consent input:not(:checked) {
+    appearance: none;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    background: transparent;
+  }
+}
+.auth-consent input:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.auth-consent a { font-size: var(--store-link-size); text-decoration: underline; text-underline-offset: .2rem; }
+.auth-consent a:hover, .auth-reveal:hover { color: var(--link); }
+.auth-consent small { display: block; margin-top: .25rem; }
+.auth-options { margin-top: 2rem; }
+.auth-dialog :is(.auth-options, .auth-signed-in) .store-outline {
+  color: var(--auth-option-ink);
+  border-color: currentColor;
+}
+.auth-dialog .auth-submit { color: black; background: var(--catalog-action); }
+.auth-dialog .auth-submit:enabled:hover { background: var(--header-action-hover); filter: none; }
+.auth-provider-note { text-align: center; margin-top: -.75rem; }
+.auth-account-action { padding-top: 2rem; }
+.auth-verification { gap: 2rem; }
+.auth-verification h3 { font-size: 1.0625rem; font-weight: 500; }
+.auth-verification strong { font-weight: 600; }
+.auth-info {
+  display: flex;
+  gap: .75rem;
+  padding: 1rem;
+  border-radius: .375rem;
+  background: var(--info-surface);
+  color: var(--info-ink);
+  font-size: var(--text-sm);
+}
+.auth-info svg { flex: none; margin-top: .125rem; }
+.auth-info p + p { margin-top: .25rem; }
+.auth-countdown span { color: var(--timer-ink); margin-inline-start: .25rem; }
+.auth-countdown, .auth-info [role="timer"] { font-variant-numeric: tabular-nums; }
+/* The last digit has trailing letter spacing. Keep that space outside the
+   six underlines without letting focus scroll the first digit out of view. */
+.auth-code {
+  container-type: inline-size;
+  width: min(100%, 18rem);
+  margin-inline: auto;
+  overflow: clip;
+  background: linear-gradient(90deg, transparent 4px, var(--field-line) 4px calc(100% - 4px), transparent 0)
+    left bottom / calc(100% / 6) 1px repeat-x;
+}
+.auth-code:focus-within { --field-line: var(--field-focus); }
+.auth-code input {
+  --slot: calc(100cqi / 6);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  width: calc(100% + var(--slot) / 2);
+  height: 2.75rem;
+  text-indent: calc((var(--slot) - 1ch) / 2);
+  letter-spacing: calc(var(--slot) - 1ch);
+  background: transparent;
+  outline: none;
+}
+.auth-notice { padding: 1rem; border-radius: .375rem; background: var(--info-surface); font-size: var(--text-sm); }
+.auth-error { border: 1px solid var(--danger-border); }
+.auth-error:focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+@media (pointer: coarse) {
+  .auth-content .store-button, .auth-field input { min-height: 2.75rem; }
+}
+@media (max-width: 375px) {
+  .auth-content .store-button { padding-inline: .25rem; gap: .375rem; font-size: var(--text-caption); }
+  .auth-dialog h2 { font-size: 1.125rem; }
+}

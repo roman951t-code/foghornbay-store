@@ -1,0 +1,29 @@
+import {Suspense, type ReactNode} from 'react';
+import {NextIntlClientProvider} from 'next-intl';
+import {useClientMessages} from '@/i18n/client-messages';
+import type {StoreLocale} from '@/i18n/routing';
+import type {AuthFeatures, StoreSession} from '@/lib/auth';
+import {ToastProvider} from './ui/toast';
+import {NavigationProgress} from './ui/navigation-progress';
+import {Providers} from './providers';
+import {SessionProvider} from './auth/session-provider';
+import {ProductCartProvider} from './catalog/product-cart-provider';
+import {WishlistProvider} from './catalog/wishlist-provider';
+import '@/app/globals.css';
+
+// Cart and wishlist membership reset their subtree whenever the shopper changes.
+export function ShoppingProviders({locale, children}: {locale: StoreLocale; children: ReactNode}) {
+  return <WishlistProvider><ProductCartProvider locale={locale}>{children}</ProductCartProvider></WishlistProvider>;
+}
+
+export function StoreDocument({locale, auth, nonce, children}: {
+  locale: StoreLocale; nonce?: string; auth?: {session: StoreSession; features: AuthFeatures}; children: ReactNode;
+}) {
+  const messages = useClientMessages();
+  return <html lang={locale} suppressHydrationWarning><body>
+    <NextIntlClientProvider messages={messages}><Providers nonce={nonce}><SessionProvider initialSession={auth?.session} features={auth?.features}>
+      <Suspense fallback={null}><NavigationProgress /></Suspense>
+      <ToastProvider>{children}</ToastProvider>
+    </SessionProvider></Providers></NextIntlClientProvider>
+  </body></html>;
+}

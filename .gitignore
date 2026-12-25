@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.local/
+.netlify/
+old store design/
+client_secret*.json
+credentials*.json
+*.pem
+*.key
+src/generated/
+next-env.d.ts
+*.tsbuildinfo
