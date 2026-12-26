@@ -1,6 +1,7 @@
 'use client';
 
 import {useTranslations} from 'next-intl';
+import {useState} from 'react';
 import {Sparkles} from 'lucide-react';
 import {Link} from '@/i18n/navigation';
 import {formatMoney, formatProductSaving} from '@/i18n/format';
@@ -18,12 +19,14 @@ export function ProductCard({product, locale}: {product: CardData; locale: Store
   const {first, range, quantityPrice, quantityRange} = cardOffer(product);
   const price = first?.price && formatMoney(locale, first.price);
   const saving = first && formatProductSaving(locale, first.regular, first.price);
+  const [browsePhotos, setBrowsePhotos] = useState(false);
   const photos = product.images.slice(0, 3).map((image, index) =>
-    <CardPhoto key={image.url + index} image={image} fallback={t('noPhoto')} />);
+    <CardPhoto key={image.url + index} image={image} deferred={index > 0 && !browsePhotos} fallback={t('noPhoto')} />);
   const reviewLabel = product.rating === null ? t('leaveReview') : t('reviewCount', {count: product.reviewCount});
   return <article className="product-card" data-product={product.slug}>
     <div className="relative">
-      {photos.length > 1 ? <Carousel mode="photos" label={t('photos', {name: product.name})}>{photos}</Carousel> :
+      {photos.length > 1 ? <Carousel mode="photos" label={t('photos', {name: product.name})}
+        onPhotoIntent={() => setBrowsePhotos(true)}>{photos}</Carousel> :
         photos[0] ?? <CardPhoto fallback={t('noPhoto')} />}
       {!product.inStock && <div className="pointer-events-none absolute inset-0 grid place-items-center bg-black/45">
         <span className="rounded-full bg-zinc-800 px-3 py-1 text-sm font-semibold text-white">{t('soldOut')}</span>
@@ -36,7 +39,7 @@ export function ProductCard({product, locale}: {product: CardData; locale: Store
       <CardWish id={product.id} name={product.name} />
     </div>
     <div className="card-copy">
-      <h3 className="card-title"><Link href={'/p/' + product.slug}
+      <h3 className="card-title"><Link prefetch={false} href={'/p/' + product.slug}
         className="hover:text-store-link"><span>{product.name}</span></Link></h3>
       <p className="card-prices">
         <span className="card-price">{price ? range ? t('from', {price}) : price : t('unpriced')}</span>
@@ -48,7 +51,7 @@ export function ProductCard({product, locale}: {product: CardData; locale: Store
       {quantityPrice && <QuantityOffer price={formatMoney(locale, quantityPrice, {hideZeroFraction: true})} range={quantityRange} />}
       <div className="card-reviews">
         <RatingStars rating={product.rating} />
-        <Link href={'/p/' + product.slug + '#reviews'} className="underline underline-offset-2"
+        <Link prefetch={false} href={'/p/' + product.slug + '#reviews'} className="underline underline-offset-2"
           aria-label={(product.rating === null ? reviewLabel : t('rating', {value: new Intl.NumberFormat(locale, {maximumFractionDigits: 1}).format(product.rating), count: product.reviewCount})) + ' · ' + product.name}>
           {reviewLabel}
         </Link>

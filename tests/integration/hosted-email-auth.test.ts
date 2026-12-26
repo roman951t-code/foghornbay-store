@@ -18,7 +18,8 @@ const auth = createHostedAuth(db, parseServerEnv({...process.env, BETTER_AUTH_UR
 let client = 0;
 
 beforeAll(() => storage.migrate());
-beforeEach(() => {
+beforeEach(async () => {
+  await db.requestWindow.deleteMany();
   client++;
   outbox.length = 0;
   vi.stubGlobal('fetch', vi.fn(async () => {throw new Error('Unexpected external request.');}));

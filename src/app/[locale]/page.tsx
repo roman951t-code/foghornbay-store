@@ -11,7 +11,7 @@ import {NewsletterPanel} from '@/components/account/newsletter-panel';
 import {PersonalHome} from '@/components/account/personal-home';
 import {ProductRail} from '@/components/catalog/product-rail';
 import {HomeCatalog} from '@/components/home-catalog';
-import {HomePromotions} from '@/components/home-promotions';
+import {HomePromotions, LaterPromotionPhoto} from '@/components/home-promotions';
 import {Link} from '@/i18n/navigation';
 import {routing} from '@/i18n/routing';
 import {promotionalSelection} from '@/lib/catalog-query';
@@ -52,13 +52,14 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
 
   return <StoreShell scope="home">
     <h1 className="sr-only">{t('title')}</h1>
-    <HomeCatalog categories={directory?.categories ?? []}>
+    <HomeCatalog locale={locale} categories={directory?.categories ?? []} readAt={directory?.readAt}>
       <HomePromotions>{promotions.map((promo, i) => {
         const target = promo.action.collectionSlug;
         const photo = promo.image ?? defaultImage;
+        const image = photo && <StoreImage src={photo} alt="" fill preload={i === 0} className="-z-2 object-cover"
+          sizes="(min-width: 1440px) 400px, (min-width: 1100px) min(50vw - 160px, 600px), (min-width: 768px) calc(100vw - 326px), (min-width: 690px) 50vw, calc(100vw - 3rem)" />;
         return <article key={promo.slug} className="home-promo" data-promo={promo.slug}>
-          {photo && <StoreImage src={photo} alt="" fill preload={i === 0} className="-z-2 object-cover"
-            sizes="(min-width: 1440px) 400px, (min-width: 1100px) min(50vw - 160px, 600px), (min-width: 768px) calc(100vw - 326px), (min-width: 690px) 50vw, calc(100vw - 3rem)" />}
+          {i < 3 ? image : <LaterPromotionPhoto>{image}</LaterPromotionPhoto>}
           <div className="home-promo-copy"><h2>{promo.title}</h2>{promo.description && <p>{promo.description}</p>}
             <Link href={target ? {pathname: '/catalog', query: {collection: target}} : '/catalog'}>
               <ButtonIcon action={target ? 'next' : 'catalog'} />{target ? promo.action.label : t('browse')}</Link>

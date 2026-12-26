@@ -187,7 +187,7 @@ describe('localized category tree and publication', () => {
     const empty = temporaryDatabase(assertLocalDatabase(process.env.DATABASE_URL, 'test'));
     try {
       await empty.migrate();
-      for (const locale of both) expect(await getCatalogDirectory(empty.db, locale)).toEqual({categories: [], defaultImage: null, hasProducts: false});
+      for (const locale of both) expect(await getCatalogDirectory(empty.db, locale)).toEqual({categories: [], defaultImage: null, hasProducts: false, readAt: expect.any(Number)});
     } finally {
       await empty.close();
     }

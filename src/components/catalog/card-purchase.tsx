@@ -31,7 +31,6 @@ export function CardPurchase({product, locale}: Props) {
   const inCart = Boolean(direct && cart.contains(direct.id));
   const dialogItem = chosen ?? (members.length === 1 ? members[0] : undefined);
   const dialogRemove = Boolean(dialogItem && cart.contains(dialogItem.id));
-  const DirectIcon = inCart ? FiTrash2 : FiShoppingCart;
   const PickerIcon = dialogRemove ? FiTrash2 : FiShoppingCart;
   const busy = Boolean(cart.pending);
   const loading = cart.membership === 'loading';
@@ -48,7 +47,7 @@ export function CardPurchase({product, locale}: Props) {
       {!product.inStock && !members.length ? <FindSimilarLink categoryHref={product.categoryHref} cardName={product.name} />
         : failed ? <button type="button" className="card-control relative pointer-events-auto" aria-label={t('retryCart')} title={t('retryCart')} onClick={() => void cart.reload()}><RefreshCw aria-hidden="true" /></button>
         : direct ? <button type="button" className="card-control card-cart-action" disabled={busy || loading} aria-busy={busy} aria-label={directLabel} aria-pressed={inCart} onClick={() => void submit(direct.id)}>
-          {busy ? <Spinner /> : <DirectIcon aria-hidden="true" />}<span className="card-action-caption" aria-hidden="true">{t(cart.pending ?? (inCart ? 'remove' : 'confirm'))}</span></button>
+          {busy ? <Spinner /> : <FiShoppingCart aria-hidden="true" />}<span className="card-action-caption" aria-hidden="true">{t(cart.pending ?? (inCart ? 'remove' : 'confirm'))}</span></button>
         : !options.length && <button type="button" className="card-control card-cart-action" disabled
           aria-label={t('unpriced')}><FiShoppingCart aria-hidden="true" /></button>}
       {!failed && options.length > 1 && <Dialog open={open} onOpenChange={next => {
@@ -56,7 +55,7 @@ export function CardPurchase({product, locale}: Props) {
         if (next) cart.clearFeedback();
       }}>
         <DialogTrigger asChild><button type="button" className="card-control card-cart-action" disabled={busy || loading}
-          aria-pressed={members.length > 0} aria-label={pickerLabel}><PickerIcon aria-hidden="true" />
+          aria-pressed={members.length > 0} aria-label={pickerLabel}><FiShoppingCart aria-hidden="true" />
           <span className="card-action-caption" aria-hidden="true">{dialogRemove ? t('remove') : t('confirm')}</span></button></DialogTrigger>
         <ProductDialog title={chooseLabel} closeLabel={t('close')} className="variant-picker"
           label={t('variant')} image={product.images[0]} name={product.name}>

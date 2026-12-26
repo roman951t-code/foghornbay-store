@@ -2,13 +2,19 @@
 
 ## Follow the first image
 
-The [home page](../src/app/%5Blocale%5D/page.tsx) preloads its first promotion. [StoreImage](../src/components/ui/store-image.tsx) assigns high priority to the image and its matching preload. Other slides remain lazy. A static background occupies the image area during loading. A decoded photo can appear before hydration.
+The [home page](../src/app/%5Blocale%5D/page.tsx) preloads its first promotion. [StoreImage](../src/components/ui/store-image.tsx) assigns high priority to the image and its matching preload. The first three slides cover the widest starting layout. Later promotion photos mount as they approach the viewport. Secondary card photos wait for a pointer, drag or focus inside that gallery. Empty slide boxes keep the same dimensions for keyboard and touch navigation. Product title, review and collection links skip speculative route requests. A static background occupies the image area during loading. A decoded photo can appear before hydration.
 
 The [card photo](../src/components/catalog/card-photo.tsx) uses the browser's rendered slot width when supported and supplies a fallback for one-column phones and capped cards. The [image configuration](../next.config.ts) includes 300 and 600 pixel candidates for the card grid. The full product gallery keeps its own sizes and quality.
 
 ## Follow a database read
 
 [Category navigation](../src/server/catalog/category-tree.ts) groups published products by category, ranks localized examples and chooses a photo independently. This keeps a category's count correct when a product has several photos or none. The server rolls direct groups up into the tree. The [public home query](../src/server/content/public-content.ts) reads shared collection cards once and restores editorial order.
+
+## Reuse catalog data in a browser tab
+
+The [catalog cache](../src/lib/catalog-cache.ts) stores two public category trees for up to 60 seconds and 20 suggestion results for up to 30 seconds. Keys include the locale and normalized search text where applicable. Reuse does not extend expiry. Failed and cancelled requests can be retried immediately. The cache lives in the document and clears suggestions when the visitor clears search history. HTTP reads still use `no-store`. Purchase prices, inventory and account data stay outside this cache.
+
+The home response seeds the tree with the original server read time. Open the category dialog on a fresh home page and expect zero tree requests. Visit the FAQ in a new tab and open it twice to check one request within a minute. Repeat a search to check one suggestion read within 30 seconds. A restored home snapshot cannot extend the original deadline or replace newer data. The [cache tests](../tests/integration/catalog-cache.test.ts) also cover expiry and bounded eviction.
 
 ## Reproduce a measurement
 

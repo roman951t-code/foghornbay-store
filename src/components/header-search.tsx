@@ -11,6 +11,7 @@ import {ArrowRight, Clock3, X} from 'lucide-react';
 import {getPathname, usePathname} from '@/i18n/navigation';
 import type {StoreLocale} from '@/i18n/routing';
 import {maxSearchLength, minSuggestionLength, normalizeSearch, type SearchOption, type SearchSuggestions} from '@/lib/catalog-query';
+import {clearSuggestionCache, loadSuggestions} from '@/lib/catalog-cache';
 import {clearSearchHistory, readSearchHistory, rememberSearch} from '@/lib/search-history';
 import './header-search.css';
 
@@ -53,10 +54,7 @@ function SearchBox({initialQuery}: {initialQuery: string}) {
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       try {
-        const params = new URLSearchParams({locale, q: query});
-        const result = await fetch('/api/catalog/search?' + params, {signal: controller.signal});
-        if (!result.ok) throw new Error('Search unavailable');
-        const data: SearchSuggestions = await result.json();
+        const data = await loadSuggestions(locale, query, controller.signal);
         if (!controller.signal.aborted) setReply({key, data});
       } catch {
         if (!controller.signal.aborted) setReply({key, data: null});
@@ -65,7 +63,7 @@ function SearchBox({initialQuery}: {initialQuery: string}) {
     return () => { window.clearTimeout(timer); controller.abort(); };
   }, [key, locale, open, query, searching]);
 
-  function close() { setOpen(false); setShowHint(false); setActive(''); }
+  function close() { setOpen(false); setReply(null); setShowHint(false); setActive(''); }
   useEffect(() => {
     if (!open) return;
     function outside(event: PointerEvent) {
@@ -140,9 +138,12 @@ function SearchBox({initialQuery}: {initialQuery: string}) {
         className="h-full min-w-0 flex-1 bg-transparent ps-3 text-base min-[1200px]:text-[.9375rem]"
         onFocus={() => {setRecent(readSearchHistory(locale)); setOpen(true);}}
         onClick={() => setOpen(true)} onKeyDown={onKey}
-        onChange={event => {setValue(event.target.value); setActive(''); setShowHint(false); setOpen(true);}} />
+        onChange={event => {
+          if (normalizeSearch(event.target.value) !== query) setReply(null);
+          setValue(event.target.value); setActive(''); setShowHint(false); setOpen(true);
+        }} />
       {value && <button type="button" aria-label={t('clearInput')} className="search-action"
-        onClick={() => {setValue(''); setActive(''); setShowHint(false); field.current?.focus(); setOpen(true);}}><X aria-hidden="true" className="size-4" /></button>}
+        onClick={() => {setValue(''); setReply(null); setActive(''); setShowHint(false); field.current?.focus(); setOpen(true);}}><X aria-hidden="true" className="size-4" /></button>}
       <button type="button" className="search-action" aria-label={t('suggestions')} aria-expanded={expanded}
         aria-controls={expanded ? listId : undefined} onMouseDown={event => event.preventDefault()}
         onClick={() => {
@@ -198,7 +199,7 @@ function SearchBox({initialQuery}: {initialQuery: string}) {
       {searching && response === null && <button type="button" className="suggestion-action"
         onClick={() => {field.current?.focus(); setRetry(n => n + 1);}}><ButtonIcon action="retry" />{t('retry')}</button>}
       {hasHistory && <button type="button" className="suggestion-action"
-        onClick={() => {field.current?.focus(); clearSearchHistory(locale); setRecent([]); setShowHint(false); setActive('');}}><ButtonIcon action="delete" />{t('clearHistory')}</button>}
+        onClick={() => {field.current?.focus(); clearSearchHistory(locale); clearSuggestionCache(); setRecent([]); setShowHint(false); setActive('');}}><ButtonIcon action="delete" />{t('clearHistory')}</button>}
     </div>}
   </form>;
 }

@@ -14,7 +14,7 @@ const day = 86400;
 function rules(path: string, ip: string, email: string, preview: boolean): Budget[] {
   // Retain the provider's per-path bursts across processes and add cross-path limits.
   if (sends.has(path)) {
-    const perDay = preview ? 10 : 90;
+    const perDay = preview ? 5 : 60;
     return [
       [path, ip, 3, path === '/sign-up/email' ? 10 : 60],
       ['send-client', ip, 10, 900], ['send-recipient', email, 3, 900], ['recipient-day', email, 6, day],

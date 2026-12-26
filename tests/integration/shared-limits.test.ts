@@ -36,6 +36,9 @@ afterAll(async () => {await second.$disconnect(); await storage.close();});
 
 const send = 'email-otp/send-verification-otp';
 const reset = 'email-otp/request-password-reset';
+// Test the per-client and per-recipient ceilings independently of the smaller Preview sender budget.
+const production = {...env, BETTER_AUTH_URL: productionOrigin};
+const productionHandler = createHostedAuth(second, production, outbox).handler;
 function request(path: string, email: string, host = origin as string) {
   const data = path === send ? {email, type: 'sign-in'} : path === reset ? {email} :
     {name: 'Demo', email, password: 'example-password'};
@@ -128,7 +131,7 @@ describe('shared admission', () => {
   });
 
   it('keeps the sender reservation across network changes and reports no account information', async () => {
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 5; i++) {
       ip = '192.0.2.' + (i + 1);
       expect((await handlers[i % 2](request(send, 'recipient-' + i + '@example.test'))).ok).toBe(true);
     }
@@ -137,24 +140,24 @@ describe('shared admission', () => {
     await limited(await handlers[1](request('sign-up/email', email)));
     await limited(await handlers[0](request(reset, email)));
     expect(await db.user.count({where: {email}})).toBe(0);
-    expect(outbox).toHaveBeenCalledTimes(10);
+    expect(outbox).toHaveBeenCalledTimes(5);
   });
 
   it('shares the client budget across send paths even if forwarded values change', async () => {
     const paths = [send, reset, 'sign-up/email'];
     for (let i = 0; i < 9; i++) {
-      expect(await admitAuth(db, env, request(paths[i % 3], i + '@example.test'))).toBeInstanceOf(Request);
+      expect(await admitAuth(db, production, request(paths[i % 3], i + '@example.test', productionOrigin))).toBeInstanceOf(Request);
     }
     // Simulate the short per-path windows expiring while the 15-minute window is still active.
     await db.$executeRaw`UPDATE "RequestWindow" SET "deadlines" = ARRAY[0::bigint], "expiresAt" = 0
       WHERE "expiresAt" < extract(epoch FROM now()) * 1000 + 120000`;
-    expect(await admitAuth(db, env, request(send, 'tenth@example.test'))).toBeInstanceOf(Request);
-    await limited(await handlers[1](request(reset, 'eleventh@example.test')));
+    expect(await admitAuth(db, production, request(send, 'tenth@example.test', productionOrigin))).toBeInstanceOf(Request);
+    await limited(await productionHandler(request(reset, 'eleventh@example.test', productionOrigin)));
     expect(outbox).not.toHaveBeenCalled();
   });
 
   it('enforces the Production and Preview allocations over the longest month', async () => {
-    for (const [host, daily, monthly] of [[origin, 10, 300], [productionOrigin, 90, 2700]] as const) {
+    for (const [host, daily, monthly] of [[origin, 5, 150], [productionOrigin, 60, 1800]] as const) {
       await db.requestWindow.deleteMany();
       const settings = {...env, BETTER_AUTH_URL: host};
       const admit = () => admitAuth(db, settings, request(send, 'window@example.test', host));
@@ -181,13 +184,13 @@ describe('shared admission', () => {
     const email = 'daily@example.test';
     for (let batch = 0; batch < 2; batch++) {
       for (let i = 0; i < 3; i++) {
-        expect(await admitAuth(db, env, request(send, email))).toBeInstanceOf(Request);
+        expect(await admitAuth(db, production, request(send, email, productionOrigin))).toBeInstanceOf(Request);
       }
       await db.$executeRaw`UPDATE "RequestWindow" SET "deadlines" = ARRAY[0::bigint], "expiresAt" = 0
         WHERE "expiresAt" < extract(epoch FROM now()) * 1000 + 1000000`;
     }
     ip = '192.0.2.32';
-    const denied = await handlers[1](request(reset, email.toUpperCase()));
+    const denied = await productionHandler(request(reset, email.toUpperCase(), productionOrigin));
     await limited(denied);
     expect(Number(denied.headers.get('retry-after'))).toBeGreaterThan(86000);
     expect(outbox).not.toHaveBeenCalled();

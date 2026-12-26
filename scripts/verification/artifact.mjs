@@ -103,7 +103,7 @@ export function inspectArtifact({env, seeded = false}) {
     buildId: id, routes: actual.length, prerendered: prerendered.length, assets: assets.length,
     responses: rendered.length, privateMaps: maps.length,
     lock: digest(readFileSync('package-lock.json')),
-    config: fingerprint(['.nvmrc', '.npmrc', 'package.json', 'next.config.ts',
+    config: fingerprint(['.nvmrc', '.npmrc', 'package.json', 'next.config.ts', ...files('netlify/edge-functions'),
       'scripts/verification/inputs.mjs', 'scripts/verification/artifact.mjs',
       'src/env/origins.ts', 'src/env/deployment.ts', 'src/env/schema.ts']),
     migrations: fingerprint(files('prisma/migrations')),
