@@ -29,9 +29,16 @@ Build in a clean environment. Validate both language routes, readiness, authenti
 
 ## Optional Netlify protection
 
-[Seven edge functions](../netlify/edge-functions) declare 60-second rules per IP and domain. The limits are 150 for search, 45 each for navigation and readiness, 60 for liveness, 180 each for session reads and checkout, and 60 for the selected authentication paths. The [route tests](../tests/integration/edge-limits.test.ts) list all patterns. Admitted requests continue to the application. Google callbacks and sign-out stay outside these rules.
+The [two edge functions](../netlify/edge-functions) share the [Netlify Free allowance](https://docs.netlify.com/manage/security/secure-access-to-sites/rate-limiting/#availability). Each rule has its own 60-second window per IP and domain.
 
-Check the [Netlify post-processing log](https://docs.netlify.com/manage/security/secure-access-to-sites/rate-limiting/) for rejected rules or conflicts before relying on them. A platform refusal may return plain HTTP 429. The checkout client retains its pending key for retry. Application limits still run independently in PostgreSQL. Measure usage separately because burst limits cannot cap overall spending.
+| Group | Paths | Requests per minute |
+| --- | --- | --- |
+| Catalog | `/api/catalog/search` and `/api/catalog/tree` combined | 150 |
+| Authentication | `sign-in/*`, `sign-up/email`, `email-otp/*`, `demo/*` and `profile/*` under `/api/auth/` | 60 |
+
+Admitted requests continue to Next.js. Google callbacks, sign-out, session reads, checkout and health probes stay outside these rules. PostgreSQL still enforces its independent application limits, including 120 searches and 30 tree reads per minute. Liveness stays database-free.
+
+Run `npm run check:rate-limits` to check the rule budget. CI also [tests route coverage](../tests/integration/edge-limits.test.ts). After deploying, look for both rules in [Netlify post-processing](https://docs.netlify.com/manage/security/secure-access-to-sites/rate-limiting/#verify-that-code-based-rules-are-applied). A successful build alone cannot establish enforcement. Shared IPs, delayed enforcement and distributed requests can affect observed results. Monitor usage separately.
 
 ## Provider quotas
 

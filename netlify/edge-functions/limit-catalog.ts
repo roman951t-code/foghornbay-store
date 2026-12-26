@@ -2,6 +2,6 @@
 export default () => undefined;
 
 export const config = {
-  path: '/api/health',
-  rateLimit: {windowLimit: 45, windowSize: 60, aggregateBy: ['ip', 'domain']}
+  path: '/api/catalog/(search|tree)',
+  rateLimit: {windowLimit: 150, windowSize: 60, aggregateBy: ['ip', 'domain']}
 };
