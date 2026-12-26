@@ -113,7 +113,6 @@
     background: transparent;
   }
 }
-.auth-consent input:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 .auth-consent a { font-size: var(--store-link-size); text-decoration: underline; text-underline-offset: .2rem; }
 .auth-consent a:hover, .auth-reveal:hover { color: var(--link); }
 .auth-consent small { display: block; margin-top: .25rem; }
@@ -167,7 +166,7 @@
 }
 .auth-notice { padding: 1rem; border-radius: .375rem; background: var(--info-surface); font-size: var(--text-sm); }
 .auth-error { border: 1px solid var(--danger-border); }
-.auth-error:focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+.auth-error:focus { outline: 2px solid var(--ring); outline-offset: -2px; }
 @media (pointer: coarse) {
   .auth-content .store-button, .auth-field input { min-height: 2.75rem; }
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import {ButtonIcon} from '@/components/ui/button';
-import {useEffect, useId, useRef, useState, Suspense, type KeyboardEvent} from 'react';
+import {useEffect, useId, useRef, useState, Suspense, type KeyboardEvent, type ReactNode} from 'react';
 import {Spinner} from './ui/loading';
 import {StorefrontImage} from '@/components/ui/store-image';
 import {useSearchParams} from 'next/navigation';
@@ -29,7 +29,14 @@ function Thumbnail({src}: {src: string | null}) {
   </span>;
 }
 
-function SearchBox({initialQuery}: {initialQuery: string}) {
+export function SearchSubmit({label, disabled, busy}: {label: string; disabled?: boolean; busy?: boolean}) {
+  return <button type="submit" aria-label={label} disabled={disabled || busy}
+    className="search-submit grid shrink-0 place-items-center bg-primary text-primary-foreground hover:brightness-95">
+    {busy ? <Spinner /> : <FiSearch aria-hidden="true" className="size-5" />}
+  </button>;
+}
+
+function SearchBox({initialQuery, intent}: {initialQuery: string; intent?: ReactNode}) {
   const locale = useLocale() as StoreLocale;
   const t = useTranslations('Search');
   const listId = useId();
@@ -144,6 +151,7 @@ function SearchBox({initialQuery}: {initialQuery: string}) {
         }} />
       {value && <button type="button" aria-label={t('clearInput')} className="search-action"
         onClick={() => {setValue(''); setReply(null); setActive(''); setShowHint(false); field.current?.focus(); setOpen(true);}}><X aria-hidden="true" className="size-4" /></button>}
+      {intent}
       <button type="button" className="search-action" aria-label={t('suggestions')} aria-expanded={expanded}
         aria-controls={expanded ? listId : undefined} onMouseDown={event => event.preventDefault()}
         onClick={() => {
@@ -154,9 +162,7 @@ function SearchBox({initialQuery}: {initialQuery: string}) {
         <IoIosArrowDown aria-hidden="true" className="size-4" />
       </button>
     </div>
-    <button type="submit" aria-label={t('submit')} className="search-submit grid shrink-0 place-items-center bg-primary text-primary-foreground hover:brightness-95">
-      <FiSearch aria-hidden="true" className="size-5" />
-    </button>
+    <SearchSubmit label={t('submit')} />
     <span className="sr-only" role="status">{status}</span>
     {expanded && <div className="search-suggestions">
       {!hasHistory && (!response || (!response.products.length && !response.categories.length)) &&
@@ -204,13 +210,13 @@ function SearchBox({initialQuery}: {initialQuery: string}) {
   </form>;
 }
 
-function SearchAtLocation() {
+function SearchAtLocation({intent}: {intent?: ReactNode}) {
   const pathname = usePathname();
   const params = useSearchParams();
   const query = pathname === '/catalog' ? normalizeSearch(params.get('q') ?? '') : '';
-  return <SearchBox key={pathname + '?' + query} initialQuery={query} />;
+  return <SearchBox key={pathname + '?' + query} initialQuery={query} intent={intent} />;
 }
 
-export function HeaderSearch() {
-  return <Suspense fallback={<SearchBox initialQuery="" />}><SearchAtLocation /></Suspense>;
+export function HeaderSearch({intent}: {intent?: ReactNode}) {
+  return <Suspense fallback={<SearchBox initialQuery="" intent={intent} />}><SearchAtLocation intent={intent} /></Suspense>;
 }

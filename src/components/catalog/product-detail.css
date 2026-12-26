@@ -46,7 +46,8 @@
 }
 .gallery-arrow {
   position: absolute; top: 50%; transform: translateY(-50%); width: 2.75rem; height: 4.875rem;
-  display: grid; place-items: center; color: var(--catalog-ink); cursor: pointer;
+  /* The shifted chevron's transparent SVG canvas extends past the hit target. */
+  display: grid; place-items: center; overflow: clip; color: var(--catalog-ink); cursor: pointer;
 }
 .gallery-arrow::before {
   content: ''; position: absolute; inset-block: 0; width: 1.5rem; border-radius: .25rem;
@@ -58,7 +59,8 @@
 .gallery-arrow.start-1 svg { transform: translateX(-.625rem); }
 .gallery-arrow.end-1 svg { transform: translateX(.625rem); }
 .gallery-arrow:hover::before { background: var(--catalog-hover); }
-.gallery-arrow:focus-visible { outline-offset: -2px; }
+.gallery-arrow:focus-visible { outline: none; }
+.gallery-arrow:focus-visible::before { outline: 2px solid var(--ring); outline-offset: -2px; }
 .detail-thumbs {
   display: grid; grid-auto-flow: column; grid-auto-columns: 25%; justify-items: center; align-items: center;
   overflow-x: auto; overscroll-behavior-x: contain; padding-top: 1rem;
@@ -102,7 +104,8 @@
 }
 .detail-variants label:hover { border-color: var(--catalog-selected); }
 .detail-variants label:has(:checked) { border-color: var(--catalog-action); background: var(--catalog-action); color: var(--primary-foreground); }
-.detail-variants label:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+.detail-variants label:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: -2px; }
+.detail-variants label:has(:checked:focus-visible) { outline-color: var(--primary-foreground); }
 .detail-variants input:focus-visible { outline: none; }
 .detail-pricing { margin-top: 1rem; overflow-wrap: anywhere; }
 .detail-pricing > p:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: .375rem .75rem; }
@@ -188,7 +191,7 @@
 }
 .share-feedback:has(svg) { color: var(--success-ink); }
 
-/* The legacy cover dialog uses a 40px inset, full phone width and a 1100px desktop cap. */
+/* Keep the legacy phone width and 40px desktop gutters. Only a magnified image pans. */
 .store-dialog.gallery-modal {
   --photo-height: 72vh;
   --gallery-inset: .5rem;
@@ -213,10 +216,10 @@
 .gallery-modal > div:first-child button { pointer-events: auto; min-width: 2.75rem; min-height: 2.75rem; width: 2.75rem; }
 .gallery-modal > div:first-child button:hover { background: var(--catalog-hover); }
 .gallery-modal > div:first-child button[aria-pressed=true] { background: var(--primary); color: var(--primary-foreground); }
-.gallery-modal > div:nth-child(2) { height: 100%; padding: var(--gallery-inset) 0; }
+.gallery-modal .gallery-body { height: 100%; padding: var(--gallery-inset) 0; overflow: clip; }
 .gallery-view { position: relative; display: grid; place-items: center; height: 100%; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .gallery-view:focus { outline: none; }
-.gallery-modal:has(.gallery-view:focus-visible) p { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gallery-modal:has(.gallery-view:focus-visible) p { outline: 2px solid var(--ring); outline-offset: -2px; }
 .gallery-image:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
 .gallery-viewport { width: 100%; height: min(100%, var(--photo-height)); }
 /* Measure the track before showing it so it opens on the selected thumbnail. */
@@ -225,11 +228,12 @@
 .gallery-track:not([data-no-drag]) { touch-action: pan-y pinch-zoom; cursor: grab; }
 .gallery-track:not([data-no-drag]):active { cursor: grabbing; }
 .gallery-image { flex: 0 0 100%; min-width: 0; overflow: hidden; }
-.gallery-image[tabindex] { overflow: auto; overscroll-behavior: contain; cursor: grab; }
+.gallery-image[tabindex] { overflow: auto; scrollbar-width: none; overscroll-behavior: contain; cursor: grab; }
+.gallery-image[tabindex]::-webkit-scrollbar { display: none; }
 .gallery-image[tabindex]:active { cursor: grabbing; }
 @media (min-width: 768px) {
   .store-dialog.gallery-modal { --photo-height: 84vh; --gallery-inset: 1rem; }
 }
 @media (min-width: 960px) {
-  .store-dialog.gallery-modal { width: calc(100% - 5rem); max-width: 1100px; }
+  .store-dialog.gallery-modal { width: calc(100% - 5rem); max-width: 1440px; }
 }

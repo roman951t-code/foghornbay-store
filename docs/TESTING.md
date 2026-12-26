@@ -41,6 +41,7 @@ Use a separate checkout with no dotenv files except `.env.example`. Install depe
 
 | Option | Focus |
 | --- | --- |
+| `--intent` | [Offline AI search](AI_SEARCH.md), keyboard controls, both themes, mobile layout and stale responses |
 | `--hosted-catalog` | Expanded local fixture, galleries, variants, stock and search |
 | `--transitions` | Sign-in, session changes and checkout transitions |
 | `--freshness` | Response headers, changes to published data and indexing |

@@ -61,7 +61,7 @@ export function ProductGallery({images, name}: {images: Photo[]; name: string}) 
             <span className="detail-zoom-icon" aria-hidden="true"><Maximize2 size={16} /></span>
           </button>
         </DialogTrigger>
-        <DialogContent title={card('photos', {name})} closeLabel={card('close')} className="gallery-modal"
+        <DialogContent title={card('photos', {name})} closeLabel={card('close')} className="gallery-modal" bodyClassName="gallery-body"
           headerContent={<p aria-live="polite"><span className="store-heading block">
             {card('position', {current: dialogIndex + 1, count: images.length})}
           </span></p>}
@@ -101,7 +101,8 @@ function ModalPhoto({photo, selected, magnified}: {photo: Photo; selected: boole
   const pan = useRef({x: 0, y: 0});
   const zoom = selected && magnified;
   // Adjacent slides reuse the existing preview until they become the active photo.
-  const sizes = zoom ? '(min-width: 1180px) 2200px, 200vw' : '(min-width: 1180px) 1100px, 100vw';
+  const sizes = zoom ? '(min-width: 1520px) 2880px, (min-width: 960px) calc(200vw - 160px), 200vw'
+    : '(min-width: 1520px) 1440px, (min-width: 960px) calc(100vw - 80px), 100vw';
   return <div className="gallery-image" tabIndex={zoom ? 0 : undefined}
     role="group" aria-label={photo.alt} aria-hidden={!selected}
     onPointerDown={event => {

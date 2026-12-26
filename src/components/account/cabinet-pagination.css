@@ -15,8 +15,7 @@
   font-variant-numeric: tabular-nums;
 }
 .cabinet-page-size > span {right: .375rem; color: currentColor;}
-.cabinet-page-size select:hover {border-color: var(--catalog-accent);}
-.cabinet-page-size select:focus-visible {outline: 2px solid var(--ring); outline-offset: 2px;}
+.cabinet-page-size select:hover:not(:focus) {border-color: var(--catalog-accent);}
 .cabinet-page-size select:open + span {transform: rotate(180deg);}
 @media (prefers-reduced-motion: no-preference) {
   .cabinet-page-size > span {transition: transform .15s ease;}

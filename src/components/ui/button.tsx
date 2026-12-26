@@ -20,7 +20,7 @@ export function ButtonIcon({action}: {action: ButtonAction}) {
 }
 
 export const buttonVariants = cva(
-  'store-button inline-flex min-h-control min-w-control items-center justify-center gap-2 rounded-md text-sm font-medium motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50',
+  'store-button inline-flex min-h-control min-w-control items-center justify-center gap-2 rounded-md text-sm font-medium motion-safe:transition-colors disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {

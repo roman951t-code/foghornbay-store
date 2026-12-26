@@ -1,7 +1,9 @@
 import {StorefrontImage} from '@/components/ui/store-image';
-import {getTranslations} from 'next-intl/server';
+import {intentMode} from '@/env/intent';
+import {getMessages, getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {Preferences} from './preferences';
+import {IntentSearch} from './intent-search';
 import {HeaderSearch} from './header-search';
 import {HeaderCart} from './header-cart';
 import {HeaderWishlist} from './header-wishlist';
@@ -16,6 +18,8 @@ export async function StoreHeader({alternateHref}: {alternateHref?: string | nul
     getTranslations({locale: 'uk', namespace: 'Home'}),
     getTranslations({locale: 'en', namespace: 'Home'})
   ]);
+  const intent = intentMode();
+  const copy = intent && (await getMessages()).IntentSearch;
   return <>
     <a href="#main" className="sr-only rounded bg-primary font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-gutter focus:z-40 focus:px-4 focus:py-3">
       {t('skip')}
@@ -31,7 +35,7 @@ export async function StoreHeader({alternateHref}: {alternateHref?: string | nul
         </div>
         <div className="header-discovery">
           <CatalogDialog label={t('catalog')} className="header-catalog" />
-          <HeaderSearch />
+          <HeaderSearch intent={copy && <IntentSearch copy={copy} cloudflare={intent === 'cloudflare'} />} />
         </div>
         <nav aria-label={t('primaryNav')} className="header-actions">
           <AccountControl />

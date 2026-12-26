@@ -12,6 +12,10 @@ export type CatalogProduct = {
   images: {url: string; alt: string}[]; variants: CardVariant[];
   reviewCount: number; rating: number | null;
 };
+export type IntentResults = {
+  fallback: boolean;
+  products: (Pick<CatalogProduct, 'slug' | 'name' | 'inStock' | 'price'> & {image: string | null; range: boolean})[];
+};
 export type CatalogListing = {
   total: number; page: number; perPage: number; pages: number; valid: boolean;
   currency: Money['currency']; fxVersion: number | null;

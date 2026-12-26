@@ -1,4 +1,23 @@
 {
+  "IntentSearch": {
+    "title": "AI Search",
+    "label": "What do you need?",
+    "placeholder": "Describe a need",
+    "providerNotice": "On submit, your query may go to Cloudflare Workers AI. Leave out personal details. The store won’t save it in your search history.",
+    "notice": "Local demo with sample matches. Your request stays in this store and out of your search history.",
+    "examples": "Try an example",
+    "record": "Record a podcast",
+    "light": "Light up my desk at night",
+    "listen": "Listen to music on the bus",
+    "submit": "Find products",
+    "empty": "No matches. Try a product name or SKU.",
+    "results": "Matching products",
+    "fallback": "Showing keyword matches only.",
+    "error": "Search is unavailable. Try again or use the regular search.",
+    "available": "In stock",
+    "soldOut": "Out of stock",
+    "starting": "From"
+  },
   "Search": {
     "label": "Search the catalog",
     "placeholder": "Search products",
@@ -670,6 +689,7 @@
     "page": "Page {page} of {pages}"
   },
   "Information": {
+    "intentGuidance": "When you submit an AI search, the store may send the search text to Cloudflare Workers AI to find similar products. We use public product names, categories and descriptions to prepare the search index. Leave personal details out of the query. The store keeps these queries out of search history. Cloudflare may process technical request data.",
     "motionStorage": "When you pause the banner or promotions, this browser remembers each choice across tabs until you resume that animation or clear site data.",
     "choicesGuidance": "You can save one delivery address in your profile and edit or delete it. Confirm a new email or demo number with a code to change how you sign in. This signs out your other sessions. You can also edit reviews, clear recently viewed items, manage your subscription and end sessions. Choose Delete account in the menu and confirm to erase your account, orders and reviews from the live database. Clearing your browser does not delete the account.",
     "retentionGuidance": "We keep your profile, history and orders until you delete your account. We plan to review profiles after 90 days of inactivity without automatically deleting them. Code and session records may remain after they expire. This demo has no scheduled independent backups. Database history, technical logs and provider records have separate retention periods.",

@@ -6,6 +6,7 @@ import {notFound} from 'next/navigation';
 import {ShoppingProviders} from '@/components/store-document';
 import {StoreHeader} from '@/components/store-header';
 import {StoreShell} from '@/components/store-shell';
+import {intentMode} from '@/env/intent';
 import {hasBuildDatabase} from '@/env/server';
 import {formatStoreDate} from '@/i18n/format';
 import {Link} from '@/i18n/navigation';
@@ -32,14 +33,18 @@ const readPage = cache(async (locale: string, slug: string) => {
   // Update stock notices on existing databases without overwriting editorial changes.
   if (slug === 'privacy-policy' || slug === 'cookie-policy') {
     const t = await getTranslations({locale, namespace: 'Information'});
-    for (const anchor of slug === 'privacy-policy' ? ['contact', 'retention', 'choices'] : ['storage']) {
+    for (const anchor of slug === 'privacy-policy' ? ['contact', 'retention', 'choices', 'services'] : ['storage']) {
       const section = page.sections.find(item => item.anchor === anchor);
       const original = {en, uk}[locale][slug].sections.find(item => item.anchor === anchor);
       if (!section || section.body !== original?.body) continue;
       if (anchor === 'storage') section.body += ' ' + t('motionStorage');
+      else if (anchor === 'services') {
+        if (intentMode() !== 'cloudflare') continue;
+        section.body += ' ' + t('intentGuidance');
+      }
       else if (anchor === 'choices') section.body = t('choicesGuidance');
       else section.body = anchor === 'contact' ? t('contactGuidance') : t('retentionGuidance');
-      const day = anchor === 'choices' ? 24 : anchor === 'contact' ? 20 : 21;
+      const day = anchor === 'services' ? 26 : anchor === 'choices' ? 24 : anchor === 'contact' ? 20 : 21;
       page.updatedAt = new Date(Math.max(page.updatedAt.getTime(), Date.UTC(2026, 11, day)));
     }
   }

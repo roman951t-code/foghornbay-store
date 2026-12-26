@@ -62,7 +62,7 @@ export default async function CategoryPage(props: Props) {
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-5">
         {category.children.map((item, index) => <li key={item.id} className="min-w-0">
           <Link href={item.href}
-            className="group flex h-full flex-col overflow-hidden rounded-lg border bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+            className="group flex h-full flex-col overflow-hidden rounded-lg border bg-surface">
             <span className="grid aspect-[316/186] place-items-center overflow-hidden bg-muted">
               {item.image ? <StoreImage src={item.image} alt="" width={316} height={186} preload={index === 0}
                 sizes="(max-width: 540px) 95vw, (max-width: 1023px) 48vw, (max-width: 1279px) 33vw, 25vw" className="size-full object-cover" />
