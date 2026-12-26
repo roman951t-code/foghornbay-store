@@ -22,7 +22,7 @@
   color: var(--search-muted);
   border-radius: .5rem;
 }
-.search-action[aria-expanded=true] svg {transform: rotate(180deg);}
+.search-action[aria-expanded=true]:not(.intent-trigger) svg {transform: rotate(180deg);}
 .search-action:hover {color: var(--search-ink);}
 .search-action:focus-visible, .search-submit:focus-visible {outline: 2px solid currentColor; outline-offset: -6px;}
 

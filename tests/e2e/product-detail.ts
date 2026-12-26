@@ -101,9 +101,11 @@ async function checkProductDialogs(page: Page, theme: string, artifacts: string)
       return [rect.width, rect.height, rect.y, photo.height].map(Math.round);
     });
     const expectedHeight = Math.min(height - 80, height * .96);
-    assert.deepEqual(size, [width < 960 ? width : Math.min(width - 80, 1100), expectedHeight,
+    assert.deepEqual(size, [width < 960 ? width : Math.min(width - 80, 1440), expectedHeight,
       (height - expectedHeight) / 2, Math.min(expectedHeight - (width < 768 ? 16 : 32), height * (width < 768 ? .72 : .84))
     ].map(Math.round), 'Photo dialog at ' + width);
+    assert.ok(await gallery.locator('.gallery-body').evaluate(body => body.scrollWidth === body.clientWidth),
+      'No horizontal scrolling outside the magnified photo at ' + width);
     if (width === 390 || width === 1265) {
       await gallery.getByRole('img').evaluate(async (image: HTMLImageElement) => {
         // Let Chrome select the responsive source after the viewport change before decoding it.

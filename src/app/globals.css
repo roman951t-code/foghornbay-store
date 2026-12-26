@@ -54,6 +54,12 @@
   --search-focus: var(--link);
   --search-match: rgb(255 214 102 / 55%);
   --search-hover: #e5ecf3;
+  --intent-accent: var(--link);
+  --intent-field: #fff;
+  --intent-example: #e6ebf2;
+  --intent-hover: #dbe5f0;
+  --intent-secondary: #535e70;
+  --intent-in-stock: #226849;
   --search-ink: #09090b;
   --search-muted: #52525b;
   --header-popover: #fff;
@@ -175,6 +181,12 @@
   --search-focus: var(--field-focus);
   --search-match: rgb(255 214 102 / 75%);
   --search-hover: #333544;
+  --intent-accent: var(--primary);
+  --intent-field: var(--header-field);
+  --intent-example: #2a2b39;
+  --intent-hover: #353747;
+  --intent-secondary: #b9bdcd;
+  --intent-in-stock: #87cdb1;
   --search-ink: #fafafa;
   --search-muted: #a1a1aa;
   --header-popover: var(--surface);
@@ -331,7 +343,10 @@
   :where(a[href], button, summary, select, [role=button], [role=option], [role=tab],
     input:is([type=checkbox], [type=radio], [type=number], [type=submit]),
     label:has(input:is([type=checkbox], [type=radio]):enabled)) {cursor: pointer;}
-  :where(a, button, summary, input[type=checkbox], input[type=radio]):focus-visible {outline: 2px solid var(--ring); outline-offset: 3px;}
+  :where(a, button, summary, [role=button], [role=tab], input[type=checkbox], input[type=radio]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
   /* Navigation and dialog focus management can focus a whole container. */
   :where(main, #store-header, h1, h2, h3, .cart-content, .store-dialog):focus {outline: none;}
   ::selection {background: var(--selection-bg); color: var(--card-ink);}
@@ -414,7 +429,23 @@ img[data-image-pending] {background-color: var(--skeleton);}
   .store-button.store-cancel {transition-duration: .2s;}
 }
 .store-cancel:is(:hover, :active):enabled {background: var(--cancel-hover);}
-.store-cancel:focus-visible {outline: 2px solid var(--catalog-selected); outline-offset: 2px;}
+/* For outlined controls the focus line occupies the resting border, without a second frame. */
+:is(.store-outline, .store-cancel, .catalog-category-action, .path-catalog, .active-filter,
+    .filter-collections a, .cabinet-pages a, .department-trigger, .home-promo-copy a,
+    .cart-photo, :is(a, button).border):focus-visible {
+  outline-offset: -2px;
+}
+/* A boxed choice owns focus for its native control. Links inside labels keep their own focus. */
+@supports selector(label:has(> input:focus-visible)) {
+  :is(.filter-option, .checkout-carriers label, .profile-notification label, .auth-consent):has(> input:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  :is(.filter-option, .checkout-carriers label, .profile-notification label, .auth-consent) > input:focus-visible {
+    outline: none;
+  }
+}
 @media (pointer: coarse), (max-width: 47.99rem) {
   .store-button:is(.store-outline, .store-cancel) {min-height: 2.75rem;}
 }
@@ -427,7 +458,10 @@ img[data-image-pending] {background-color: var(--skeleton);}
 }
 :is(button, a, select, input, textarea):is(:disabled, [aria-disabled=true]) { cursor: default; }
 @media (forced-colors: active) {
-  :is(input:not([type=range], [type=radio], [role=combobox]), textarea, select):focus-visible { outline: 2px solid Highlight; }
+  :is(input:not([type=range], [type=radio], [type=checkbox], .search-field input), textarea, select):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 
 /* Shared navigation keeps the light ink and focus treatment of the legacy chrome. */
@@ -468,7 +502,7 @@ a.text-store-link {font-size: var(--store-link-size);}
   backdrop-filter: blur(8px);
 }
 .back-to-top:disabled { visibility: hidden; opacity: 0; pointer-events: none; }
-.back-to-top:focus-visible { outline: 1px solid var(--primary); outline-offset: 2px; }
+.back-to-top:focus-visible { outline-offset: -2px; }
 @media (min-width: 48rem) {
   .back-to-top { right: 26px; bottom: calc(74px + env(safe-area-inset-bottom)); }
 }
@@ -588,7 +622,7 @@ a.text-store-link {font-size: var(--store-link-size);}
   }
   .header-brand .store-button:hover:not(:focus-visible)::before { border: 1px solid currentColor; }
   .header-actions .store-button:hover::before { background: var(--icon-hover, var(--header-account-hover)); }
-  .store-header :is(.search-submit, .header-catalog):hover { background-color: var(--header-action-hover); filter: none; }
+  .store-header .header-catalog:hover, .search-submit:enabled:hover { background-color: var(--header-action-hover); filter: none; }
 }
 .header-catalog {
   display: none;
@@ -661,6 +695,7 @@ a.text-store-link {font-size: var(--store-link-size);}
 .header-language { position: relative; flex-shrink: 0; }
 .language-trigger { width: 6.875rem; min-height: 3rem; cursor: pointer; border-radius: .25rem; }
 .language-trigger:focus-visible { outline-color: var(--primary); outline-offset: -2px; }
+.language-trigger:focus-visible .language-value { border-color: transparent; }
 .language-value, .language-options > * {
   display: flex;
   align-items: center;
@@ -799,7 +834,7 @@ a.text-store-link {font-size: var(--store-link-size);}
 }
 .card-new::before { content: ""; position: absolute; inset: -.625rem 0; }
 .card-new:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .15em; }
-.card-new:focus-visible { outline: 2px solid var(--primary-foreground); outline-offset: 1px; box-shadow: 0 0 0 4px white; }
+.card-new:focus-visible { outline-color: var(--primary-foreground); outline-offset: -2px; box-shadow: none; }
 .product-card > div:first-child { overflow: hidden; border-radius: .7rem .7rem 0 0; }
 .card-copy { position: relative; isolation: isolate; flex: 1; display: flex; flex-direction: column; padding: .75rem .75rem .625rem; }
 .card-title { margin-block-end: .25rem; font-size: 1rem; line-height: 1.35; font-weight: 500; overflow-wrap: anywhere; }
@@ -911,13 +946,13 @@ a.text-store-link {font-size: var(--store-link-size);}
   .product-card .photos .card-control svg { width: 2.25rem; height: 2.25rem; transform: none; }
 }
 .card-cart-action, .card-similar-action { position: relative; pointer-events: auto; }
-.card-action-caption { display: none; }
+.card-action-caption {
+  display: none; pointer-events: none; position: absolute; top: calc(100% + .25rem); inset-inline-start: 0;
+  width: max-content; max-width: 12rem; white-space: normal; padding: .25rem .5rem; border-radius: .375rem;
+  font-size: var(--text-sm); background: var(--card-tooltip); color: white;
+}
 @media (hover: hover) {
-  .card-control:hover .card-action-caption {
-    display: block; pointer-events: none; position: absolute; top: calc(100% + .25rem); inset-inline-start: 0;
-    width: max-content; max-width: 12rem; white-space: normal; padding: .25rem .5rem; border-radius: .375rem;
-    font-size: var(--text-sm); background: var(--card-tooltip); color: white;
-  }
+  .card-control:hover .card-action-caption { display: block; }
   .card-wish:hover .card-action-caption { inset-inline: auto 0; }
 }
 .detail-buy-bar {

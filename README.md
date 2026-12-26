@@ -32,6 +32,7 @@ A bilingual electronics store built with Next.js, TypeScript and PostgreSQL. Sea
 
 - **Checkout under concurrency.** The server rechecks a versioned quote in a serializable transaction. A retry with the same idempotency key can recover the receipt without reserving stock twice. [Order placement](src/server/checkout/place-order.ts)
 - **Account continuity.** One-time codes verify profile contact changes. Customers can manage sessions, save a delivery address and reorder available items at current prices. [Identity](src/server/auth) · [Order history](src/server/orders)
+- **Bilingual product search.** The optional [hybrid ranker](src/server/catalog/intent/ranking.ts) combines keyword matches and BGE-M3 embeddings. PostgreSQL supplies live availability and prices. Exact names and SKUs skip inference. [Try the offline demo](docs/AI_SEARCH.md)
 - **Responsive storefront.** Localized routes, light and dark themes, keyboard controls, reduced motion and responsive product photos share the same components across device sizes. [Catalog components](src/components/catalog)
 
 ## Run locally

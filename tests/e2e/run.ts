@@ -21,8 +21,9 @@ import {rehearseRelease} from './release';
 const origin = 'http://localhost:3146';
 const next = 'node_modules/next/dist/bin/next';
 
-async function serveBuild(env: NodeJS.ProcessEnv, run: () => Promise<void>) {
-  const server = spawn(process.execPath, [next, 'start', '--hostname', 'localhost', '--port', '3146'],
+async function serveStore(env: NodeJS.ProcessEnv, run: () => Promise<void>, development = false) {
+  const command = development ? ['dev', '--turbopack'] : ['start'];
+  const server = spawn(process.execPath, [next, ...command, '--hostname', 'localhost', '--port', '3146'],
     {env, stdio: ['ignore', 'pipe', 'inherit'], windowsHide: true});
   const stopped = once(server, 'exit');
   const output = createInterface({input: server.stdout});
@@ -43,6 +44,7 @@ async function serveBuild(env: NodeJS.ProcessEnv, run: () => Promise<void>) {
 }
 
 async function main() {
+  const intent = process.argv.includes('--intent');
   const releaseSmoke = process.argv.includes('--release');
   const hostedCatalog = process.argv.includes('--hosted-catalog');
   const payload = process.argv.includes('--payload');
@@ -50,7 +52,7 @@ async function main() {
   const semantics = process.argv.includes('--semantics');
   const transitions = process.argv.includes('--transitions');
   const freshness = process.argv.includes('--freshness');
-  const isolated = transitions || releaseSmoke || hostedCatalog || delivery || semantics || freshness;
+  const isolated = intent || transitions || releaseSmoke || hostedCatalog || delivery || semantics || freshness;
   if (isolated) assert.equal(process.argv.length, 3, 'Run the selected journey separately');
   // Next reads dotenv independently. Refuse an existing operator checkout before opening any database.
   if (isolated) {
@@ -91,7 +93,7 @@ async function main() {
     `);
     const db = new PrismaClient({adapter: new PrismaPg(prismaPoolConfig(target.href))});
     try {
-      if (hostedCatalog || delivery || semantics) {
+      if (intent || hostedCatalog || delivery || semantics) {
         const {loadHostedCatalog, seedHostedCatalog} = await import('../../prisma/seed/hosted');
         await seedHostedCatalog(db, 'fixture', (await loadHostedCatalog()).digest);
       } else {
@@ -107,14 +109,22 @@ async function main() {
       RESEND_API_KEY: '', EMAIL_FROM: '', EMAIL_ALLOWED_RECIPIENTS: '', GOOGLE_CLIENT_ID: '', GOOGLE_CLIENT_SECRET: '',
       NEXT_TELEMETRY_DISABLED: '1'};
     const channel = process.env.E2E_BROWSER_CHANNEL || 'msedge';
+    if (intent) {
+      const {checkIntentSearch} = await import('./intent-search');
+      await serveStore({...env, NODE_ENV: 'development', STORE_AI_SEARCH: 'fixture'}, async () => {
+        const browser = await chromium.launch({channel});
+        try {await checkIntentSearch(browser, origin);} finally {await browser.close();}
+      }, true);
+      return;
+    }
     if (releaseSmoke) {
       const browser = await chromium.launch({channel});
-      try {await rehearseRelease(browser, env, sql, run => serveBuild(env, run));} finally {await browser.close();}
+      try {await rehearseRelease(browser, env, sql, run => serveStore(env, run));} finally {await browser.close();}
       return;
     }
     const build = spawnSync(process.execPath, [next, 'build'], {env, stdio: 'inherit', windowsHide: true});
     if (build.status !== 0) throw new Error('E2E production build failed.');
-    await serveBuild(env, async () => {
+    await serveStore(env, async () => {
       const browser = await chromium.launch({channel});
       try {
         if (freshness) {
