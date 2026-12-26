@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {checkCardFonts, checkTypography} from './typography';
 import {join} from 'node:path';
 import type {Client} from 'pg';
-import type {Page} from 'playwright-core';
+import type {Locator, Page} from 'playwright-core';
 import en from '../../messages/en.json';
 import uk from '../../messages/uk.json';
 
@@ -105,7 +105,7 @@ async function checkProductDialogs(page: Page, theme: string, artifacts: string)
       (height - expectedHeight) / 2, Math.min(expectedHeight - (width < 768 ? 16 : 32), height * (width < 768 ? .72 : .84))
     ].map(Math.round), 'Photo dialog at ' + width);
     if (width === 390 || width === 1265) {
-      await gallery.locator('img').evaluate(async (image: HTMLImageElement) => {
+      await gallery.getByRole('img').evaluate(async (image: HTMLImageElement) => {
         // Let Chrome select the responsive source after the viewport change before decoding it.
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         await image.decode();
@@ -115,6 +115,22 @@ async function checkProductDialogs(page: Page, theme: string, artifacts: string)
   }
   await page.keyboard.press('Escape');
   await stage.and(page.locator(':focus')).waitFor();
+}
+
+async function dragPhoto(page: Page, direction: 'left' | 'right') {
+  const photo = page.locator('.gallery-modal').getByRole('img');
+  await photo.waitFor();
+  const cursor = () => photo.evaluate(el => getComputedStyle(el).cursor);
+  const box = (await page.locator('.gallery-viewport').boundingBox())!;
+  const y = box.y + box.height / 2;
+  const x = direction === 'left' ? .8 : .2;
+  await page.mouse.move(box.x + x * box.width, y);
+  assert.equal(await cursor(), 'grab');
+  await page.mouse.down();
+  assert.equal(await cursor(), 'grabbing');
+  await page.mouse.move(box.x + (1 - x) * box.width, y, {steps: 8});
+  await page.mouse.up();
+  assert.equal(await cursor(), 'grab');
 }
 
 async function exerciseActions(page: Page) {
@@ -186,8 +202,16 @@ async function exerciseActions(page: Page) {
   await gallery.locator('.detail-thumbs button:first-child[aria-current]').waitFor();
   await gallery.locator('.detail-thumbs button').nth(1).click();
   await stage.press('Enter');
+  await dialog.getByText('2 / 2', {exact: true}).waitFor();
+  await dragPhoto(page, 'left');
+  await dialog.getByText('1 / 2', {exact: true}).waitFor();
+  await dragPhoto(page, 'right');
+  await dialog.getByText('2 / 2', {exact: true}).waitFor();
   await dialog.getByRole('button', {name: en.ProductDetail.magnify}).click();
   await dialog.locator('button[aria-pressed=true]').waitFor();
+  await dragPhoto(page, 'left');
+  assert.ok(await dialog.locator('.gallery-image[tabindex]').evaluate(el => el.scrollLeft > 0));
+  await dialog.getByText('2 / 2', {exact: true}).waitFor();
   await dialog.getByRole('button', {name: en.ProductCard.previousPhoto}).click();
   await dialog.getByText('1 / 2', {exact: true}).waitFor();
   const secondThumb = gallery.locator('.detail-thumbs button').nth(1);
@@ -342,19 +366,25 @@ export async function checkProductDetail(page: Page, _email: string, artifacts: 
   }
 }
 
-export async function swipeGallery(page: Page) {
-  const stage = page.locator('.detail-stage:visible');
-  await stage.evaluate(el => el.scrollIntoView({block: 'center'}));
+export async function swipePhoto(page: Page, stage: Locator, direction: 'left' | 'right') {
+  await stage.waitFor();
   const box = (await stage.boundingBox())!;
   const y = box.y + box.height / 2;
+  const x = (fraction: number) => box.x + (direction === 'left' ? fraction : 1 - fraction) * box.width;
   const session = await page.context().newCDPSession(page);
   try {
-    await session.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: box.x + .8 * box.width, y}]});
+    await session.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: x(.8), y}]});
     for (const fraction of [.7, .5, .3, .15]) {
-      await session.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: box.x + fraction * box.width, y}]});
+      await session.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: x(fraction), y}]});
     }
     await session.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
   } finally {await session.detach();}
+}
+
+export async function swipeGallery(page: Page) {
+  const stage = page.locator('.detail-stage:visible');
+  await stage.evaluate(el => el.scrollIntoView({block: 'center'}));
+  await swipePhoto(page, stage, 'left');
   await page.locator('.detail-thumbs button:nth-child(2)[aria-current]').waitFor();
   assert.equal(await page.getByRole('dialog').count(), 0);
 }
@@ -365,6 +395,17 @@ export async function checkTouchDetail(page: Page, artifacts: string) {
   await swipeGallery(page);
   const stage = page.locator('.detail-stage:visible');
   await stage.tap();
+  const modal = page.locator('.gallery-modal');
+  await modal.getByText('2 / 2', {exact: true}).waitFor();
+  await swipePhoto(page, modal.locator('.gallery-viewport'), 'left');
+  await modal.getByText('1 / 2', {exact: true}).waitFor();
+  await swipePhoto(page, modal.locator('.gallery-viewport'), 'right');
+  await modal.getByText('2 / 2', {exact: true}).waitFor();
+  await modal.getByRole('button', {name: uk.ProductDetail.magnify}).tap();
+  await modal.locator('.gallery-image[tabindex]').waitFor();
+  await swipePhoto(page, modal.locator('.gallery-viewport'), 'left');
+  await page.waitForFunction(() => (document.querySelector('.gallery-image[tabindex]')?.scrollLeft ?? 0) > 0);
+  await modal.getByText('2 / 2', {exact: true}).waitFor();
   await page.getByRole('dialog').getByRole('button', {name: uk.ProductCard.close, exact: true}).tap();
   await page.locator('.detail-offer h2').evaluate(el => el.scrollIntoView({block: 'start'}));
   const bar = page.locator('.detail-buy-bar:visible');

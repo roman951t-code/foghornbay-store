@@ -6,10 +6,11 @@ Follow the [quick start](../README.md#run-locally) through database startup and 
 npm run verify
 ```
 
-The [CI workflow](../.github/workflows/verify.yml) uses the same command after a clean dependency install and Prisma generation. Its job has read-only repository permissions and a temporary PostgreSQL service.
+The [CI workflow](../.github/workflows/verify.yml) checks the Netlify rule budget before installation and runs the same verification command after a clean dependency install and Prisma generation. Its job has read-only repository permissions and a temporary PostgreSQL service.
 
 | Command | What it checks |
 | --- | --- |
+| `npm run check:rate-limits` | Two Netlify Free rules, per-minute thresholds and aggregation keys |
 | `npm run lint` | ESLint with zero warnings |
 | `npm run typecheck` | Next.js route types and TypeScript |
 | `npm run test:integration` | Target validation, migrations and the Vitest suite |
@@ -23,6 +24,8 @@ The [CI workflow](../.github/workflows/verify.yml) uses the same command after a
 - [HTTP contracts](../tests/integration/delivery.test.ts) use injected responses to exercise cache headers, redirects, notices and throttling without contacting a host.
 
 ## Browser tests
+
+The [product page tests](../tests/e2e/product-detail.ts) exercise mouse drags, touch swipes, zoom panning and keyboard navigation. The [four-photo gallery](../tests/e2e/hosted-catalog.ts) also checks wraparound and the original thumbnail selection.
 
 Use installed Edge or select Chrome as shown below. Playwright Core uses the existing browser installation. Run one suite at a time in a checkout where `.next` can be replaced. The [runner](../tests/e2e/run.ts) creates a disposable database, builds the application, serves it at `localhost:3146` and removes its database at the end.
 

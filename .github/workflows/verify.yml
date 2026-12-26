@@ -42,6 +42,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Check Netlify Free rate limits
+        run: npm run check:rate-limits
       - run: npm ci --no-audit
       - run: npm run db:generate
       - run: npm run verify

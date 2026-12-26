@@ -3,9 +3,9 @@
 import {useCallback, useEffect, useSyncExternalStore, type KeyboardEvent} from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 
-export function useStoreCarousel({loop = false} = {}) {
+export function useStoreCarousel({loop = false, startIndex = 0} = {}) {
   const [viewport, api] = useEmblaCarousel({
-    align: 'start', slidesToScroll: 1, duration: 20, loop,
+    align: 'start', slidesToScroll: 1, duration: 20, loop, startIndex,
     breakpoints: {'(prefers-reduced-motion: reduce)': {duration: 0}},
     // An inactive product tab has no layout. Measuring it would collapse its photo selection to the first snap.
     watchResize: instance => instance.rootNode().getBoundingClientRect().width > 0,
@@ -13,7 +13,7 @@ export function useStoreCarousel({loop = false} = {}) {
       const target = event.target;
       if (!(target instanceof Element)) return false;
       const root = instance.rootNode();
-      const control = target.closest('button, input, select, a.card-control');
+      const control = target.closest('button, input, select, a.card-control, [data-no-drag]');
       return (!control || control === root) && target.closest('[data-carousel]') === root.closest('[data-carousel]');
     }
   });
@@ -31,7 +31,7 @@ export function useStoreCarousel({loop = false} = {}) {
     api?.on('select', notify).on('reInit', notify);
     return () => { api?.off('select', notify).off('reInit', notify); };
   }, [api]);
-  const selected = useSyncExternalStore(subscribe, () => api?.selectedScrollSnap() ?? 0, () => 0);
+  const selected = useSyncExternalStore(subscribe, () => api?.selectedScrollSnap() ?? startIndex, () => startIndex);
   const count = useSyncExternalStore(subscribe, () => api?.scrollSnapList().length ?? 0, () => 0);
   const step = useCallback((direction: -1 | 1) => {
     if (!api || count < 2) return;

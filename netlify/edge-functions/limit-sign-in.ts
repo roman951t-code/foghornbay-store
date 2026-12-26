@@ -2,12 +2,6 @@
 export default () => undefined;
 
 export const config = {
-  path: [
-    '/api/auth/sign-in/*',
-    '/api/auth/sign-up/email',
-    '/api/auth/email-otp/*',
-    '/api/auth/demo/*',
-    '/api/auth/profile/*'
-  ],
+  path: '/api/auth/(sign-in/.*|sign-up/email|email-otp/.*|demo/.*|profile/.*)',
   rateLimit: {windowLimit: 60, windowSize: 60, aggregateBy: ['ip', 'domain']}
 };

@@ -8,7 +8,7 @@ import en from '../../messages/en.json';
 import uk from '../../messages/uk.json';
 import terms from '../../scripts/mixed-load/terms.uk.json';
 import {addSelectedSku, address, browserProfile, signIn} from './journeys';
-import {swipeGallery} from './product-detail';
+import {swipeGallery, swipePhoto} from './product-detail';
 import {loadHostedCatalog} from '../../prisma/seed/hosted';
 
 const sku = 'FB-LNR-LONG';
@@ -164,7 +164,13 @@ async function galleries(page: Page, prefix: string, alt: Record<string, string>
   else await stage.press(width === 320 && theme === 'dark' ? 'Space' : 'Enter');
   const zoom = page.locator('.gallery-modal');
   await zoom.locator('.gallery-view:focus').waitFor();
-  assert.equal(await zoom.locator('.gallery-image img').getAttribute('alt'), alt.back);
+  assert.equal(await zoom.getByRole('img').getAttribute('alt'), alt.back);
+  if (width < 1200) {
+    await swipePhoto(page, zoom.locator('.gallery-viewport'), 'left');
+    await zoom.getByRole('img', {name: alt.main, exact: true}).waitFor();
+    await swipePhoto(page, zoom.locator('.gallery-viewport'), 'right');
+    await zoom.getByRole('img', {name: alt.back, exact: true}).waitFor();
+  }
   await page.keyboard.press('ArrowLeft');
   await zoom.getByRole('img', {name: alt.side, exact: true}).waitFor();
   await page.keyboard.press('Escape');

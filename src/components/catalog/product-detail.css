@@ -218,7 +218,15 @@
 .gallery-view:focus { outline: none; }
 .gallery-modal:has(.gallery-view:focus-visible) p { outline: 2px solid var(--ring); outline-offset: 2px; }
 .gallery-image:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
-.gallery-image { width: 100%; height: min(100%, var(--photo-height)); overflow: auto; overscroll-behavior: contain; }
+.gallery-viewport { width: 100%; height: min(100%, var(--photo-height)); }
+/* Measure the track before showing it so it opens on the selected thumbnail. */
+.gallery-viewport[aria-busy=true] { visibility: hidden; }
+.gallery-track { display: flex; height: 100%; user-select: none; }
+.gallery-track:not([data-no-drag]) { touch-action: pan-y pinch-zoom; cursor: grab; }
+.gallery-track:not([data-no-drag]):active { cursor: grabbing; }
+.gallery-image { flex: 0 0 100%; min-width: 0; overflow: hidden; }
+.gallery-image[tabindex] { overflow: auto; overscroll-behavior: contain; cursor: grab; }
+.gallery-image[tabindex]:active { cursor: grabbing; }
 @media (min-width: 768px) {
   .store-dialog.gallery-modal { --photo-height: 84vh; --gallery-inset: 1rem; }
 }
