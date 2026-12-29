@@ -4,7 +4,7 @@ import type {PrismaClient, StoreLocale} from '@/generated/prisma/client';
 import {cartBatchSize, cartVersion, maxCartQuantity, type CartSnapshot} from '@/lib/cart';
 import type {CartPresentationLine} from '@/lib/cart-presentation';
 import {quantityOfferMinimum, skuLineAmounts} from '@/lib/pricing/basket';
-import {hasQuantityOffer} from '@/server/pricing/quantity-offer';
+import {quantityRules} from '@/server/pricing/quantity-offer';
 import {currencyForLocale, fitsMinorUnits, money, parseUsdToUah} from '@/lib/pricing/money';
 import {publishedProduct, readVariantLabels} from '@/server/catalog/published-product';
 import {readExchangeRate} from '@/server/pricing/exchange-rates';
@@ -38,6 +38,7 @@ export async function getCartPresentationBatch(db: Pick<PrismaClient, '$transact
           media: {take: 1, orderBy: [{sortOrder: 'asc'}, {id: 'asc'}], select: {url: true,
             translations: {where: {locale}, select: {alt: true}}}}}}}
     });
+    const participates=await quantityRules(tx,variants.map(v=>v.id));
     const labels = await readVariantLabels(tx, variants.map(variant => variant.id), locale);
     const byId = new Map(variants.map(variant => [variant.id, variant]));
     const currency = currencyForLocale(locale);
@@ -53,7 +54,7 @@ export async function getCartPresentationBatch(db: Pick<PrismaClient, '$transact
       const media = product.media[0];
       const image = media ? {url: media.url, alt: media.translations[0]?.alt ?? name} : null;
       const markdownBps = variant.markdown?.basisPoints ?? 0;
-      const quantityOffer = stock >= quantityOfferMinimum && hasQuantityOffer(product.slug);
+      const quantityOffer = stock >= quantityOfferMinimum && participates(variant.id,product.slug);
       const item = {...line, name, slug: product.slug, sku, variantLabel: labels.get(variant.id) ?? null, image, stock, markdownBps};
       const amounts = currency === 'USD' || rate
         ? skuLineAmounts({baseUnitUsdCents: variant.priceUsdCents, quantity: line.quantity, markdownBps, quantityOffer}, currency, rate)

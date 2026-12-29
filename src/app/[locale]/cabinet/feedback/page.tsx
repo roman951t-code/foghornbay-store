@@ -9,7 +9,7 @@ import {routing, type StoreLocale} from '@/i18n/routing';
 import {cabinetPageSize} from '@/lib/cabinet-pages';
 import {reviewPageNumber} from '@/lib/reviews';
 import {readStoreAuth} from '@/server/auth/store-session';
-import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 import {getReviewHistory} from '@/server/reviews/reviews';
 
 type Props = {params: Promise<{locale: string}>; searchParams: Promise<{page?: string | string[]; perPage?: string | string[]}>};
@@ -35,6 +35,6 @@ export default async function Feedback({params, searchParams}: Props) {
 async function FeedbackContent({locale, page, size}: {locale: StoreLocale; page: number; size: number}) {
   const {session} = await readStoreAuth();
   const owner = session.status === 'authenticated' ? session.user.id : null;
-  const history = owner ? await getReviewHistory(getDatabase(), owner, locale, page, size) : null;
+  const history = owner ? await getReviewHistory(await getCatalogDatabase(), owner, locale, page, size) : null;
   return <ReviewHistory size={size} owner={owner} locale={locale} history={history} />;
 }

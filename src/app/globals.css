@@ -60,6 +60,12 @@
   --intent-hover: #dbe5f0;
   --intent-secondary: #535e70;
   --intent-in-stock: #226849;
+  --compare-surface: #fff;
+  --compare-control: #e6ebf2;
+  --compare-table-rule: #d9dfe8;
+  --compare-line: #ead078;
+  --compare-accent: #775008;
+  --header-compare-hover: #526fbc;
   --search-ink: #09090b;
   --search-muted: #52525b;
   --header-popover: #fff;
@@ -108,6 +114,7 @@
   --card-border: var(--catalog-line);
   --card-ink: #09090b;
   --card-secondary: #52525b;
+  --card-spec-name: #475569;
   --card-rule: #dfe1e7;
   --card-star: #a1a1aa;
   --card-overlay: rgb(0 0 0 / 54%);
@@ -187,6 +194,12 @@
   --intent-hover: #353747;
   --intent-secondary: #b9bdcd;
   --intent-in-stock: #87cdb1;
+  --compare-surface: #282a39;
+  --compare-control: #353747;
+  --compare-table-rule: #424555;
+  --compare-line: #6b572a;
+  --compare-accent: var(--primary);
+  --header-compare-hover: #455fa1;
   --search-ink: #fafafa;
   --search-muted: #a1a1aa;
   --header-popover: var(--surface);
@@ -232,6 +245,7 @@
   --radio-mark: #09090b;
   --card-ink: #fafafa;
   --card-secondary: #c4c6d3;
+  --card-spec-name: #b6c5da;
   --card-rule: #3b3c4a;
   --card-star: #737581;
   --card-shadow: 0 1px 26px rgb(177 175 179 / 26%);
@@ -717,7 +731,16 @@ a.text-store-link {font-size: var(--store-link-size);}
 }
 .language-options > * { min-height: 2.75rem; padding-inline: .375rem; cursor: pointer; }
 .language-options > :is(:hover, :focus-visible) { background: var(--muted); outline-offset: -2px; }
-@container (width < 304px) {
+@media (width < 352px) {
+  .store-header { --spacing-control: 2.75rem; }
+  .store-header .store-button.store-icon { min-width: 2.75rem; width: 2.75rem; }
+}
+@media (536px <= width < 580px), (960px <= width < 1090px) {
+  .store-header .header-actions { gap: .25rem; }
+  .store-header .header-language { margin-inline: 0; }
+  .store-header .header-discovery { padding-inline: .5rem; }
+}
+@container (width < 352px) {
   .language-trigger { width: 3.25rem; }
   .language-value { gap: .125rem; }
   .language-value [lang] { display: none; }
@@ -811,6 +834,9 @@ a.text-store-link {font-size: var(--store-link-size);}
 @media (min-width: 1314px) { .rail, .cabinet-products { --card-columns: 5; } }
 @media (min-width: 1536px) { .rail, .cabinet-products { --card-columns: 6; } }
 .product-card {
+  /* Keep photo controls below previews from neighboring cards. */
+  isolation: isolate;
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -821,6 +847,79 @@ a.text-store-link {font-size: var(--store-link-size);}
   color: var(--card-ink);
 }
 .product-card:hover, .product-card:focus-within { box-shadow: var(--card-shadow); }
+.card-specs {
+  position: absolute;
+  inset: 100% -1px auto;
+  margin: 0;
+  padding: 0 .75rem .75rem;
+  border: 1px solid var(--catalog-selected);
+  border-top: 0;
+  border-radius: 0 0 .75rem .75rem;
+  background: var(--card-surface);
+  box-shadow: 0 10px 16px -12px var(--card-spec-name);
+  font-size: .875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  visibility: hidden;
+  opacity: 0;
+  clip-path: inset(0 0 100%);
+}
+.card-specs::before {
+  content: "";
+  display: block;
+  border-top: 1px solid var(--card-border);
+  margin-bottom: .625rem;
+}
+.card-specs dl > div + div { margin-top: .25rem; }
+.card-compare {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  gap: .5rem; min-height: 2.75rem; width: 100%; border-radius: .625rem;
+  background: var(--compare-control); color: var(--intent-accent); font-weight: 600;
+}
+:is(.card-compare, .detail-compare)[aria-pressed=true] { color: var(--primary-foreground); background: var(--primary); }
+.card-compare-check { position: absolute; top: .125rem; right: .125rem; stroke-width: 3; }
+.card-compare:focus-visible { outline-offset: -3px; }
+@media (hover: hover) and (pointer: fine) {
+  .card-specs:has(dl) .card-compare { float: right; width: 2.75rem; margin: 0 0 .25rem .5rem; }
+  .card-specs:has(dl) .card-compare span { display: none; }
+  :is(.card-compare, .detail-compare):hover { box-shadow: inset 0 0 0 1px currentColor; }
+}
+@media (hover: none), (pointer: coarse) {
+  .product-card > .card-specs {
+    position: static; visibility: visible; opacity: 1; clip-path: none;
+    background: transparent; border: 0; box-shadow: none;
+  }
+  .card-specs dl, .card-specs::before { display: none; }
+}
+.card-specs dt, .card-specs dd { display: inline; margin: 0; }
+.card-specs dt { color: var(--card-spec-name); }
+.card-specs dt::after { content: ": "; }
+@media (prefers-reduced-motion: no-preference) {
+  .card-specs { transition: clip-path .2s var(--motion-ease), opacity .16s ease, visibility .2s; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-card:has(> .card-specs):hover {
+    z-index: 4;
+    border-color: var(--catalog-selected);
+    border-bottom-color: transparent;
+    border-radius: .75rem .75rem 0 0;
+  }
+  .product-card:hover > .card-specs {
+    visibility: visible;
+    opacity: 1;
+    clip-path: inset(0 0 -1rem);
+  }
+}
+.product-card:has(> .card-specs):has(:focus-visible) { z-index: 4; }
+.product-card:has(:focus-visible) > .card-specs {
+  visibility: visible;
+  opacity: 1;
+  clip-path: inset(0 0 -1rem);
+  z-index: 4;
+}
+/* Allow the preview below a rail while clipping offscreen slides horizontally. */
+.rail > .carousel-viewport { overflow: clip visible; }
+.rail:has(.card-specs):is(:hover, :focus-within) { z-index: 4; }
 .card-photo { position: relative; aspect-ratio: 240 / 220; background: var(--muted); }
 .product-card .card-photo { overflow: hidden; }
 .product-card .card-photo:has(img) { cursor: grab; }

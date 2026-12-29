@@ -8,6 +8,7 @@ import {cartEdit, type CartEdit, type CartTransfer} from '@/lib/cart';
 import {readStoreAuth} from '@/server/auth/store-session';
 import {clearAccountCart, changeCartLine, getAccountCart, transferGuestCart} from '@/server/cart/card-items';
 import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 
 async function account(expectedUser: string) {
   const {session} = await readStoreAuth();
@@ -17,11 +18,13 @@ async function account(expectedUser: string) {
 }
 
 export async function readAccountCart(expectedUser: string) {
-  return getAccountCart(getDatabase(), await account(expectedUser));
+  const userId = await account(expectedUser);
+  return getAccountCart(await getCatalogDatabase(), userId);
 }
 
 export async function mergeAccountCart(expectedUser: string, transfer: CartTransfer, version: string) {
-  return transferGuestCart(getDatabase(), await account(expectedUser), transfer, version);
+  const userId = await account(expectedUser);
+  return transferGuestCart(await getCatalogDatabase(), userId, transfer, version);
 }
 
 export async function setCartQuantity(expectedUser: string | null, locale: string, input: CartEdit) {
@@ -33,7 +36,7 @@ export async function setCartQuantity(expectedUser: string | null, locale: strin
     const userId = session.status === 'authenticated' ? session.user.id : null;
     if (userId !== expectedUser) return 'sessionChanged';
     if (await checkLimit('cart', userId)) return 'failed';
-    return await changeCartLine(getDatabase(), userId, language.data, input);
+    return await changeCartLine(await getCatalogDatabase(), userId, language.data, input);
   } catch {
     return 'failed';
   }

@@ -10,6 +10,10 @@ The storefront and backend share one Next.js App Router application. Server comp
 4. [Pricing](../src/server/pricing) computes discounts and currency totals. [Checkout](../src/server/checkout) binds the shopper's confirmed choices to a quote. The browser can request a new quote when the cart changes.
 5. [Order history](../src/server/orders) reads the captured order details. Reordering checks today's availability and opens the cart for review.
 
+## Returning to the catalog
+
+The [return listener](../src/lib/catalog-return.ts) groups window focus, visibility and history events into one refresh per frame. Open comparisons reload current offers, and [catalog pages](../src/components/catalog/offer-refresh.tsx) drop cached trees and suggestions. Checkout keeps its draft. Returning to a search clears old AI results without resubmitting the query.
+
 ## A checkout retry
 
 A shopper submits an order and loses the connection before seeing the receipt. [Order placement](../src/server/checkout/place-order.ts) checks the idempotency key and quote ownership. A successful replay returns the saved result. [The transaction wrapper](../src/server/checkout/transaction.ts) retries selected database conflicts up to three attempts. The [integration suite](../tests/integration/place-order.test.ts) exercises competing requests.

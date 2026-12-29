@@ -15,7 +15,10 @@ export function StorefrontImage(props: ImageProps) {
   const [ready, setReady] = useState(hydrating);
   if (!ready) return <span hidden ref={node => { if (node) setReady(true); }} />;
   // Next forwards this priority to the matching responsive preload link as well.
-  return <Image {...props} alt={props.alt} fetchPriority={props.fetchPriority ?? (props.preload ? 'high' : undefined)} />;
+  // Uploaded photos must check publication on every request, including after removal.
+  const uploaded = typeof props.src === 'string' && props.src.startsWith('/local-catalog/');
+  return <Image {...props} alt={props.alt} unoptimized={uploaded || props.unoptimized}
+    fetchPriority={props.fetchPriority ?? (props.preload ? 'high' : undefined)} />;
 }
 
 // The placeholder is behind the native image. Never wait for hydration to reveal a decoded photo.

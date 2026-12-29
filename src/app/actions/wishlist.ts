@@ -4,6 +4,7 @@ import {z} from 'zod';
 import {routing} from '@/i18n/routing';
 import {readStoreAuth} from '@/server/auth/store-session';
 import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 import {requireCapacity} from '@/server/limits/store';
 import {parseCatalogQuery} from '@/lib/catalog-query';
 import {cabinetPageSize} from '@/lib/cabinet-pages';
@@ -26,7 +27,7 @@ async function owner(expectedUser: string, write = false) {
 export async function loadWishlist(expectedUser: string, guestIds: string[]) {
   const ids = batch(guestIds);
   const userId = await owner(expectedUser, true);
-  return updateWishlist(getDatabase(), userId, ids, [], undefined, true);
+  return updateWishlist(await getCatalogDatabase(), userId, ids, [], undefined, true);
 }
 
 export async function readSavedIds(expectedUser: string, after?: string) {
@@ -34,14 +35,15 @@ export async function readSavedIds(expectedUser: string, after?: string) {
 }
 
 export async function readSavedLinks(expectedUser: string, locale: string, after: string) {
-  return savedLinks(getDatabase(), z.enum(routing.locales).parse(locale), await owner(expectedUser),
+  const userId = await owner(expectedUser);
+  return savedLinks(await getCatalogDatabase(), z.enum(routing.locales).parse(locale), userId,
     z.string().min(1).max(512).parse(after));
 }
 
 export async function setSavedProduct(expectedUser: string, id: string, locale: string, present: boolean) {
   const userId = await owner(expectedUser, true);
   const product = z.uuid().parse(id);
-  return updateWishlist(getDatabase(), userId, z.boolean().parse(present) ? [product] : [], present ? [] : [product],
+  return updateWishlist(await getCatalogDatabase(), userId, z.boolean().parse(present) ? [product] : [], present ? [] : [product],
     z.enum(routing.locales).parse(locale), true);
 }
 
@@ -57,7 +59,7 @@ export async function readGuestRanks(locale: string, guestIds: string[]) {
   const productIds = batch(guestIds);
   const language = z.enum(routing.locales).parse(locale);
   await pageOwner(null);
-  return getDatabase().$transaction(tx => queryListing(tx, language, parseCatalogQuery({}),
+  return (await getCatalogDatabase()).$transaction(tx => queryListing(tx, language, parseCatalogQuery({}),
     {productIds, sortByCardOffer: true, rankOnly: true}), {isolationLevel: 'RepeatableRead'});
 }
 
@@ -67,7 +69,7 @@ export async function readSavedPage(locale: string, guestIds: string[], expected
   const user = await pageOwner(expectedUser);
   const query = parseCatalogQuery({page: String(z.int().positive().parse(page)), perPage: String(cabinetPageSize(size, 16)),
     sort: z.enum(['newest', 'price-asc', 'price-desc']).parse(sort)});
-  return getWishlistPage(getDatabase(), language, user, user === null ? ids : [], query);
+  return getWishlistPage(await getCatalogDatabase(), language, user, user === null ? ids : [], query);
 }
 
 export async function clearSavedProducts(expectedUser: string) {

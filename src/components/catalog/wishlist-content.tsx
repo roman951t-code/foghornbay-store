@@ -5,6 +5,7 @@ import {useToast} from '@/components/ui/toast';
 import {FiTrash2} from '@/components/ui/store-icons';
 import {PackageX, Share2} from 'lucide-react';
 import {useTranslations} from 'next-intl';
+import {onCatalogReturn} from '@/lib/catalog-return';
 import {useEffect, useRef, useState} from 'react';
 import {guestWindow, savedBatchSize, wishlistSelections, type SavedRank} from '@/lib/wishlist-pages';
 import {readGuestRanks, readSavedLinks, readSavedPage} from '@/app/actions/wishlist';
@@ -58,6 +59,8 @@ function SavedProducts({locale, page, size, sort, user, membership}: Props & {us
   const router = useRouter();
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<{key: string; result: SavedPage | null} | null>(null);
+  // Membership can stay identical while prices, stock and sort order have changed.
+  useEffect(() => onCatalogReturn(() => setAttempt(value => value + 1)), []);
   const ids = [...membership].sort().join(',');
   const key = [ids, page, size, sort, attempt].join('|');
   useEffect(() => {

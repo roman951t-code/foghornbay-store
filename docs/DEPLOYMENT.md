@@ -36,6 +36,8 @@ The [two edge functions](../netlify/edge-functions) share the [Netlify Free allo
 | Catalog | `/api/catalog/search` and `/api/catalog/tree` combined | 150 |
 | Authentication | `sign-in/*`, `sign-up/email`, `email-otp/*`, `demo/*` and `profile/*` under `/api/auth/` | 60 |
 
+The [application limiter](../src/server/limits/store.ts) handles `/api/catalog/compare` separately at 30 requests per minute. It adds no edge rule.
+
 Admitted requests continue to Next.js. Google callbacks, sign-out, session reads, checkout and health probes stay outside these rules. PostgreSQL still enforces its independent application limits, including 120 searches and 30 tree reads per minute. Liveness stays database-free.
 
 Run `npm run check:rate-limits` to check the rule budget. CI also [tests route coverage](../tests/integration/edge-limits.test.ts). After deploying, look for both rules in [Netlify post-processing](https://docs.netlify.com/manage/security/secure-access-to-sites/rate-limiting/#verify-that-code-based-rules-are-applied). A successful build alone cannot establish enforcement. Shared IPs, delayed enforcement and distributed requests can affect observed results. Monitor usage separately.

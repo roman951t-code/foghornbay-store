@@ -6,6 +6,7 @@ import {ArrowUpLeft, ChevronRight, Headphones, LampDesk, Mic, SearchX, ShieldChe
 import {storePath, type StoreLocale} from '@/i18n/routing';
 import {formatMoney} from '@/i18n/format';
 import {maxSearchLength, minSuggestionLength, type IntentResults} from '@/lib/catalog-query';
+import {onCatalogReturn} from '@/lib/catalog-return';
 import {SearchSubmit} from './header-search';
 import {Dialog, DialogContent, DialogTrigger} from './ui/dialog';
 import {StorefrontImage} from './ui/store-image';
@@ -26,7 +27,14 @@ export function IntentSearch({copy, cloudflare}: {copy: Copy; cloudflare: boolea
   const term = query.trim();
   const [hideTip, setHideTip] = useState(false);
   const [reply, setReply] = useState<IntentResults | 'loading' | 'error' | null>(null);
-  useEffect(() => () => pending.current?.abort(), []);
+  useEffect(() => {
+    // Results contain volatile offers. Preserve the text but never replay an AI request.
+    const stop = onCatalogReturn(() => {
+      pending.current?.abort();
+      setReply(null);
+    });
+    return () => { stop(); pending.current?.abort(); };
+  }, []);
 
   function edit(text: string) {
     pending.current?.abort();

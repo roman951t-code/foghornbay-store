@@ -5,6 +5,7 @@ import {ChevronDown} from 'lucide-react';
 import {useLocale, useTranslations} from 'next-intl';
 import {useEffect, useRef, useState} from 'react';
 import {Link} from '@/i18n/navigation';
+import {onCatalogReturn} from '@/lib/catalog-return';
 import {loadCatalogTree} from '@/lib/catalog-cache';
 import type {StoreLocale} from '@/i18n/routing';
 import type {CatalogBranch} from '@/lib/catalog-query';
@@ -62,6 +63,14 @@ export function CatalogDialog({label, className, plain = false}: {label: string;
     void load();
     return () => controller.abort();
   }, [open, locale, attempt]);
+
+  useEffect(() => {
+    if (open) return onCatalogReturn(() => {
+      setTree(null);
+      setFailed(false);
+      setAttempt(value=>value+1);
+    });
+  }, [open]);
 
   function toggle(value: boolean) {
     setTree(null);

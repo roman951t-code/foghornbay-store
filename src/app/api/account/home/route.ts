@@ -4,7 +4,7 @@ import {readPersonalHome} from '@/server/account/personal-home';
 import {readStoreAuth} from '@/server/auth/store-session';
 import {checkLimit} from '@/server/limits/store';
 import {rejection} from '@/server/limits/windows';
-import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 import {reportFailure} from '@/server/diagnostics/report';
 
 export const dynamic = 'force-dynamic';
@@ -24,7 +24,7 @@ export async function GET(request: Request) {
       response.headers.set('Vary', headers.Vary);
       return response;
     }
-    const home = await readPersonalHome(getDatabase(), session.user.id, locale);
+    const home = await readPersonalHome(await getCatalogDatabase(), session.user.id, locale);
     return Response.json(home, {headers});
   } catch (error) {
     reportFailure('route', '/api/account/home', error);

@@ -45,7 +45,9 @@ export default function routeStore(request: NextRequest) {
     const response = checkStoreOrigin(request, deployment);
     if (response) return response.status === 421 || isPreview ? exclude(response) : response;
   }
-  if (request.nextUrl.pathname.startsWith('/api/')) return exclude(NextResponse.next());
+  if (request.nextUrl.pathname.startsWith('/api/') || request.nextUrl.pathname.startsWith('/local-catalog/')) {
+    return exclude(NextResponse.next());
+  }
   if (['/robots.txt', '/sitemap.xml'].includes(request.nextUrl.pathname)) {
     return isPreview ? exclude(NextResponse.next()) : NextResponse.next();
   }
@@ -86,6 +88,6 @@ export default function routeStore(request: NextRequest) {
 
 // Dotted catalog paths still need locale routing, including a missing product's 404.
 export const config = {matcher: [
-  '/api/:path*', '/robots.txt', '/sitemap.xml',
+  '/api/:path*', '/local-catalog/:path*', '/robots.txt', '/sitemap.xml',
   '/((?!api|_next|_vercel|.*\\..*).*)', '/:entry(c|p)/:path*', '/:locale(uk|en)/:entry(c|p)/:path*'
 ]};

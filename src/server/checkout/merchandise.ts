@@ -1,7 +1,7 @@
 import 'server-only';
 import type {Prisma, StoreLocale} from '@/generated/prisma/client';
 import {maxCartQuantity} from '@/lib/cart';
-import {hasQuantityOffer} from '@/server/pricing/quantity-offer';
+import {quantityRules} from '@/server/pricing/quantity-offer';
 
 export async function readCheckoutMerchandise(tx: Prisma.TransactionClient, customerId: string, locale: StoreLocale, includePhoto = false) {
   const lines = await tx.cartLine.findMany({where: {customerId}, orderBy: {variantId: 'asc'},
@@ -12,12 +12,13 @@ export async function readCheckoutMerchandise(tx: Prisma.TransactionClient, cust
         translations: {where: {locale}, select: {name: true}}}}
     }}}
   });
+  const participates=await quantityRules(tx,lines.map(line=>line.variant.id));
   return lines.map(({id, version, quantity, variant}) => {
     const translation = variant.product.translations[0];
     if (!translation || variant.product.status !== 'PUBLISHED') throw new Error('SKU_UNAVAILABLE');
     if (quantity > Math.min(maxCartQuantity, variant.stock)) throw new Error('INSUFFICIENT_STOCK');
     const pricing = {variantId: variant.id, quantity, baseUnitUsdCents: variant.priceUsdCents,
-      markdownBps: variant.markdown?.basisPoints ?? 0, quantityOffer: hasQuantityOffer(variant.product.slug)};
+      markdownBps: variant.markdown?.basisPoints ?? 0, quantityOffer: participates(variant.id,variant.product.slug)};
     return {slug: variant.product.slug, image: variant.product.media?.[0]?.url ?? null, pricing, snapshot: {
       cartLineId: id, cartLineVersion: version, variantId: variant.id, productId: variant.productId,
       productName: translation.name, sku: variant.sku, options: variant.options as Prisma.JsonObject,

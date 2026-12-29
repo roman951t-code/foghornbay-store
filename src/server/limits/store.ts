@@ -7,7 +7,7 @@ import {networkIdentity, reserve, unavailable, type Denial} from './windows';
 
 // Requests per rolling minute. Signed-in work is charged to the authenticated account.
 export const perMinute = {
-  search: 120, tree: 30, health: 30, home: 60, checkout: 60, receipt: 30,
+  search: 120, compare: 30, tree: 30, health: 30, home: 60, checkout: 60, receipt: 30,
   profile: 20, review: 12, orders: 20, preferences: 20, visits: 90,
   wishlist: 120, savedPages: 180, cart: 120, basket: 180, coupon: 30, session: 120
 } as const;

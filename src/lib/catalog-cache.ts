@@ -4,6 +4,7 @@ import {normalizeSearch, type CatalogBranch, type SearchSuggestions} from './cat
 import type {StoreLocale} from '@/i18n/routing';
 
 function catalogCache<T>(capacity: number, lifetime: number, valid: (value: T) => boolean) {
+  let generation = 0;
   const entries = new Map<string, {value: T; expires: number}>();
 
   function remember(url: string, value: T, readAt: number) {
@@ -26,17 +27,21 @@ function catalogCache<T>(capacity: number, lifetime: number, valid: (value: T) =
       }
     }
 
+    // Expiry starts when the read began, even if the network delays the response.
+    const started = Date.now();
+    const seen = generation;
     const response = await fetch(url, {signal, cache: 'no-store'});
     if (!response.ok) throw new Error('Catalog unavailable');
     const value: T = await response.json();
     signal.throwIfAborted();
     if (!valid(value)) throw new Error('Invalid catalog response');
 
-    remember(url, value, Date.now());
+    if (generation !== seen || started + lifetime <= Date.now()) throw new Error('Superseded catalog read');
+    remember(url, value, started);
     return value;
   }
 
-  return {read, remember, clear: () => entries.clear()};
+  return {read, remember, clear: () => { generation++; entries.clear(); }};
 }
 
 const trees = catalogCache<CatalogBranch[]>(2, 60_000, Array.isArray);
@@ -60,3 +65,15 @@ export function loadSuggestions(locale: StoreLocale, term: string, signal: Abort
 }
 
 export const clearSuggestionCache = suggestions.clear;
+export function clearCatalogCache() {
+  trees.clear();
+  suggestions.clear();
+}
+
+// Only these screens carry live offers in their server-rendered payload. Personal
+// wishlists, cart and checkout own their own reads. Never replace a checkout draft.
+export function hasServerOffers({pathname, search}: Pick<Location, 'pathname' | 'search'>) {
+  const path = pathname.replace(/^\/(?:uk|en)(?=\/|$)/, '') || '/';
+  return path === '/' || path === '/catalog' || path.startsWith('/p/') || path.startsWith('/c/') ||
+    path === '/cabinet/reviewed' || (path === '/wishlist' && new URLSearchParams(search).has('shared'));
+}

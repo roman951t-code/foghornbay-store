@@ -1,3 +1,4 @@
+import {getCatalogDatabase, readProductSeo} from '@/server/catalog/publication';
 import {publicMetadata} from '@/lib/store-seo';
 import {cache} from 'react';
 import {CatalogBreadcrumbs} from '@/components/catalog/breadcrumbs';
@@ -30,7 +31,7 @@ type Props = {params: Promise<{locale: string; slug: string}>; searchParams?: Pr
 const readProduct = cache(async (locale: string, slug: string) => {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const product = await getPublicProductBySlug(getDatabase(), locale, slug);
+  const product = await getPublicProductBySlug(await getCatalogDatabase(), locale, slug);
   if (!product) notFound();
   return {...product, locale};
 });
@@ -38,8 +39,9 @@ const readProduct = cache(async (locale: string, slug: string) => {
 export async function generateMetadata({params}: Props) {
   const {locale, slug} = await params;
   const product = await readProduct(locale, slug);
+  const seo = await readProductSeo(getDatabase(), product.id, product.locale);
   return publicMetadata(product.locale, '/p/' + product.slug, {
-    title: product.name, description: product.description || product.name,
+    title: seo?.title || product.name, description: seo?.description || product.description || product.name,
     alternate: product.alternateHref, image: product.images[0]?.url
   });
 }
@@ -66,7 +68,7 @@ export default async function ProductPage({params, searchParams}: Props) {
   return <StoreShell scope="product" alternateHref={product.alternateHref}>
     <ProductVisit key={`visit-${product.id}`} owner={owner} productId={product.id} locale={product.locale} />
     <CatalogBreadcrumbs label={t('path')} ancestors={product.breadcrumbs}><h1>{product.name}</h1></CatalogBreadcrumbs>
-    <ProductDetailView key={product.id} id={product.id} name={product.name} description={product.description} variants={variants}
+    <ProductDetailView key={product.id} id={product.id} slug={product.slug} name={product.name} description={product.description} variants={variants}
         categoryHref={product.similarCategoryHref}
         variantDimension={product.variantDimension} defaultId={product.defaultVariantId} rateDate={exchangeRateDate} rating={reviews.average} reviewLabel={reviewLabel}
         image={product.images[0]} gallery={<ProductGallery name={product.name} images={product.images} />}

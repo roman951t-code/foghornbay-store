@@ -1,6 +1,6 @@
 import 'server-only';
 import {randomUUID} from 'node:crypto';
-import {createEventEnvelope, serializeEnvelope} from '@sentry/core';
+import {addItemToEnvelope, createEventEnvelope, SDK_VERSION, serializeEnvelope, type Envelope} from '@sentry/core';
 import {getServerEnv} from '@/env/server';
 import {getDatabase} from '@/server/db';
 import {reserve, type Budget} from '@/server/limits/windows';
@@ -17,21 +17,34 @@ export function budgets(environment: DiagnosticsProfile['environment'], {code, r
 
 async function serialize({environment, release}: DiagnosticsProfile, {route, code}: Failure, error: unknown) {
   const frame = await coordinate(error);
-  const timestamp = Date.now();
+  const timestamp = Date.now() / 1000;
+  const eventId = randomUUID().replaceAll('-', '');
+  const sdk = {name: 'sentry.javascript.core', version: SDK_VERSION, settings: {infer_ip: 'never'}} as const;
   // Construct both records from scratch. No SDK initialization, automatic scope or console capture.
-  const event = serializeEnvelope(createEventEnvelope({
-    event_id: randomUUID().replaceAll('-', ''), timestamp: timestamp / 1000, platform: 'node', level: 'error',
+  const event = createEventEnvelope({
+    event_id: eventId, timestamp, platform: 'node', level: 'error', sdk,
     environment, release, tags: {route, code}, fingerprint: [environment, route, code],
     exception: {values: [{type: code, ...(frame && {stacktrace: {frames: [frame]}})}]}
-  }));
-  if (typeof event !== 'string') throw new Error('Unexpected diagnostic format');
-  // The Sentry otel_log item allows a standalone log without a trace or request identifier.
-  const fields = {'sentry.environment': environment, 'sentry.release': release, route, code};
-  const log = {
-    time_unix_nano: String(timestamp) + '000000', severity_text: 'error', body: {string_value: code},
-    attributes: Object.entries(fields).map(([key, value]) => ({key, value: {string_value: value}}))
-  };
-  return event + '\n{"type":"otel_log"}\n' + JSON.stringify(log);
+  });
+  // The log protocol requires a trace_id. Reuse only this event's random ID, never request context.
+  const text = (value: string) => ({type: 'string', value} as const);
+  const envelope = addItemToEnvelope<Envelope>(event, [
+    {type: 'log', item_count: 1, content_type: 'application/vnd.sentry.items.log+json'},
+    {
+      version: 2, ingest_settings: {infer_ip: 'never', infer_user_agent: 'never'},
+      items: [{
+        timestamp, trace_id: eventId, level: 'error', severity_number: 17, body: code,
+        attributes: {
+          'sentry.environment': text(environment), 'sentry.release': text(release),
+          'sentry.sdk.name': text(sdk.name), 'sentry.sdk.version': text(sdk.version),
+          'sentry.is_localhost': {type: 'boolean', value: false}, route: text(route), code: text(code)
+        }
+      }]
+    }
+  ]);
+  const body = serializeEnvelope(envelope);
+  if (typeof body !== 'string') throw new Error('Unexpected diagnostic format');
+  return body;
 }
 
 function backoff(headers: Headers) {

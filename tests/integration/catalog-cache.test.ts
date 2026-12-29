@@ -87,3 +87,75 @@ describe('in-memory catalog lookups', () => {
     expect(fetcher).toHaveBeenCalledTimes(5);
   });
 });
+
+describe('returning to a cached document', () => {
+  it('targets only server views carrying live offers in both locales', async () => {
+    const {hasServerOffers} = await import('@/lib/catalog-cache');
+    for (const locale of ['', '/uk']) {
+      const check = (path: string) => hasServerOffers(new URL((locale + path) || '/', 'http://localhost'));
+      for (const path of ['', '/catalog?q=Rill', '/p/rill', '/c/audio', '/cabinet/reviewed', '/wishlist?shared=radio'])
+        expect(check(path)).toBe(true);
+      for (const path of ['/checkout','/cart','/wishlist','/cabinet/orders','/privacy-policy','/cabinet'])
+        expect(check(path)).toBe(false);
+    }
+  });
+
+  it('does not let a late read extend its TTL or refill a cleared suggestion cache', async () => {
+    const {loadSuggestions, clearSuggestionCache} = await import('@/lib/catalog-cache');
+    const first = loadSuggestions('en', 'rill', signal);
+    vi.advanceTimersByTime(29_999);
+    await first;
+    vi.advanceTimersByTime(1);
+    const second = loadSuggestions('en', 'rill', signal);
+    clearSuggestionCache();
+    await expect(second).rejects.toThrow('Superseded');
+    await loadSuggestions('en', 'rill', signal);
+    expect(fetcher).toHaveBeenCalledTimes(3);
+  });
+
+  it('coalesces restore events, skips hidden documents and stops listening on unmount', async () => {
+    const {onCatalogReturn} = await import('@/lib/catalog-return');
+    const tab = Object.assign(new EventTarget(), {hidden:false, hasFocus:()=>true});
+    const browser = Object.assign(new EventTarget(), {
+      requestAnimationFrame:(cb:()=>void)=>setTimeout(cb,16), cancelAnimationFrame:clearTimeout
+    });
+    vi.stubGlobal('window',browser);
+    vi.stubGlobal('document',tab);
+    const refresh = vi.fn();
+    const stop = onCatalogReturn(refresh);
+    browser.dispatchEvent(new Event('pageshow'));
+    tab.hidden = true;
+    tab.dispatchEvent(new Event('visibilitychange'));
+    browser.dispatchEvent(new Event('focus'));
+    vi.advanceTimersByTime(10000);
+    expect(refresh).not.toHaveBeenCalled();
+    tab.hidden = false;
+    tab.dispatchEvent(new Event('visibilitychange'));
+    browser.dispatchEvent(new Event('focus'));
+    browser.dispatchEvent(Object.assign(new Event('pageshow'),{persisted:true}));
+    vi.advanceTimersByTime(16);
+    expect(refresh).toHaveBeenCalledTimes(1);
+    browser.dispatchEvent(new Event('popstate'));
+    vi.advanceTimersByTime(16);
+    browser.dispatchEvent(new Event('blur'));
+    browser.dispatchEvent(new Event('focus'));
+    vi.advanceTimersByTime(16);
+    expect(refresh).toHaveBeenCalledTimes(3);
+    browser.dispatchEvent(new Event('popstate'));
+    stop();
+    browser.dispatchEvent(new Event('popstate'));
+    vi.advanceTimersByTime(60000);
+    expect(refresh).toHaveBeenCalledTimes(3);
+  });
+});
+
+it('drops both localized trees and suggestions together on catalog return',async ()=>{
+  const {loadCatalogTree,loadSuggestions,clearCatalogCache} = await import('@/lib/catalog-cache');
+  const read = ()=>Promise.all([loadCatalogTree('uk',signal),loadCatalogTree('en',signal),loadSuggestions('en','test',signal)]);
+  await read();
+  await read();
+  expect(fetcher).toHaveBeenCalledTimes(3);
+  clearCatalogCache();
+  await read();
+  expect(fetcher).toHaveBeenCalledTimes(6);
+});

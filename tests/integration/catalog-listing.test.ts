@@ -376,6 +376,10 @@ describe('public listing snapshot', () => {
   it('combines alternatives within a facet and intersects different attributes', async () => {
     const selection = await list('en', {'attr.finish': ['blue', 'red', 'red'], 'attr.material': 'metal'});
     expect(selection.products.map(p => p.slug).sort()).toEqual(['alpha', 'bravo']);
+    expect(selection.products.find(product => product.slug === 'alpha')?.specs).toEqual([
+      {code: 'finish', name: 'en finish', label: 'en red'},
+      {code: 'material', name: 'en material', label: 'en metal'}
+    ]);
     expect(selection.facets.attributes.find(f => f.value === 'metal')?.count).toBe(2);
     expect((await list('uk', {'attr.finish': 'missing'})).total).toBe(0);
   });

@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {parseEnvelope, SDK_VERSION} from '@sentry/core';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {previewOrigin as origin} from '@/env/origins';
 import {diagnosticsProfile} from '@/server/diagnostics/profile';
@@ -122,17 +123,44 @@ describe('server diagnostics', () => {
     const code = 'RENDER_FAILED';
     const alias = 'module-' + createHash('sha256').update(chunk).digest('hex').slice(0, 24) + '.js';
     const rows = records();
+    const sdk = {name: 'sentry.javascript.core', version: SDK_VERSION, settings: {infer_ip: 'never'}};
+    const text = (value: string) => ({type: 'string', value});
+    expect(parseEnvelope(String(options!.body))).toEqual([rows[0], [[rows[1], rows[2]], [rows[3], rows[4]]]]);
     expect(rows).toEqual([
       {event_id: expect.stringMatching(/^[0-9a-f]{32}$/), sent_at: expect.any(String)}, {type: 'event'},
-      {event_id: rows[0].event_id, timestamp: expect.any(Number), level: 'error', platform: 'node',
+      {event_id: rows[0].event_id, timestamp: clock / 1000, level: 'error', platform: 'node', sdk,
         environment: 'preview', release, tags: {code, route}, fingerprint: ['preview', route, code],
         exception: {values: [{type: code, stacktrace: {frames: [{filename: alias, lineno: 1, colno: 4}]}}]}},
-      {type: 'otel_log'},
-      {time_unix_nano: expect.stringMatching(/^\d+$/), severity_text: 'error', body: {string_value: code},
-        attributes: Object.entries({'sentry.environment': 'preview', 'sentry.release': release, route, code})
-          .map(([key, value]) => ({key, value: {string_value: value}}))}
+      {type: 'log', item_count: 1, content_type: 'application/vnd.sentry.items.log+json'},
+      {version: 2, ingest_settings: {infer_ip: 'never', infer_user_agent: 'never'}, items: [{
+        timestamp: clock / 1000, trace_id: rows[0].event_id, level: 'error', severity_number: 17, body: code,
+        attributes: {
+          'sentry.environment': text('preview'), 'sentry.release': text(release),
+          'sentry.sdk.name': text(sdk.name), 'sentry.sdk.version': text(SDK_VERSION),
+          'sentry.is_localhost': {type: 'boolean', value: false}, route: text(route), code: text(code)
+        }
+      }]}
     ]);
     expect(JSON.stringify(options)).not.toContain('private');
+  });
+
+  it('isolates each log from incoming trace headers and every other report', async () => {
+    const incoming = 'c'.repeat(32);
+    for (const path of ['/api/health', '/api/live']) {
+      await onRequestError(new Error(), {method: 'GET', path, headers: {
+        'sentry-trace': incoming + '-1234567890123456-1', traceparent: '00-' + incoming + '-1234567890123456-01'
+      }}, {routeType: 'route', routePath: path, routerKind: 'App Router', revalidateReason: undefined});
+    }
+    await Promise.all(jobs);
+    expect(send).toHaveBeenCalledTimes(2);
+    const ids = [records(0), records(1)].map(([header, , event, , batch]) => {
+      expect(batch.items).toHaveLength(1);
+      expect(batch.items[0].trace_id).toBe(header.event_id);
+      expect(event.contexts).toBeUndefined();
+      return header.event_id;
+    });
+    expect(new Set(ids).size).toBe(2);
+    expect(JSON.stringify(send.mock.calls)).not.toContain(incoming);
   });
 
   it('omits invalid coordinates and refuses work without shared capacity', async () => {

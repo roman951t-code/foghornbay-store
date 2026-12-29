@@ -10,6 +10,7 @@ import {Spinner} from '@/components/ui/loading';
 import {Link} from '@/i18n/navigation';
 import type {Money} from '@/lib/pricing/money';
 import {deliveryCarriers, demoRatesUsd} from '@/lib/delivery';
+import {CardCompare} from './card-compare';
 import {CardWish} from './card-wish';
 import {FindSimilarLink} from './find-similar-link';
 import {ProductShare} from './product-share';
@@ -22,13 +23,13 @@ type Variant = {
   price: string | null; regular: string | null; saving: string | null; quantityPrice?: string;
 };
 type Props = {
-  id: string; name: string; description: string; categoryHref?: string;
+  id: string; slug: string; name: string; description: string; categoryHref?: string;
   variants: Variant[]; variantDimension: string | null; defaultId: string | null; rateDate: {iso: string; label: string} | null;
   rating: number | null; reviewLabel: string;
   image?: {url: string; alt: string}; gallery: ReactNode; recommendations: ReactNode; specifications: ReactNode; reviews: ReactNode;
 };
 
-export function ProductDetailView({id, name, description, categoryHref, variants, variantDimension, defaultId, rateDate, rating, reviewLabel,
+export function ProductDetailView({id, slug, name, description, categoryHref, variants, variantDimension, defaultId, rateDate, rating, reviewLabel,
   image, gallery, recommendations, specifications, reviews}: Props) {
   const query = useSearchParams();
   const selected = variants.find(v => v.sku === query.get('sku')) ?? variants.find(v => v.id === defaultId) ?? variants[0];
@@ -76,6 +77,7 @@ export function ProductDetailView({id, name, description, categoryHref, variants
           <div className="detail-actions">
             <ProductShare image={image} name={name} sku={selected?.sku} />
             <CardWish id={id} name={name} placement="detail" />
+            <CardCompare slug={slug} name={name} placement="detail" />
           </div>
           {selected && <span className="detail-code">{t('sku', {sku: selected.sku})}</span>}
         </div>
