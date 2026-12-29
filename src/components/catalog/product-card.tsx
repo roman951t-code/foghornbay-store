@@ -15,14 +15,14 @@ import {RatingStars} from './rating-stars';
 import {Carousel} from './carousel';
 import {QuantityOffer} from './quantity-offer';
 
-export function ProductCard({product, locale}: {product: CardData; locale: StoreLocale}) {
+export function ProductCard({product, locale, deferPhotos = false}: {product: CardData; locale: StoreLocale; deferPhotos?: boolean}) {
   const t = useTranslations('ProductCard');
   const {first, range, quantityPrice, quantityRange} = cardOffer(product);
   const price = first?.price && formatMoney(locale, first.price);
   const saving = first && formatProductSaving(locale, first.regular, first.price);
   const [browsePhotos, setBrowsePhotos] = useState(false);
   const photos = product.images.slice(0, 3).map((image, index) =>
-    <CardPhoto key={image.url + index} image={image} deferred={index > 0 && !browsePhotos} fallback={t('noPhoto')} />);
+    <CardPhoto key={image.url + index} image={image} deferred={(deferPhotos || index > 0) && !browsePhotos} fallback={t('noPhoto')} />);
   const reviewLabel = product.rating === null ? t('leaveReview') : t('reviewCount', {count: product.reviewCount});
   return <article className="product-card" data-product={product.slug}>
     <div className="relative">

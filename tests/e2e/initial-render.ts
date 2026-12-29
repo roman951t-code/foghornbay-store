@@ -71,6 +71,14 @@ export async function checkInitialRendering(page: Page) {
       assert.equal(photo.loading, 'lazy');
       assert.notEqual(photo.priority, 'high');
       assert.equal(photo.animation, 'none');
+      const lastRail = page.locator('.product-rail[aria-labelledby^="collection-"]').last();
+      // Streamed markup can be attached in a hidden buffer before React reveals it.
+      await lastRail.locator('.rail-heading button').first().waitFor({state: 'visible'});
+      if (await lastRail.evaluate(el => el.getBoundingClientRect().top > innerHeight + 600)) {
+        assert.equal(await lastRail.locator('.card-photo img').count(), 0);
+      }
+      await lastRail.locator('h2 a').focus();
+      await lastRail.locator('.card-photo img').first().waitFor({state: 'attached'});
       for (const accept of ['image/avif', 'image/webp']) {
         const image = await page.request.get(src, {headers: {accept}});
         assert.equal(image.status(), 200);

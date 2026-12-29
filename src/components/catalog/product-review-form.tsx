@@ -98,7 +98,7 @@ function ReviewDialog({owner, productId, locale, review, onDeleted, fallbackFocu
         fallbackFocus.current.focus();
       }
     }} title={removing ? t('delete') : original ? t('edit') : c('leaveReview')} closeLabel={t('close')}
-      className="w-[calc(100%-1.5rem)]">
+      className={removing ? 'w-[calc(100%-1.5rem)]' : 'w-[calc(100%-1.5rem)] max-w-2xl'}>
       <form onSubmit={submit} className="review-form">
         {removing ? <p>{t('confirm')}</p> : <>
           <label className="review-rating"><span>{c('yourRating')}<select name="rating" value={rating} onChange={e => setRating(Number(e.target.value))}>

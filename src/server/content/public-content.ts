@@ -2,8 +2,10 @@ import 'server-only';
 import {z} from 'zod';
 import type {Prisma, PrismaClient, StoreLocale} from '@/generated/prisma/client';
 import {informationPages} from '@/lib/information-pages';
-import {campaignOnlyCollection, parseCatalogQuery, promotionalSelection} from '@/lib/catalog-query';
+import {campaignOnlyCollection, parseCatalogQuery, promotionalSelection, type CatalogProduct} from '@/lib/catalog-query';
 import {queryListing} from '@/server/catalog/listing';
+import {currencyForLocale} from '@/lib/pricing/money';
+import {readExchangeRate} from '@/server/pricing/exchange-rates';
 import {publishedProduct} from '@/server/catalog/published-product';
 
 type ContentDatabase = Pick<Prisma.TransactionClient, 'contentPageTranslation' | 'collectionTranslation' | 'promotionTranslation'>;
@@ -90,9 +92,23 @@ export async function listPublicPromotions(db: ContentDatabase, locale: StoreLoc
   }));
 }
 
-export function getPublicHomeFeatures(db: Pick<PrismaClient, '$transaction'>, locale: StoreLocale, at = new Date()) {
+export type HomeHighlights = {
+  promotions: Awaited<ReturnType<typeof listPublicPromotions>>;
+  promotional: CatalogProduct[];
+};
+
+export function getPublicHomeFeatures(db: Pick<PrismaClient, '$transaction'>, locale: StoreLocale, at = new Date(),
+  onHighlights?: (highlights: HomeHighlights) => void) {
   return db.$transaction(async tx => {
     const promotions = await listPublicPromotions(tx, locale, at, 8);
+    // Keep the banner and first rail in the initial HTML. The editorial rows can
+    // stream later, but must use the same offer, publication and exchange-rate snapshot.
+    const rail = {fx: currencyForLocale(locale) === 'UAH' ? await readExchangeRate(tx) : null};
+    const promotional = promotions.length
+      ? await queryListing(tx, locale, parseCatalogQuery({...promotionalSelection, perPage: '10'}), {at, rail})
+      : [];
+    onHighlights?.({promotions, promotional});
+
     // Filter before either limit. Keep all variants of a product that has stock.
     const member = {product: {...publishedProduct(locale), variants: {some: {stock: {gt: 0}}}}};
     const collections = await tx.collectionTranslation.findMany({
@@ -106,16 +122,13 @@ export function getPublicHomeFeatures(db: Pick<PrismaClient, '$transaction'>, lo
     });
     // Read shared cards once, then restore each collection's editorial order.
     const productIds = [...new Set(collections.flatMap(row => row.collection.products.map(member => member.productId)))];
-    const products = productIds.length ? (await queryListing(tx, locale,
-      parseCatalogQuery({perPage: String(productIds.length)}), {productIds})).products : [];
+    const products = productIds.length ? await queryListing(tx, locale,
+      parseCatalogQuery({perPage: String(productIds.length)}), {productIds, rail}) : [];
     const cards = new Map(products.map(product => [product.id, product]));
     const rails = collections.map(row => ({
       slug: row.collectionSlug, title: row.title,
       products: row.collection.products.flatMap(member => cards.get(member.productId) ?? [])
     })).filter(rail => rail.products.length > 0);
-    const promotional = promotions.length
-      ? (await queryListing(tx, locale, parseCatalogQuery({...promotionalSelection, perPage: '10'}), {at})).products
-      : [];
     return {promotions, rails, promotional};
   }, {isolationLevel: 'RepeatableRead'});
 }
