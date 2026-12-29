@@ -86,7 +86,7 @@
 .detail-offer { display: grid; align-content: start; gap: .5rem; container: offer / inline-size; }
 .detail-offer > h2 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem); line-height: 1.25; font-weight: 500; overflow-wrap: anywhere; }
 .detail-meta, .detail-actions, .detail-stock { display: flex; align-items: center; }
-.detail-meta { flex-wrap: wrap; gap: .25rem .75rem; margin-top: .25rem; }
+.detail-meta { flex-wrap: wrap; gap: .25rem .5rem; margin-top: .25rem; }
 .detail-stock { gap: .5rem; }
 .detail-stock::before { content: ''; width: .625rem; height: .625rem; flex: none; border-radius: 50%; background: var(--card-wish-active); }
 .detail-stock[data-available=true]::before { background: var(--card-cart-active); }
@@ -158,22 +158,24 @@
   .detail-offer > .detail-purchase, .detail-variants label, .detail-rating { min-height: 2.75rem; }
 }
 
-.detail-share, .detail-wish {
+.detail-share, .detail-wish, .detail-compare {
   display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
   color: var(--catalog-ink); border-radius: .375rem;
 }
 .detail-share svg, .detail-wish svg { width: 1.25rem; height: 1.25rem; }
 .detail-wish { color: var(--detail-heart); }
+.detail-compare { position: relative; color: var(--intent-accent); }
 .detail-wish:disabled { opacity: .6; }
 .detail-wish:focus-visible { outline: 2px solid var(--detail-heart-focus); outline-offset: 2px; }
 @media (hover: hover) {
+  .detail-compare[aria-pressed=false]:hover { background: var(--compare-control); }
   .detail-wish:hover:enabled { color: var(--detail-heart-hover); background: var(--detail-heart); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .detail-wish { transition: color .2s ease-in-out, background-color .2s ease-in-out; }
+  .detail-wish, .detail-compare { transition: color .2s ease-in-out, background-color .2s ease-in-out; }
 }
 @media (pointer: coarse), (max-width: 33.5rem) {
-  .detail-share, .detail-wish { width: 2.75rem; height: 2.75rem; }
+  .detail-share, .detail-wish, .detail-compare { width: 2.75rem; height: 2.75rem; }
 }
 .detail-share:is(:hover, :focus-visible) { background: var(--share-hover); color: var(--share-hover-ink); }
 .share-link { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; font-size: var(--text-sm); }

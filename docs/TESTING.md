@@ -19,6 +19,8 @@ The [CI workflow](../.github/workflows/verify.yml) checks the Netlify rule budge
 ## Tests worth reading
 
 - [Public catalog](../tests/integration/public-catalog.test.ts) checks localized category paths, images, subtree counts and empty states.
+- [Comparison](../tests/integration/comparison.test.ts) checks suggestions in both languages, unavailable prices, untranslated products and stale embeddings without a provider call.
+- [Catalog extensions](../tests/integration/catalog-extensions.test.ts) demonstrates scheduled visibility, photo removal and locale-specific metadata. [Photo route tests](../tests/integration/store-publication.test.ts) cover invalid paths and cache headers.
 - [Cart handoff](../tests/integration/cart-merge.test.ts) and [wishlist handoff](../tests/integration/wishlist-merge.test.ts) cover guest-to-account transitions.
 - [Quote timing](../tests/integration/quote-clock.test.ts) tests the first and last valid millisecond of the purchase window.
 - [HTTP contracts](../tests/integration/delivery.test.ts) use injected responses to exercise cache headers, redirects, notices and throttling without contacting a host.

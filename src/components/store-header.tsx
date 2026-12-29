@@ -5,6 +5,7 @@ import {Link} from '@/i18n/navigation';
 import {Preferences} from './preferences';
 import {IntentSearch} from './intent-search';
 import {HeaderSearch} from './header-search';
+import {HeaderCompare} from './header-compare';
 import {HeaderCart} from './header-cart';
 import {HeaderWishlist} from './header-wishlist';
 import {StoreNavigation} from '@/app/_components/store-navigation';
@@ -39,6 +40,7 @@ export async function StoreHeader({alternateHref}: {alternateHref?: string | nul
         </div>
         <nav aria-label={t('primaryNav')} className="header-actions">
           <AccountControl />
+          <HeaderCompare />
           <HeaderWishlist />
           <HeaderCart />
           <Preferences alternateHref={alternateHref} labels={{uk: uk('languageShort'), en: en('languageShort')}} />

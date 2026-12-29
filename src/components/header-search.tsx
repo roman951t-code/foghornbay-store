@@ -11,6 +11,7 @@ import {ArrowRight, Clock3, X} from 'lucide-react';
 import {getPathname, usePathname} from '@/i18n/navigation';
 import type {StoreLocale} from '@/i18n/routing';
 import {maxSearchLength, minSuggestionLength, normalizeSearch, type SearchOption, type SearchSuggestions} from '@/lib/catalog-query';
+import {onCatalogReturn} from '@/lib/catalog-return';
 import {clearSuggestionCache, loadSuggestions} from '@/lib/catalog-cache';
 import {clearSearchHistory, readSearchHistory, rememberSearch} from '@/lib/search-history';
 import './header-search.css';
@@ -55,6 +56,10 @@ function SearchBox({initialQuery, intent}: {initialQuery: string; intent?: React
   const response = reply?.key === key ? reply.data : undefined;
   const hasHistory = !query && recent.length > 0;
   const expanded = open && (searching || hasHistory || showHint);
+
+  useEffect(() => {
+    if (open && searching) return onCatalogReturn(() => setRetry(n => n + 1));
+  }, [open, searching]);
 
   useEffect(() => {
     if (!open || !searching) return;

@@ -10,7 +10,9 @@ const routes = [
     '/cabinet/orders/[[...order]]', '/cabinet/reviewed', '/cabinet/sessions', '/cart', '/catalog',
     '/checkout', '/checkout/success/[orderId]', '/demo', '/p/[slug]', '/wishlist'].map(path => '/[locale]' + path),
   '/_global-error', '/_not-found', '/api/account/home', '/api/auth/[...all]', '/api/catalog/search',
-  '/api/catalog/tree', '/api/checkout', '/api/checkout/quote', '/api/health', '/api/live', '/robots.txt', '/sitemap.xml'
+  '/api/catalog/compare', '/api/catalog/tree', '/api/checkout', '/api/checkout/quote', '/api/health', '/api/live',
+  // Database photos are served dynamically and never prerendered.
+  '/local-catalog/[name]', '/robots.txt', '/sitemap.xml'
 ];
 
 function checkInventory(actual, prerendered, seeded) {

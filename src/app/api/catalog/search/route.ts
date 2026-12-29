@@ -8,7 +8,7 @@ import {maxSearchLength, minSuggestionLength} from '@/lib/catalog-query';
 import {getSearchSuggestions} from '@/server/catalog/search';
 import {checkLimit} from '@/server/limits/store';
 import {rejection} from '@/server/limits/windows';
-import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 import {reportFailure} from '@/server/diagnostics/report';
 
 export async function GET(request: Request) {
@@ -21,7 +21,7 @@ export async function GET(request: Request) {
   try {
     const denied = await checkLimit('search');
     if (denied) return rejection(denied);
-    return Response.json(await getSearchSuggestions(getDatabase(), locale, queries[0]), {headers});
+    return Response.json(await getSearchSuggestions(await getCatalogDatabase(), locale, queries[0]), {headers});
   } catch (error) {
     reportFailure('route', '/api/catalog/search', error);
     return Response.json(null, {status: 503, headers});
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
     const denied = await checkLimit('search');
     if (denied) return rejection(denied);
     const {searchByIntent} = await import('@/server/catalog/intent/search');
-    return Response.json(await searchByIntent(getDatabase(), parsed.data.locale, parsed.data.query, mode), {headers});
+    return Response.json(await searchByIntent(await getCatalogDatabase(), parsed.data.locale, parsed.data.query, mode), {headers});
   } catch (error) {
     // Avoid attaching request contents or parsing errors to diagnostics.
     return reject(error instanceof SyntaxError ? 400 : 503);

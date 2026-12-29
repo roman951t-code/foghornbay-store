@@ -5,7 +5,8 @@ const origin = 'http://localhost:3146';
 const runtime = {deployment: null as object | null};
 const check = vi.fn();
 const search = vi.fn();
-const getDatabase = vi.fn(() => ({}));
+const database = {$queryRaw: async () => [{ready: false}]};
+const getDatabase = vi.fn(() => database);
 const report = vi.fn();
 vi.mock('@/env/runtime', () => runtime);
 vi.mock('@/env/server', () => ({getServerEnv: () => ({BETTER_AUTH_URL: origin})}));
@@ -66,7 +67,7 @@ describe('local search request', () => {
     const query = 'x'.repeat(100);
     search.mockResolvedValueOnce({products: [], fallback: false});
     expect((await send({...example, query})).status).toBe(200);
-    expect(search).toHaveBeenCalledWith({}, 'uk', query, 'fixture');
+    expect(search).toHaveBeenCalledWith(database, 'uk', query, 'fixture');
   });
 
   it('does not accept a stale local-only notice after switching to Cloudflare', async () => {
@@ -77,7 +78,7 @@ describe('local search request', () => {
     expect(search).not.toHaveBeenCalled();
     search.mockResolvedValueOnce({products: [], fallback: false});
     expect((await send({...example, mode: 'cloudflare'})).status).toBe(200);
-    expect(search).toHaveBeenCalledWith({}, 'uk', 'sample', 'cloudflare');
+    expect(search).toHaveBeenCalledWith(database, 'uk', 'sample', 'cloudflare');
     vi.stubEnv('NODE_ENV', 'production');
     expect((await send({...example, mode: 'cloudflare'})).status).toBe(404);
   });
@@ -92,7 +93,7 @@ describe('local search request', () => {
     const reply = await send(example);
     expect(reply.status).toBe(200);
     expect(reply.headers.get('Cache-Control')).toBe('private, no-store');
-    expect(search).toHaveBeenCalledWith({}, 'uk', 'sample', 'fixture');
+    expect(search).toHaveBeenCalledWith(database, 'uk', 'sample', 'fixture');
     search.mockRejectedValueOnce(new Error('private sample'));
     const failed = await send(example);
     expect(failed.status).toBe(503);

@@ -9,7 +9,7 @@ import {StoreShell} from '@/components/store-shell';
 import {OrderList} from '@/components/orders/order-list';
 import {readOrderHistory} from '@/server/orders/history';
 import {readStoreAuth} from '@/server/auth/store-session';
-import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 
 type Props = {params: Promise<{locale: string; order?: string[]}>; searchParams: Promise<{page?: string | string[]; perPage?: string | string[]}>};
 export async function generateMetadata({params}: Props) {
@@ -37,7 +37,7 @@ async function OrdersContent({locale, order, searchParams}: {locale: StoreLocale
   const size = cabinetPageSize(query.perPage, 10);
   const page = typeof query.page === 'string' && /^\d+$/.test(query.page) && Number.isSafeInteger(Number(query.page))
     ? Math.max(1, Number(query.page)) : 1;
-  const history = owner ? await readOrderHistory(getDatabase(), owner, locale, page, order?.[0], size) : null;
+  const history = owner ? await readOrderHistory(await getCatalogDatabase(), owner, locale, page, order?.[0], size) : null;
   if (order && !history?.orders.length) notFound();
   const listPage = order ? page : history?.page ?? 1;
   const paramsForList = new URLSearchParams();

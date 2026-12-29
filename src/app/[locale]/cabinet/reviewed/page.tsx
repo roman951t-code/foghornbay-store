@@ -10,7 +10,7 @@ import {parseCatalogQuery, type CatalogParams} from '@/lib/catalog-query';
 import {routing, type StoreLocale} from '@/i18n/routing';
 import {getRecentlyViewed} from '@/server/account/recently-viewed';
 import {readStoreAuth} from '@/server/auth/store-session';
-import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 
 type Props = {params: Promise<{locale: string}>};
 export async function generateMetadata({params}: Props) {
@@ -35,6 +35,6 @@ export default async function RecentlyViewedPage({params, searchParams}: Props &
 async function ViewedContent({locale, page, size}: {locale: StoreLocale; page: number; size: number}) {
   const {session} = await readStoreAuth();
   const owner = session.status === 'authenticated' ? session.user.id : null;
-  const history = owner ? await getRecentlyViewed(getDatabase(), owner, locale) : null;
+  const history = owner ? await getRecentlyViewed(await getCatalogDatabase(), owner, locale) : null;
   return <ViewedHistory key={owner} owner={owner} history={history} locale={locale} requestedPage={page} size={size} />;
 }

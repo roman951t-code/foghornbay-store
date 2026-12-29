@@ -1,7 +1,7 @@
 import 'server-only';
 import type {Prisma, PrismaClient, StoreLocale} from '@/generated/prisma/client';
 import {quantityOfferMinimum, skuLineAmounts} from '@/lib/pricing/basket';
-import {hasQuantityOffer} from '@/server/pricing/quantity-offer';
+import {quantityRules} from '@/server/pricing/quantity-offer';
 import {parseCatalogQuery} from '@/lib/catalog-query';
 import {currencyForLocale, fitsMinorUnits, money, parseUsdToUah} from '@/lib/pricing/money';
 import {readExchangeRate} from '@/server/pricing/exchange-rates';
@@ -57,12 +57,12 @@ export async function getPublicProductBySlug(db: Pick<PrismaClient, '$transactio
     const dimension = commonAxis && product.variants.every(v => labels.has(v.id))
       ? await tx.attributeDefinitionTranslation.findFirst({where: {locale, attribute: {code: axis}}, select: {name: true}})
       : null;
-    const quantityOffer = hasQuantityOffer(product.slug);
+    const participates=await quantityRules(tx,product.variants.map(v=>v.id));
     const variants = product.variants.map(variant => {
       const line = {id: variant.id, sku: variant.sku, stock: variant.stock, label: labels.get(variant.id) ?? null};
       if (currency === 'UAH' && !rate) return {...line, price: null, regular: null, quantityPrice: undefined};
       const {unit, net, quantityUnit} = skuLineAmounts({baseUnitUsdCents: variant.priceUsdCents, quantity: 1,
-        markdownBps: variant.markdown?.basisPoints, quantityOffer}, currency, rate);
+        markdownBps: variant.markdown?.basisPoints, quantityOffer:participates(variant.id,product.slug)}, currency, rate);
       if (!fitsMinorUnits(unit)) return {...line, price: null, regular: null, quantityPrice: undefined};
       return {...line, price: money(currency, net), regular: unit !== net ? money(currency, unit) : null,
         quantityPrice: variant.stock >= quantityOfferMinimum && quantityUnit !== null ? money(currency, quantityUnit) : undefined};

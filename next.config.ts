@@ -8,6 +8,9 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
+    // Only bundled assets can become persistent optimizer derivatives.
+    localPatterns: ['demo-catalog', 'hosted-catalog', 'cart', 'brand', '_next/static/media']
+      .map(directory => ({pathname: '/' + directory + '/**'})),
     formats: ['image/avif', 'image/webp'],
     qualities: [70, 75],
     // Keep small thumbnails and offer 1x and 2x candidates for the 300px card cap.

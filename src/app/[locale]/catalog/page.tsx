@@ -6,7 +6,7 @@ import {routing} from '@/i18n/routing';
 import {ListingResults} from '@/components/listing-results';
 import {parseCatalogQuery, type CatalogParams} from '@/lib/catalog-query';
 import {getCatalogListing} from '@/server/catalog/category-tree';
-import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 
 export const dynamic = 'force-dynamic';
 type Props = {params: Promise<{locale: string}>; searchParams: Promise<CatalogParams>};
@@ -26,7 +26,7 @@ export default async function CatalogPage({params, searchParams}: Props) {
   const t = await getTranslations('Directory');
   const filters = await searchParams;
   const query = parseCatalogQuery(filters);
-  const {categories, collections, listing} = await getCatalogListing(getDatabase(), locale, query);
+  const {categories, collections, listing} = await getCatalogListing(await getCatalogDatabase(), locale, query);
   const selectedCollection = collections.find(collection => collection.slug === query.collection);
   const title = query.search ? t('searchTitle', {query: query.search})
     : query.newArrivals ? t('newArrivals') : selectedCollection?.title ?? t(query.promotional ? 'promotional' : 'title');

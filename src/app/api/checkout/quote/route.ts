@@ -1,11 +1,11 @@
 import type {QuoteView} from '@/lib/checkout-view';
 import {checkoutQuote} from '@/server/checkout/checkout-quote';
 import {checkoutError, checkoutPost, checkoutResponse} from '@/server/checkout/http';
-import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 
 export async function POST(request: Request) {
   return checkoutPost('/api/checkout/quote', request, async (userId, body) => {
-    const result = await checkoutQuote(getDatabase(), userId, body);
+    const result = await checkoutQuote(await getCatalogDatabase(), userId, body);
     if (result.kind === 'quote') {
       // A type check alone would also serialize the internal pricing snapshot.
       const {kind, id, revision, issuedAt, expiresAt, confirmed, reason, address, carrier, couponCode,

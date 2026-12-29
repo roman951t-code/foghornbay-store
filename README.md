@@ -1,6 +1,6 @@
 # FOGHORNBAY
 
-A bilingual electronics store built with Next.js, TypeScript and PostgreSQL. Search the catalog in English or Ukrainian, compare product variants and place a demo order. Cancelling a pending order restores the stock you just reserved.
+A bilingual electronics store built with Next.js, TypeScript and PostgreSQL. Search the catalog in English or Ukrainian, compare two products side by side and place a demo order. Cancelling a pending order restores the stock you just reserved.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/store_dark.webp">
@@ -33,6 +33,7 @@ A bilingual electronics store built with Next.js, TypeScript and PostgreSQL. Sea
 - **Checkout under concurrency.** The server rechecks a versioned quote in a serializable transaction. A retry with the same idempotency key can recover the receipt without reserving stock twice. [Order placement](src/server/checkout/place-order.ts)
 - **Account continuity.** One-time codes verify profile contact changes. Customers can manage sessions, save a delivery address and reorder available items at current prices. [Identity](src/server/auth) · [Order history](src/server/orders)
 - **Bilingual product search.** The optional [hybrid ranker](src/server/catalog/intent/ranking.ts) combines keyword matches and BGE-M3 embeddings. PostgreSQL supplies live availability and prices. Exact names and SKUs skip inference. [Try the offline demo](docs/AI_SEARCH.md)
+- **Product comparison.** Hover over a card or focus it with the keyboard to preview specifications. Use the scales on a card or product page to select two models, then open the header scales to compare them. [Local AI matching](docs/AI_SEARCH.md#compare-two-products) runs without an API key.
 - **Responsive storefront.** Localized routes, light and dark themes, keyboard controls, reduced motion and responsive product photos share the same components across device sizes. [Catalog components](src/components/catalog)
 
 ## Run locally

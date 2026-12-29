@@ -6,7 +6,7 @@ import {cartEdit, cartTransfer, cartVersion, editedQuantity, editFeedback, maxCa
 import {convertedMinor, currencyForLocale, fitsMinorUnits, money, parseUsdToUah} from '@/lib/pricing/money';
 import {publishedProduct} from '@/server/catalog/published-product';
 import {readExchangeRate} from '@/server/pricing/exchange-rates';
-import {hasQuantityOffer} from '@/server/pricing/quantity-offer';
+import {quantityRules} from '@/server/pricing/quantity-offer';
 import {quantityOfferMinimum} from '@/lib/pricing/basket';
 
 type Database = Pick<PrismaClient, '$transaction'>;
@@ -21,12 +21,13 @@ export async function readCartOffers(tx: Tx, locale: StoreLocale, ids: string[],
   });
   const fx = currency === 'UAH' ? await readExchangeRate(tx) : null;
   const rate = fx && parseUsdToUah(fx.usdToUah);
+  const participates=await quantityRules(tx,variants.map(v=>v.id));
   const matching = expectedSkus ? variants.filter(variant => expectedSkus.get(variant.id) === variant.sku) : variants;
   return new Map(matching.map(variant => {
     const base = money('USD', BigInt(variant.priceUsdCents));
     const minor = currency === 'USD' || rate ? convertedMinor(base, currency, rate) : null;
     return [variant.id, {stock: variant.stock, markdownBps: variant.markdown?.basisPoints ?? 0,
-      quantityOffer: variant.stock >= quantityOfferMinimum && !variant.markdown?.basisPoints && hasQuantityOffer(variant.product.slug),
+      quantityOffer: variant.stock >= quantityOfferMinimum && !variant.markdown?.basisPoints && participates(variant.id,variant.product.slug),
       unitPrice: minor !== null && fitsMinorUnits(minor) ? money(currency, minor) : null}];
   }));
 }

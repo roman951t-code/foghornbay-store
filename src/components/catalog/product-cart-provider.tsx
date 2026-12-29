@@ -1,5 +1,6 @@
 'use client';
 
+import {onCatalogReturn} from '@/lib/catalog-return';
 import {useToast} from '@/components/ui/toast';
 
 import {createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
@@ -91,18 +92,14 @@ function CartMembership({children, userId, locale, unavailable}: {
     const controller = new AbortController();
     lifetime.current = controller;
     queueMicrotask(() => { if (!controller.signal.aborted) void reload(); });
-    const onVisible = () => { if (document.visibilityState === 'visible') void reload(); };
-    const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) void reload(); };
-    document.addEventListener('visibilitychange', onVisible);
-    window.addEventListener('pageshow', onPageShow);
+    const stop = onCatalogReturn(() => void reload());
     if (typeof BroadcastChannel !== 'undefined') {
       channel.current = new BroadcastChannel('foghorn-cart');
       channel.current.onmessage = () => { void reload(); };
     }
     return () => {
       controller.abort();
-      document.removeEventListener('visibilitychange', onVisible);
-      window.removeEventListener('pageshow', onPageShow);
+      stop();
       channel.current?.close();
       channel.current = null;
     };

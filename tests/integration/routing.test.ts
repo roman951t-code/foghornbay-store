@@ -12,7 +12,7 @@ it('checks API hosts without locale routing and keeps dotted catalog paths disti
       expect(unstable_doesMiddlewareMatch({config, url: origin + prefix + path})).toBe(true);
     }
   }
-  for (const path of ['/api/health', '/api/catalog/tree', '/api/auth/callback/google', '/api/checkout']) {
+  for (const path of ['/local-catalog/example.jpg', '/api/health', '/api/catalog/tree', '/api/auth/callback/google', '/api/checkout']) {
     expect(unstable_doesMiddlewareMatch({config, url: origin + path})).toBe(true);
     const response = routeLocale(new NextRequest(origin + path));
     expect(response.headers.get('x-middleware-next')).toBe('1');

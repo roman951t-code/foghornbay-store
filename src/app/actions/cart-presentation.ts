@@ -10,6 +10,7 @@ import {getCartPresentationBatch} from '@/server/cart/presentation';
 import {eligibleCoupon} from '@/server/pricing/price-basket';
 import {readExchangeRate} from '@/server/pricing/exchange-rates';
 import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 
 export async function readCartPresentationBatch(expectedUser: string | null, locale: string, batch: CartSnapshot) {
   const language = z.enum(routing.locales).parse(locale);
@@ -17,7 +18,7 @@ export async function readCartPresentationBatch(expectedUser: string | null, loc
   const userId = session.status === 'authenticated' ? session.user.id : null;
   if (session.status === 'unavailable' || userId !== expectedUser) throw new Error('Cart session changed');
   await requireCapacity('basket', userId);
-  return getCartPresentationBatch(getDatabase(), userId, language, batch);
+  return getCartPresentationBatch(await getCatalogDatabase(), userId, language, batch);
 }
 
 export async function readCartCoupon(expectedUser: string | null, input: string, fxVersion: number | null) {

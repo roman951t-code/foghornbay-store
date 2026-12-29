@@ -8,6 +8,7 @@ export type CardVariant = {
 };
 export type CatalogProduct = {
   id: string; slug: string; name: string; price: Money | null; inStock: boolean;
+  specs?: {code: string; name: string; label: string}[];
   categoryHref?: string; isNew?: boolean;
   images: {url: string; alt: string}[]; variants: CardVariant[];
   reviewCount: number; rating: number | null;
@@ -95,7 +96,8 @@ export type CatalogBranch = {
 // Keep public card props explicit. The offer comes from variants, never the aggregate price.
 export function cardData(product: CatalogProduct): CardData {
   const {id, slug, name, inStock, isNew, categoryHref, images, variants, reviewCount, rating} = product;
-  return {id, slug, name, inStock, ...(isNew && {isNew}), categoryHref, images: images.slice(0, 3), variants, reviewCount, rating};
+  return {id, slug, name, inStock, ...(isNew && {isNew}), categoryHref,
+    ...(product.specs?.length && {specs: product.specs}), images: images.slice(0, 3), variants, reviewCount, rating};
 }
 
 export type CardData = Omit<CatalogProduct, 'price'>;

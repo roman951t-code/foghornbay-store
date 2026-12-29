@@ -4,7 +4,7 @@ type Dictionary = typeof import('../../messages/en.json');
 type Namespace = keyof Dictionary;
 
 const shared = [
-  'Auth', 'Cart', 'Catalog', 'CatalogDialog', 'NotFound', 'PageError',
+  'Auth', 'Cart', 'Catalog', 'CatalogDialog', 'Compare', 'NotFound', 'PageError',
   'ProductCard', 'Search', 'ServiceStrip', 'Sidebar', 'Toast'
 ] as const satisfies readonly Namespace[];
 

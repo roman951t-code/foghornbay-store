@@ -8,6 +8,7 @@ import {formatMoney, formatProductSaving} from '@/i18n/format';
 import type {StoreLocale} from '@/i18n/routing';
 import {cardOffer, type CardData} from '@/lib/catalog-query';
 import {CardPurchase} from './card-purchase';
+import {CardCompare} from './card-compare';
 import {CardWish} from './card-wish';
 import {CardPhoto} from './card-photo';
 import {RatingStars} from './rating-stars';
@@ -56,6 +57,14 @@ export function ProductCard({product, locale}: {product: CardData; locale: Store
           {reviewLabel}
         </Link>
       </div>
+    </div>
+    <div className="card-specs">
+      <CardCompare slug={product.slug} name={product.name} />
+      {!!product.specs?.length && <dl>
+        {product.specs.map(({code, name, label}) => <div key={code}>
+          <dt>{name}</dt><dd>{label}</dd>
+        </div>)}
+      </dl>}
     </div>
   </article>;
 }

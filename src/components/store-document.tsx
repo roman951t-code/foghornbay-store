@@ -3,17 +3,19 @@ import {NextIntlClientProvider} from 'next-intl';
 import {useClientMessages} from '@/i18n/client-messages';
 import type {StoreLocale} from '@/i18n/routing';
 import type {AuthFeatures, StoreSession} from '@/lib/auth';
+import {ComparisonProvider} from './comparison-selection';
 import {ToastProvider} from './ui/toast';
 import {NavigationProgress} from './ui/navigation-progress';
 import {Providers} from './providers';
 import {SessionProvider} from './auth/session-provider';
+import {OfferRefresh} from './catalog/offer-refresh';
 import {ProductCartProvider} from './catalog/product-cart-provider';
 import {WishlistProvider} from './catalog/wishlist-provider';
 import '@/app/globals.css';
 
 // Cart and wishlist membership reset their subtree whenever the shopper changes.
 export function ShoppingProviders({locale, children}: {locale: StoreLocale; children: ReactNode}) {
-  return <WishlistProvider><ProductCartProvider locale={locale}>{children}</ProductCartProvider></WishlistProvider>;
+  return <WishlistProvider><ProductCartProvider locale={locale}><OfferRefresh />{children}</ProductCartProvider></WishlistProvider>;
 }
 
 export function StoreDocument({locale, auth, nonce, children}: {
@@ -23,7 +25,7 @@ export function StoreDocument({locale, auth, nonce, children}: {
   return <html lang={locale} suppressHydrationWarning><body>
     <NextIntlClientProvider messages={messages}><Providers nonce={nonce}><SessionProvider initialSession={auth?.session} features={auth?.features}>
       <Suspense fallback={null}><NavigationProgress /></Suspense>
-      <ToastProvider>{children}</ToastProvider>
+      <ToastProvider><ComparisonProvider>{children}</ComparisonProvider></ToastProvider>
     </SessionProvider></Providers></NextIntlClientProvider>
   </body></html>;
 }

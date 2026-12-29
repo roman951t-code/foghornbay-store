@@ -3,7 +3,7 @@ import {routing} from '@/i18n/routing';
 import {getCatalogNavigation} from '@/server/catalog/category-tree';
 import {checkLimit} from '@/server/limits/store';
 import {rejection} from '@/server/limits/windows';
-import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 import {reportFailure} from '@/server/diagnostics/report';
 
 export async function GET(request: Request) {
@@ -13,7 +13,7 @@ export async function GET(request: Request) {
   try {
     const denied = await checkLimit('tree');
     if (denied) return rejection(denied);
-    return Response.json(await getCatalogNavigation(getDatabase(), locale), {headers});
+    return Response.json(await getCatalogNavigation(await getCatalogDatabase(), locale), {headers});
   } catch (error) {
     reportFailure('route', '/api/catalog/tree', error);
     return Response.json(null, {status: 503, headers});

@@ -17,7 +17,7 @@ import {routing} from '@/i18n/routing';
 import {promotionalSelection} from '@/lib/catalog-query';
 import {getCatalogDirectory} from '@/server/catalog/category-tree';
 import {getPublicHomeFeatures} from '@/server/content/public-content';
-import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 import '@/components/home.css';
 
 export const dynamic = 'force-dynamic';
@@ -39,7 +39,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const [t, directoryText] = await Promise.all([getTranslations('Home'), getTranslations('Directory')]);
-  const db = getDatabase();
+  const db = await getCatalogDatabase();
   const [directory, features] = await Promise.all([
     getCatalogDirectory(db, locale).catch(() => null),
     getPublicHomeFeatures(db, locale).catch(() => null)

@@ -13,7 +13,7 @@ import {CatalogBreadcrumbs} from '@/components/catalog/breadcrumbs';
 import {Link} from '@/i18n/navigation';
 import {routing, type StoreLocale} from '@/i18n/routing';
 import {getPublicCategory} from '@/server/catalog/category-tree';
-import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 
 export const dynamic = 'force-dynamic';
 type Props = {params: Promise<{locale: string; segments: string[]}>; searchParams?: Promise<CatalogParams>};
@@ -22,7 +22,7 @@ type Props = {params: Promise<{locale: string; segments: string[]}>; searchParam
 // and the page even when Next supplies separate objects with repeated filter values.
 const readCategory = cache(async (locale: StoreLocale, query: string, ...segments: string[]) => {
   const filters: CatalogParams = JSON.parse(query);
-  const category = await getPublicCategory(getDatabase(), locale, segments, parseCatalogQuery(filters));
+  const category = await getPublicCategory(await getCatalogDatabase(), locale, segments, parseCatalogQuery(filters));
   if (!category) notFound();
   return category;
 });

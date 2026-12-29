@@ -7,6 +7,7 @@ import {z} from 'zod';
 import {Prisma} from '@/generated/prisma/client';
 import {readStoreAuth} from '@/server/auth/store-session';
 import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 import {createOwnReview, deleteOwnReview, updateOwnReview, type ReviewInput, type ReviewEdit} from '@/server/reviews/reviews';
 
 type Result = 'reviewPosted' | 'reviewEdited' | 'reviewDeleted' | 'reviewChanged';
@@ -31,7 +32,7 @@ async function writeReview(expectedUser: string, mutate: (userId: string) => Pro
 
 export async function submitProductReview(expectedUser: string, productId: string, input: ReviewInput) {
   return writeReview(expectedUser, async owner => {
-    await createOwnReview(getDatabase(), owner, productId, input);
+    await createOwnReview(await getCatalogDatabase(), owner, productId, input);
     return 'reviewPosted';
   });
 }

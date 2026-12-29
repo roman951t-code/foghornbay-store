@@ -7,7 +7,7 @@ import {CabinetPagination} from '@/components/account/cabinet-pagination';
 import {ProductCard} from '@/components/catalog/product-card';
 import {parseWishlistSelection} from '@/lib/wishlist-pages';
 import {getSharedWishlist} from '@/server/wishlist/items';
-import {getDatabase} from '@/server/db';
+import {getCatalogDatabase} from '@/server/catalog/publication';
 import {StoreShell} from '@/components/store-shell';
 import {routing} from '@/i18n/routing';
 import {cardData, parseCatalogQuery, type CatalogParams} from '@/lib/catalog-query';
@@ -31,7 +31,7 @@ export default async function WishlistPage({params, searchParams}: Props) {
   const {page, sort} = parsed;
   if (query.shared !== undefined) {
     const slugs = parseWishlistSelection(query.shared);
-    const listing = slugs.length ? await getSharedWishlist(getDatabase(), locale, slugs, parsed) : null;
+    const listing = slugs.length ? await getSharedWishlist(await getCatalogDatabase(), locale, slugs, parsed) : null;
     const t = await getTranslations('Wishlist');
     const list = await getTranslations('Listing');
     const alternate = '/wishlist?shared=' + slugs.join('.') + '&page=' + page + '&perPage=' + size + '&sort=' + sort;

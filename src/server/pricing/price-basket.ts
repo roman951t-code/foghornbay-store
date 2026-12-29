@@ -1,7 +1,7 @@
 import 'server-only';
 import type {Prisma, PrismaClient, StoreLocale} from '@/generated/prisma/client';
 import {calculateBasket, quantityOfferMinimum, type CouponTerms} from '@/lib/pricing/basket';
-import {hasQuantityOffer} from './quantity-offer';
+import {quantityRules} from './quantity-offer';
 import {currencyForLocale, money, type Money} from '@/lib/pricing/money';
 import {publishedProduct} from '@/server/catalog/published-product';
 import {readExchangeRate} from './exchange-rates';
@@ -62,12 +62,13 @@ export async function priceBasket(db: PrismaClient, input: BasketRequest) {
       where: {id: {in: ids}, product: publishedProduct(locale)},
       select: {id: true, stock: true, priceUsdCents: true, product: {select: {slug: true}}, markdown: {select: {basisPoints: true}}}
     });
+    const participates=await quantityRules(tx,ids);
     const byId = new Map(variants.map(row => [row.id, row]));
     const pricedLines = lines.map(({variantId, quantity}) => {
       const variant = byId.get(variantId);
       if (!variant) throw new Error('SKU_UNAVAILABLE');
       return {variantId, quantity, baseUnitUsdCents: variant.priceUsdCents, markdownBps: variant.markdown?.basisPoints,
-        quantityOffer: variant.stock >= quantityOfferMinimum && hasQuantityOffer(variant.product.slug)};
+        quantityOffer: variant.stock >= quantityOfferMinimum && participates(variant.id,variant.product.slug)};
     });
     const coupon = code ? await eligibleCoupon(tx, code, at, customerId) : undefined;
     return {locale, fx, ...calculateBasket({currency, usdToUah: fx.usdToUah, lines: pricedLines,
