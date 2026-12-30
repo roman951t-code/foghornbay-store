@@ -418,10 +418,10 @@ img[data-image-pending] {background-color: var(--skeleton);}
   --icon-focus-ink: var(--surface);
 }
 
-:where(h1:not(.sr-only, .catalog-path h1), .rail-heading h2, .store-heading) {
+:where(h1:not(.sr-only, .catalog-path h1, [data-catalog-unavailable] h1), .rail-heading h2, .store-heading) {
   position: relative; padding-inline-start: 1rem;
 }
-:where(h1:not(.sr-only, .catalog-path h1), .rail-heading h2, .store-heading)::before {
+:where(h1:not(.sr-only, .catalog-path h1, [data-catalog-unavailable] h1), .rail-heading h2, .store-heading)::before {
   content: ""; position: absolute; inset-inline-start: 0; top: calc((1lh - 1em) / 2);
   height: 1em; width: .25rem; border-radius: .25rem; background: var(--heading-accent);
 }
@@ -734,6 +734,8 @@ a.text-store-link {font-size: var(--store-link-size);}
 @media (width < 352px) {
   .store-header { --spacing-control: 2.75rem; }
   .store-header .store-button.store-icon { min-width: 2.75rem; width: 2.75rem; }
+  /* Keep the theme control reachable with a classic scrollbar at 320px. */
+  .store-header .header-actions .store-button.store-icon { min-width: 2.5rem; flex-shrink: 1; }
 }
 @media (536px <= width < 580px), (960px <= width < 1090px) {
   .store-header .header-actions { gap: .25rem; }

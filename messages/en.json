@@ -110,6 +110,7 @@
     "shipping": "Delivery in Ukraine and abroad",
     "returns": "14-day returns",
     "empty": "There are no published products yet.",
+    "retryCatalog": "Try again in a moment to see current prices and availability.",
     "unavailable": "We couldn’t load these products. Refresh the page or browse the catalog."
   },
   "Carriers": {

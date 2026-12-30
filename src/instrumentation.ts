@@ -11,7 +11,7 @@ export async function register() {
 }
 
 export const onRequestError: Instrumentation.onRequestError = async (error, _request, context) => {
-  if (process.env.NEXT_RUNTIME !== 'nodejs' || !process.env.STORE_SENTRY_ENVIRONMENT) return;
+  if (process.env.NEXT_RUNTIME !== 'nodejs') return;
   try {
     const {reportFailure} = await import('./server/diagnostics/report');
     reportFailure(context.routeType, context.routePath, error);

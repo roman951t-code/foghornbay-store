@@ -20,6 +20,12 @@ The [card photo](../src/components/catalog/card-photo.tsx) uses the browser's re
 
 [Category navigation](../src/server/catalog/category-tree.ts) groups published products by category, ranks localized examples and chooses a photo independently. This keeps a category's count correct when a product has several photos or none. The server rolls direct groups up into the tree. The [public home query](../src/server/content/public-content.ts) reads shared collection cards once and restores editorial order.
 
+## A slow first connection
+
+The [catalog pool](../src/server/db/catalog-pool.ts) gives catalog preparation one more chance to acquire a client after a transient connection failure. Each attempt has a five-second timeout. A full pool, invalid credentials and certificate errors do not trigger a retry. The pool never repeats a statement that reached PostgreSQL. This matters because the first catalog request can publish a scheduled product.
+
+If the database remains unreachable, the home page offers a reload and a catalog link in the current language. It displays no cached offers or stock. A successful HTTP response can therefore contain recovery controls. The [connection tests](../tests/integration/catalog-connection.test.ts) cover a stalled handshake, request isolation and protection against replay. The server logs recovery and failure codes under `store-availability` without extra network requests.
+
 ## Reuse catalog data in a browser tab
 
 The [catalog cache](../src/lib/catalog-cache.ts) stores two public category trees for up to 60 seconds and 20 suggestion results for up to 30 seconds. Keys include the locale and normalized search text where applicable. Reuse does not extend expiry. Failed and cancelled requests can be retried immediately. The cache lives in the document and clears suggestions when the visitor clears search history. HTTP reads still use `no-store`. Purchase prices, inventory and account data stay outside this cache.
