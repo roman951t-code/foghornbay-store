@@ -1,5 +1,5 @@
 import {describe, expect, it, vi} from 'vitest';
-import {liveReadings, names, quotaReport, snapshot, type Snapshot} from '../../scripts/operations/quotas';
+import {liveReadings, names, quotaReport, recordReading, snapshot, type Snapshot} from '../../scripts/operations/quotas';
 
 const now = new Date('2026-12-25T12:00:00Z');
 const at = now.toISOString();
@@ -23,6 +23,22 @@ describe('operator quota checks', () => {
     for (const invalid of [{limit: 0}, {used: -1}, {used: null}, {at: 'unknown'}, {key: 'unexpected'}]) {
       expect(snapshot.safeParse({netlifyCredits: {...local.netlifyCredits, ...invalid}}).success).toBe(false);
     }
+  });
+
+  it.each(['netlifyCredits'] as const)('warns on rapid %s usage without carrying over resets', name => {
+    const readings = structuredClone(local);
+    const sample = (used:number, limit:number, minutes:number) => {
+      const when = new Date(now.getTime() + minutes * 60000);
+      recordReading(readings,name,{used,limit,at:when.toISOString()});
+      return quotaReport(snapshot.parse(readings),when);
+    };
+    expect(sample(6,100,60).exit).toBe(2);
+    expect(sample(2,100,61).exit).toBe(0);
+    expect(sample(12,200,62).exit).toBe(0);
+    expect(sample(36,200,123).exit).toBe(0);
+    const high = sample(190,200,126);
+    expect(high.exit).toBe(3);
+    expect(high.rows.some(row=>row.text.includes('Rapid increase'))).toBe(true);
   });
 
   it('reads only the expected provider endpoints, converts units and keeps dashboard-only metrics', async () => {

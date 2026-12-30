@@ -294,6 +294,12 @@ export async function runHostedCatalog(browser: Browser, origin: string, nonce: 
       page.setDefaultTimeout(15000);
       try {
         const errors: string[] = [];
+        page.on('request', request => {
+          const headers = request.headers();
+          if ('next-router-prefetch' in headers || 'next-router-segment-prefetch' in headers) {
+            errors.push('Unexpected route prefetch for ' + new URL(request.url()).pathname);
+          }
+        });
         page.on('pageerror', () => errors.push('page'));
         page.on('response', r => { if (r.request().resourceType() === 'image' && r.status() >= 400) errors.push('image'); });
         const sample = await galleries(page, prefix, text.products['luna-round'].alt, width, theme, dir);

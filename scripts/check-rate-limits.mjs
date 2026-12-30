@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync, globSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {URLPattern} from 'node:url';
 import {config as catalog} from '../netlify/edge-functions/limit-catalog.ts';
 import {config as auth} from '../netlify/edge-functions/limit-sign-in.ts';
 
@@ -23,6 +24,16 @@ export function checkRateLimits(root) {
     assert.deepEqual(config.rateLimit, {windowLimit, windowSize: 60, aggregateBy: ['ip', 'domain']},
       `Unexpected ${name} rate limit`);
   }
+  const browse = new URLPattern({pathname: catalog.path});
+  const login = new URLPattern({pathname: auth.path});
+  for (const pathname of ['/', '/uk', '/catalog', '/uk/c/audio', '/p/product',
+    '/api/catalog/search', '/api/catalog/tree', '/api/catalog/compare']) {
+    assert.ok(browse.test({pathname}) && !login.test({pathname}), 'Unexpected browsing scope: ' + pathname);
+  }
+  for (const pathname of ['/checkout','/api/checkout','/api/auth/callback/google','/_next/image']) {
+    assert.ok(!browse.test({pathname}) && !login.test({pathname}), 'Unexpected limit: ' + pathname);
+  }
+  assert.ok(login.test({pathname:'/api/auth/sign-in/email'}), 'Missing sign-in protection');
 }
 
 if (import.meta.main) {
