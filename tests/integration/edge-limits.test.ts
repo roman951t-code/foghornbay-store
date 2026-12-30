@@ -16,7 +16,7 @@ describe('Netlify admission before Next.js', () => {
   });
 
   it('shares one catalog rule and a separate sign-in and verification rule', () => {
-    for (const path of ['/api/catalog/search', '/api/catalog/tree']) {
+    for (const path of ['/api/catalog/search', '/api/catalog/tree', '/api/catalog/compare']) {
       expect(match(path), path).toEqual([true, false]);
     }
     for (const path of ['sign-in/email', 'sign-in/email-otp', 'sign-in/social', 'sign-up/email',
@@ -29,11 +29,25 @@ describe('Netlify admission before Next.js', () => {
     expect(auth.default()).toBeUndefined();
   });
 
+  it('covers localized browsing without charging static files or checkout to the same window', () => {
+    for (const prefix of ['', '/en', '/uk']) {
+      for (const entry of ['', '/catalog', '/c/audio', '/c/audio/headphones', '/p/rill-podcast', '/p/model.2']) {
+        const path = prefix + entry || '/';
+        expect(match(path), path).toEqual([true, false]);
+        if (path !== '/') expect(match(path + '/'), path).toEqual([true, false]);
+      }
+      for (const entry of ['/checkout','/cart','/cabinet','/wishlist','/catalogue','/privacy']) {
+        expect(match(prefix + entry), entry).toEqual([false, false]);
+      }
+    }
+  });
+
   it('leaves unrelated routes, callbacks and sign-out outside the two rules', () => {
     for (const path of ['/api/auth/callback/google', '/api/auth/sign-out', '/api/auth/get-session',
       '/api/auth/account-sessions', '/api/auth/end-account-session', '/api/auth/delete-store-account',
       '/api/account/home', '/api/checkout', '/api/checkout/quote', '/api/health', '/api/live',
-      '/api/catalog/search-more', '/api/auth/sign-up/email-other', '/catalog']) {
+      '/api/catalog/search-more', '/api/auth/sign-up/email-other', '/_next/image', '/_next/static/bundle.js',
+      '/robots.txt', '/sitemap.xml', '/demo-catalog/photo.jpg', '/hosted-catalog/photo.jpg']) {
       expect(match(path), path).toEqual([false, false]);
     }
   });

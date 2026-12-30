@@ -2,7 +2,7 @@ import {execFile} from 'node:child_process';
 import {mkdir, readFile, rename, writeFile} from 'node:fs/promises';
 import {createInterface} from 'node:readline/promises';
 import {setTimeout as wait} from 'node:timers/promises';
-import {liveReadings, meters, names, quotaReport, snapshot, type Snapshot} from './quotas';
+import {liveReadings, meters, names, quotaReport, recordReading, snapshot, type Snapshot} from './quotas';
 
 const path = '.local/quota-usage.json';
 
@@ -25,7 +25,7 @@ async function record(provider: string) {
       if (!answer) continue;
       if (!/^\d+(?:\.\d+)?\/\d+(?:\.\d+)?$/.test(answer)) throw new Error('Expected numbers');
       const [used, limit] = answer.split('/').map(Number);
-      values[name] = {used, limit, at: new Date().toISOString()};
+      recordReading(values,name,{used, limit, at: new Date().toISOString()});
     }
     const data = JSON.stringify(snapshot.parse(values), null, 2) + '\n';
     await mkdir('.local', {recursive: true, mode: 0o700});
@@ -47,7 +47,8 @@ async function main() {
     const now = new Date();
     const local = await read();
     const report = quotaReport(live ? await liveReadings(local, process.env, now) : local, now);
-    const levels = report.rows.map(row => row.level).join(',');
+    // Alert on a sudden jump even if a team meter was already critical.
+    const levels = report.rows.map(row => row.level + (row.spike ? '+' : '')).join(',');
     console.log(now.toISOString(), live ? 'Dashboard and configured API readings' : 'Dashboard readings');
     for (const row of report.rows) console.log(row.text);
     if (!watch) {

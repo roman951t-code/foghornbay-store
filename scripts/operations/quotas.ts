@@ -12,9 +12,19 @@ export type Meter = keyof typeof meters;
 export const names = Object.keys(meters) as Meter[];
 const amount = z.number().nonnegative();
 const ceiling = z.number().positive();
-const reading = z.strictObject({used: amount, limit: ceiling, at: z.iso.datetime()});
+const point = z.strictObject({used: amount, limit: ceiling, at: z.iso.datetime()});
+const reading = point.extend({previous: point.optional()});
 export const snapshot = z.partialRecord(z.enum(names), reading);
 export type Snapshot = z.infer<typeof snapshot>;
+
+// Keep just one comparison for manual Netlify readings, without a history of requests.
+export function recordReading(samples: Snapshot, name: Meter, current: z.infer<typeof point>) {
+  const last = samples[name];
+  const compare = name === 'netlifyCredits';
+  samples[name] = compare && last
+    ? {...current, previous: {used:last.used, limit:last.limit, at:last.at}}
+    : current;
+}
 
 export function quotaReport(samples: Snapshot, now: Date) {
   const rows = names.map(name => {
@@ -24,13 +34,17 @@ export function quotaReport(samples: Snapshot, now: Date) {
     const expired = age === undefined || age < 0 || age >= 86_400_000 ||
       (name === 'resendDaily' && value?.at.slice(0, 10) !== now.toISOString().slice(0, 10));
     if (!value || expired) {
-      return {level: 1, text: (value ? 'STALE ' : 'UNKNOWN ') + meters[name]};
+      return {level: 1, spike: false, text: (value ? 'STALE ' : 'UNKNOWN ') + meters[name]};
     }
     const fraction = value.used / value.limit;
-    const level = fraction >= 0.9 ? 3 : fraction >= 0.7 ? 2 : 0;
+    const last = value.previous;
+    const interval = last ? Date.parse(value.at) - Date.parse(last.at) : 0;
+    const spike = !!last && last.limit === value.limit && interval > 0 && interval <= 3_600_000 &&
+      value.used - last.used >= value.limit * 0.05;
+    const level = fraction >= 0.9 ? 3 : fraction >= 0.7 || spike ? 2 : 0;
     const label = ['OK', '', 'WARNING', 'CRITICAL'][level];
-    return {level, text: label + ' ' + meters[name] + ' ' + Math.floor(fraction * 1000) / 10 + '% (' +
-      value.used + '/' + value.limit + ')'};
+    return {level, spike, text: label + ' ' + meters[name] + ' ' + Math.floor(fraction * 1000) / 10 + '% (' +
+      value.used + '/' + value.limit + ')' + (spike ? ' · Rapid increase since last reading' : '')};
   });
   return {rows, exit: Math.max(...rows.map(row => row.level))};
 }

@@ -33,10 +33,10 @@ The [two edge functions](../netlify/edge-functions) share the [Netlify Free allo
 
 | Group | Paths | Requests per minute |
 | --- | --- | --- |
-| Catalog | `/api/catalog/search` and `/api/catalog/tree` combined | 150 |
+| Browsing | Home, catalog, category and product pages in either locale, plus `/api/catalog/search`, `/api/catalog/tree` and `/api/catalog/compare` | 150 |
 | Authentication | `sign-in/*`, `sign-up/email`, `email-otp/*`, `demo/*` and `profile/*` under `/api/auth/` | 60 |
 
-The [application limiter](../src/server/limits/store.ts) handles `/api/catalog/compare` separately at 30 requests per minute. It adds no edge rule.
+The [application limiter](../src/server/limits/store.ts) handles `/api/catalog/compare` separately at 30 requests per minute. It shares the browsing rule at the edge. Server Actions sent to matching pages also share that window.
 
 Admitted requests continue to Next.js. Google callbacks, sign-out, session reads, checkout and health probes stay outside these rules. PostgreSQL still enforces its independent application limits, including 120 searches and 30 tree reads per minute. Liveness stays database-free.
 
@@ -52,6 +52,8 @@ npm run check:quotas -- --record neon
 npm run check:quotas -- --record resend
 npm run check:quotas -- --watch
 ```
+
+Two Netlify readings at most an hour apart trigger a warning when consumption rises by five percentage points or more. Check for production releases before attributing the increase to visitors. Enter fresh dashboard readings to detect changes.
 
 The [monitor](../scripts/operations/check-quotas.ts) reports every hour while running. Changes into an alert state ring the terminal bell and request a local notification on macOS. Keep Terminal open and allow notifications. Check each row. A single run returns the highest exit code. Zero means all readings are below 70%, one flags missing or stale data, two means at least 70% and three means at least 90%. Review current usage and expected demand at 70%. At 90% pause optional work and check release headroom. The tool never changes a plan or stops traffic. Refresh readings within 24 hours and daily mail counts after UTC midnight.
 
