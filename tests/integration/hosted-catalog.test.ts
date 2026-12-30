@@ -207,7 +207,9 @@ describe('isolated hosted provisioning', () => {
     }
     const filtered = await queryListing(db, locale, parseCatalogQuery({'attr.display': '3-5-in'}));
     expect(filtered.products.map(p => p.slug)).toEqual(['terra-play']);
-    const home = await getPublicHomeFeatures(db, locale, new Date('2026-12-16'));
+    const highlights = vi.fn();
+    const home = await getPublicHomeFeatures(db, locale, new Date('2026-12-16'), highlights);
+    expect(highlights).toHaveBeenCalledExactlyOnceWith({promotions: home.promotions, promotional: home.promotional});
     expect(home.rails.length).toBeGreaterThan(0);
     expect(home.rails.map(rail => rail.slug)).not.toContain('demo-game-night');
     expect(new Set(home.promotional.map(p => p.slug)).size).toBeGreaterThanOrEqual(9);

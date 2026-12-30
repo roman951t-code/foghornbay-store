@@ -7,6 +7,7 @@ import {useEffect, useState} from 'react';
 import {useStoreSession} from '@/components/auth/session-provider';
 import {useCartMembership} from '@/components/catalog/product-cart-provider';
 import {ProductRail} from '@/components/catalog/product-rail';
+import {cardData} from '@/lib/catalog-query';
 import {ButtonIcon, Button, buttonVariants} from '@/components/ui/button';
 import {LoadingState, SkeletonRows} from '@/components/ui/loading';
 import {formatMoney, formatStoreDate} from '@/i18n/format';
@@ -80,7 +81,7 @@ function HomeActivity({owner, locale}: {owner: string | null; locale: StoreLocal
   return <>
     {owner && !home && <div className="mt-6"><LoadingState label={t('loading')}><SkeletonRows count={1} /></LoadingState></div>}
     {home && home !== 'failed' && home.recentlyViewed.length > 0 &&
-      <ProductRail id="home-viewed" title={viewed('title')} href="/cabinet/reviewed" products={home.recentlyViewed} locale={locale} />}
+      <ProductRail id="home-viewed" title={viewed('title')} href="/cabinet/reviewed" products={home.recentlyViewed.map(cardData)} locale={locale} />}
     {(count > 0 || order) && <div className="home-activity">
       {count > 0 && <section aria-labelledby="home-cart" className="home-activity-card">
         <FiShoppingCart aria-hidden="true" /><div><h2 id="home-cart">{cartText('title')}</h2><p>{cartText('count', {count})}</p></div>

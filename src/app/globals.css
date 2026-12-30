@@ -975,8 +975,8 @@ a.text-store-link {font-size: var(--store-link-size);}
 .card-reviews a:is(:hover, :focus-visible) { color: var(--card-ink); }
 .rating-stars { color: var(--rating-empty); }
 .rating-stars > span { color: var(--rating-filled); }
-.rating-stars svg { fill: currentColor; }
-:is(.card-reviews, .detail-rating) .rating-stars svg { width: .875rem; height: .875rem; }
+.rating-stars svg { width: 5rem; height: 1rem; fill: currentColor; }
+:is(.card-reviews, .detail-rating) .rating-stars svg { width: 4.375rem; height: .875rem; }
 @media (width < 532px) {
   .card-copy { padding: 1rem; }
   .card-title { font-size: 1.125rem; }

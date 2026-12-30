@@ -1,11 +1,12 @@
-import {MdStar} from '@/components/ui/store-icons';
+function StarRow() {
+  return <svg viewBox="0 0 120 24" className="shrink-0"><use href="#store-rating-row" /></svg>;
+}
 
 export function RatingStars({rating}: {rating: number | null}) {
-  const stars = [1, 2, 3, 4, 5];
   return <span aria-hidden="true" className="rating-stars relative inline-flex">
-    {stars.map(n => <MdStar key={n} className="size-4"/>)}
+    <StarRow />
     {rating !== null && <span className="absolute inset-y-0 start-0 flex overflow-hidden" style={{width: rating * 20 + '%'}}>
-      {stars.map(n => <MdStar key={n} className="size-4 shrink-0" />)}
+      <StarRow />
     </span>}
   </span>;
 }

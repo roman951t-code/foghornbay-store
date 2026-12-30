@@ -1,5 +1,6 @@
 import {getCatalogDatabase, readProductSeo} from '@/server/catalog/publication';
 import {publicMetadata} from '@/lib/store-seo';
+import {cardData} from '@/lib/catalog-query';
 import {cache} from 'react';
 import {CatalogBreadcrumbs} from '@/components/catalog/breadcrumbs';
 import {hasLocale} from 'next-intl';
@@ -73,7 +74,7 @@ export default async function ProductPage({params, searchParams}: Props) {
         variantDimension={product.variantDimension} defaultId={product.defaultVariantId} rateDate={exchangeRateDate} rating={reviews.average} reviewLabel={reviewLabel}
         image={product.images[0]} gallery={<ProductGallery name={product.name} images={product.images} />}
         recommendations={product.related.length > 0 && <ProductRail id="related-title"
-          title={t('related')} products={product.related} locale={product.locale} />}
+          title={t('related')} products={product.related.map(cardData)} locale={product.locale} />}
         specifications={product.specs.length ? <dl className="detail-specs">
         {product.specs.map(spec => <div key={spec.code + '-' + spec.label} className="detail-spec-row">
           <dt>{spec.name}</dt><dd>{spec.label}</dd></div>)}

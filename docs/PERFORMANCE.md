@@ -1,5 +1,11 @@
 # Performance
 
+## What reaches the browser first
+
+The server starts the category and promotion reads after applying any due catalog changes. It sends the banner and promotional products in the initial HTML. React streams the remaining collections as soon as their data is ready. Their product links and prices render on the server. Each lower row loads its photos when it comes within 600 CSS pixels of the viewport or receives keyboard focus.
+
+The [home query](../src/server/content/public-content.ts) reads one exchange rate for the Ukrainian page and uses the same database snapshot for all rows. The [listing query](../src/server/catalog/listing.ts) skips filter totals for these rows and fetches each variant's quantity offer with its price. Later visits read fresh prices and inventory. A request without cookies or an authorization header skips session initialization.
+
 ## Follow the first image
 
 The [home page](../src/app/%5Blocale%5D/page.tsx) preloads its first promotion. [StoreImage](../src/components/ui/store-image.tsx) assigns high priority to the image and its matching preload. The first three slides cover the widest starting layout. Later promotion photos mount as they approach the viewport. Secondary card photos wait for a pointer, drag or focus inside that gallery. Empty slide boxes keep the same dimensions for keyboard and touch navigation. Product title, review and collection links skip speculative route requests. A static background occupies the image area during loading. A decoded photo can appear before hydration.

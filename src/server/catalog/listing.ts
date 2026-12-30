@@ -5,11 +5,11 @@ import type {SavedRank} from '@/lib/wishlist-pages';
 import {currencyForLocale, type Money} from '@/lib/pricing/money';
 import {readExchangeRate} from '@/server/pricing/exchange-rates';
 import {quantityOfferMinimum, quantityUnitPrice} from '@/lib/pricing/basket';
-import {quantityRules} from '@/server/pricing/quantity-offer';
+import {hasQuantityOffer} from '@/server/pricing/quantity-offer';
 import {categoryLinks, categoryPathSql, stockedCategoryIdsSql, type CategorySegment} from './category-path';
 
 type VariantRow = Omit<CardVariant, 'price' | 'regular' | 'quantityPrice'> & {
-  priceMinor: string | null; regularMinor: string | null; canBuyMultiple: boolean;
+  priceMinor: string | null; regularMinor: string | null; canBuyMultiple: boolean; quantityOverride: boolean | null;
 };
 type ListingRow = Omit<CatalogProduct, 'price' | 'variants' | 'categoryHref'> & {
   priceMinor: string | null; variants: VariantRow[]; ancestors: CategorySegment[] | null;
@@ -23,17 +23,20 @@ type ListingScope = {
   wishlistOwner?: string; categoryIds?: string[]; productIds?: string[]; productSlugs?: string[];
   allSpecs?: boolean; sortByCardOffer?: boolean; soldOutLast?: boolean; stockedProductsOnly?: boolean; at?: Date;
 };
+type RailSnapshot = {fx: Awaited<ReturnType<typeof readExchangeRate>>};
 
 // Call within the transaction that resolved the category subtree or saved product IDs.
 export function queryListing(tx: Prisma.TransactionClient, locale: StoreLocale, query: CatalogQuery,
   scope: ListingScope & {rankOnly: true; productIds: string[]}): Promise<SavedRank[]>;
 export function queryListing(tx: Prisma.TransactionClient, locale: StoreLocale, query: CatalogQuery,
+  scope: ListingScope & {rail: RailSnapshot}): Promise<CatalogProduct[]>;
+export function queryListing(tx: Prisma.TransactionClient, locale: StoreLocale, query: CatalogQuery,
   scope?: ListingScope): Promise<CatalogListing>;
 export async function queryListing(tx: Prisma.TransactionClient, locale: StoreLocale, query: CatalogQuery,
-  {categoryIds, productIds, productSlugs, wishlistOwner, allSpecs, sortByCardOffer, soldOutLast, stockedProductsOnly, at, rankOnly}:
-    ListingScope & {rankOnly?: true} = {}): Promise<CatalogListing | SavedRank[]> {
+  {categoryIds, productIds, productSlugs, wishlistOwner, allSpecs, sortByCardOffer, soldOutLast, stockedProductsOnly, at, rankOnly, rail}:
+    ListingScope & {rankOnly?: true; rail?: RailSnapshot} = {}): Promise<CatalogListing | SavedRank[] | CatalogProduct[]> {
   const currency = currencyForLocale(locale);
-  const fx = currency === 'UAH' ? await readExchangeRate(tx) : null;
+  const fx = rail ? rail.fx : currency === 'UAH' ? await readExchangeRate(tx) : null;
   const rate = currency === 'USD' ? '1' : fx?.usdToUah ?? null;
   const priced = (minor: string | null): Money | null => minor === null ? null : {currency, minor};
   const conditions = [Prisma.sql`p.status = 'PUBLISHED'`];
@@ -139,7 +142,10 @@ export async function queryListing(tx: Prisma.TransactionClient, locale: StoreLo
       SELECT id, slug, name, price, "createdAt", "inStock" FROM matched
       ORDER BY ${order} LIMIT ${query.perPage} OFFSET (SELECT (page::bigint - 1) * ${query.perPage} FROM bounds)
     ), page_skus AS (
-      SELECT s.* FROM matched_skus s JOIN page_rows p ON p.id = s.id
+      -- Read overrides only for this page. Older schemas without the column yield null.
+      SELECT s.*, (to_jsonb(v)->>'quantityOffer')::boolean AS quantity_override
+      FROM matched_skus s JOIN page_rows p ON p.id = s.id
+      JOIN "ProductVariant" v ON v.id = s.variant
     ), option_labels AS (
       SELECT s.variant, string_agg(vt.label, ' · ' ORDER BY opt.key) AS label
       FROM page_skus s CROSS JOIN LATERAL jsonb_each_text(s.options) opt
@@ -150,7 +156,7 @@ export async function queryListing(tx: Prisma.TransactionClient, locale: StoreLo
     ), card_variants AS (
       SELECT s.id, jsonb_agg(jsonb_build_object('id', s.variant, 'sku', s.sku, 'available', s.stock > 0,
         'priceMinor', s.price::text, 'regularMinor', s.regular::text, 'label', opt.label,
-        'canBuyMultiple', s.stock >= ${quantityOfferMinimum} AND s.markdown = 0)
+        'quantityOverride', s.quantity_override, 'canBuyMultiple', s.stock >= ${quantityOfferMinimum} AND s.markdown = 0)
         ORDER BY s.price NULLS LAST, s.sku) AS variants
       FROM page_skus s LEFT JOIN option_labels opt ON opt.variant = s.variant GROUP BY s.id
     ), card_specs AS MATERIALIZED (
@@ -187,27 +193,28 @@ export async function queryListing(tx: Prisma.TransactionClient, locale: StoreLo
       FROM matched JOIN localized_attributes a ON a."productId" = matched.id
       GROUP BY a.attribute, a.name, a.value, a.label
     )
-    SELECT bounds.*, (SELECT max(price)::text FROM scoped_skus) AS "priceCeilingMinor",
+    SELECT ${rail ? Prisma.empty : Prisma.sql`bounds.*, (SELECT max(price)::text FROM scoped_skus) AS "priceCeilingMinor",
       coalesce((SELECT jsonb_agg(to_jsonb(o) ORDER BY name, label, attribute, value) FROM filter_options o), '[]') AS options,
+      coalesce((SELECT jsonb_agg(to_jsonb(f) ORDER BY attribute, value) FROM facet_counts f), '[]') AS attributes,`}
       coalesce((SELECT jsonb_agg(jsonb_build_object('id', id, 'slug', slug, 'name', name,
         'priceMinor', price::text, 'inStock', "inStock", 'variants', variants, 'images', images, 'specs', specs,
-        'reviewCount', count, 'rating', rating, 'ancestors', ancestors, 'isNew', "isNew") ORDER BY ${order}) FROM cards), '[]') AS products,
-      coalesce((SELECT jsonb_agg(to_jsonb(f) ORDER BY attribute, value) FROM facet_counts f), '[]') AS attributes
+        'reviewCount', count, 'rating', rating, 'ancestors', ancestors, 'isNew', "isNew") ORDER BY ${order}) FROM cards), '[]') AS products
     FROM bounds
   `;
-  const participates=await quantityRules(tx,result.products.flatMap(p=>p.variants.map(v=>v.id)));
+  const products = result.products.map(({priceMinor, variants, ancestors, isNew, ...product}) => ({...product, price: priced(priceMinor),
+      ...(isNew && {isNew}),
+      ...(ancestors && {categoryHref: categoryLinks(ancestors).similarCategoryHref}),
+      variants: variants.map(({priceMinor, regularMinor, canBuyMultiple, quantityOverride, ...sku}) => {
+        const price = priced(priceMinor);
+        return {...sku, price, regular: priced(regularMinor),
+          ...(price && canBuyMultiple && (quantityOverride ?? hasQuantityOffer(product.slug)) && {quantityPrice: quantityUnitPrice(price)})};
+      })
+    }));
+  if (rail) return products;
   return {
     total: result.total, page: result.page, perPage: query.perPage, pages: Math.ceil(result.total / query.perPage),
     currency, fxVersion: fx?.version ?? null, valid: query.valid, priceCeilingMinor: result.priceCeilingMinor, attributeOptions: result.options,
-    products: result.products.map(({priceMinor, variants, ancestors, isNew, ...product}) => ({...product, price: priced(priceMinor),
-      ...(isNew && {isNew}),
-      ...(ancestors && {categoryHref: categoryLinks(ancestors).similarCategoryHref}),
-      variants: variants.map(({priceMinor, regularMinor, canBuyMultiple, ...sku}) => {
-        const price = priced(priceMinor);
-        return {...sku, price, regular: priced(regularMinor),
-          ...(price && canBuyMultiple && participates(sku.id,product.slug) && {quantityPrice: quantityUnitPrice(price)})};
-      })
-    })),
+    products,
     facets: {inStock: result.inStockCount, min: priced(result.min), max: priced(result.max), attributes: result.attributes}
   };
 }

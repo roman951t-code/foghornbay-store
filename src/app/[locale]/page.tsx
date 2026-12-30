@@ -1,3 +1,5 @@
+import {Suspense} from 'react';
+import {Shape} from '@/components/ui/loading';
 import {ButtonIcon} from '@/components/ui/button';
 import {publicMetadata} from '@/lib/store-seo';
 import {StoreImage} from '@/components/ui/store-image';
@@ -13,10 +15,10 @@ import {ProductRail} from '@/components/catalog/product-rail';
 import {HomeCatalog} from '@/components/home-catalog';
 import {HomePromotions, LaterPromotionPhoto} from '@/components/home-promotions';
 import {Link} from '@/i18n/navigation';
-import {routing} from '@/i18n/routing';
-import {promotionalSelection} from '@/lib/catalog-query';
+import {routing, type StoreLocale} from '@/i18n/routing';
+import {cardData, promotionalSelection} from '@/lib/catalog-query';
 import {getCatalogDirectory} from '@/server/catalog/category-tree';
-import {getPublicHomeFeatures} from '@/server/content/public-content';
+import {getPublicHomeFeatures, type HomeHighlights} from '@/server/content/public-content';
 import {getCatalogDatabase} from '@/server/catalog/publication';
 import '@/components/home.css';
 
@@ -40,12 +42,17 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
   setRequestLocale(locale);
   const [t, directoryText] = await Promise.all([getTranslations('Home'), getTranslations('Directory')]);
   const db = await getCatalogDatabase();
-  const [directory, features] = await Promise.all([
-    getCatalogDirectory(db, locale).catch(() => null),
-    getPublicHomeFeatures(db, locale).catch(() => null)
+  const highlights = Promise.withResolvers<HomeHighlights>();
+  const features = getPublicHomeFeatures(db, locale, new Date(), highlights.resolve).catch(() => {
+    // A failed promotion read must settle the first screen as well as the remaining rows.
+    highlights.resolve({promotions: [], promotional: []});
+    return null;
+  });
+  const [directory, {promotions: slides, promotional}] = await Promise.all([
+    getCatalogDirectory(db, locale).catch(() => null), highlights.promise
   ]);
   const defaultImage = directory?.defaultImage ?? null;
-  const promotions = features?.promotions.length ? features.promotions : [{
+  const promotions = slides.length ? slides : [{
     slug: 'catalog', title: t('title'), description: directory && !directory.hasProducts ? t('empty') : '',
     image: defaultImage, action: {label: t('browse'), collectionSlug: null}
   }];
@@ -73,13 +80,27 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       <Link className="inline-flex min-h-control items-center gap-2 text-store-link hover:underline" href="/return-refund">
         <Undo2 aria-hidden="true" size={18} />{t('returns')}</Link>
     </section>
-    {!features && <p role="status" className="mt-4 text-muted-foreground">{t('unavailable')}</p>}
-    {features && features.promotional.length > 0 && <ProductRail id="promotional-products"
+    {promotional.length > 0 && <ProductRail id="promotional-products"
       title={directoryText('promotional')} href={{pathname: '/catalog', query: promotionalSelection}}
-      products={features.promotional} locale={locale} />}
-    {features?.rails.map(rail => <ProductRail key={rail.slug} id={'collection-' + rail.slug} title={rail.title}
-      href={{pathname: '/catalog', query: {collection: rail.slug}}} products={rail.products} locale={locale} />)}
+      products={promotional.map(cardData)} locale={locale} />}
+    <Suspense fallback={<div aria-hidden="true" className="product-rail"><Shape className="h-96" /></div>}>
+      <HomeRails locale={locale} data={features} />
+    </Suspense>
     <PersonalHome locale={locale} />
     <NewsletterPanel />
   </StoreShell>;
+}
+
+async function HomeRails({locale, data}: {
+  locale: StoreLocale;
+  data: Promise<Awaited<ReturnType<typeof getPublicHomeFeatures>> | null>;
+}) {
+  const features = await data;
+  if (!features) {
+    const t = await getTranslations('Home');
+    return <p role="status" className="mt-4 text-muted-foreground">{t('unavailable')}</p>;
+  }
+  return features.rails.map((rail, index) => <ProductRail key={rail.slug} id={'collection-' + rail.slug} title={rail.title}
+    deferPhotos={features.promotional.length > 0 || index > 0}
+    href={{pathname: '/catalog', query: {collection: rail.slug}}} products={rail.products.map(cardData)} locale={locale} />);
 }
