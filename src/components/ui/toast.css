@@ -1,0 +1,27 @@
+.store-toast {
+  position: fixed; z-index: 80; inset-block-start: max(1rem, env(safe-area-inset-top)); inset-inline: 0;
+  width: min(24rem, 100% - 2rem); margin-inline: auto; pointer-events: none;
+}
+/* Radix hides the background from assistive technology while a modal owns focus. */
+.store-toast[aria-hidden="true"] {visibility: hidden;}
+.store-toast[data-kind] {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem; align-items: center;
+  padding: .5rem .5rem .5rem 1rem; border-radius: .5rem; border: 1px solid var(--toast-line);
+  border-inline-start: .25rem solid var(--toast-accent); background: var(--toast-surface); color: var(--toast-ink);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 20%); overflow-wrap: anywhere; font-size: .9375rem; line-height: 1.45; font-weight: 500;
+}
+.store-toast[data-kind="success"] {--toast-accent: var(--toast-success);}
+.store-toast[data-kind="info"] {--toast-accent: var(--toast-info);}
+.store-toast[data-kind="warning"] {--toast-accent: var(--toast-warning);}
+.store-toast[data-kind="error"] {--toast-accent: var(--toast-error);}
+.store-toast > svg {width: 1.375rem; height: 1.375rem; color: var(--toast-accent);}
+.store-toast button {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .375rem;
+  color: var(--toast-close); pointer-events: auto;
+}
+.store-toast button svg {width: 1.125rem; height: 1.125rem;}
+.store-toast button:is(:hover, :focus-visible) {color: var(--toast-ink); background: var(--toast-hover); outline-color: currentColor;}
+@media (max-width: 47.99rem) {
+  .store-toast[data-kind] {font-size: 1rem;}
+  .store-toast button {width: 2.75rem; height: 2.75rem;}
+}

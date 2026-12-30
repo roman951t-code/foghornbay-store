@@ -1,0 +1,400 @@
+{
+  "values": {
+    "finish": {
+      "green": "Green",
+      "terracotta": "Terracotta"
+    },
+    "display": {
+      "3-5-in": "3.5 in"
+    },
+    "format": {
+      "pocket": "Pocket radio"
+    }
+  },
+  "details": {
+    "pulse-arc": "Close side view of the black headphones, showing the soft ear cushion and headband joint.",
+    "pebble-buds": "Close-up of the white earbud stem and silicone tip.",
+    "ember-driver": "Angled view of the yellow cone, black rubber surround and mounting frame.",
+    "pocket-play": "Side view across the raised white thumbstick and the yellow console shell.",
+    "axis-pad": "Close-up of the black gamepad's thumbstick and textured grip.",
+    "relay-pad": "Angled close view of the directional pad and left analog stick.",
+    "vector-mini": "Low side view of the blue mouse with its patterned buttons and scroll wheel.",
+    "linen-keys": "Low profile of the white keyboard showing the slim base and flat keycaps.",
+    "fieldbook-14": "Low-angle view of the metal notebook deck, trackpad and black keyboard.",
+    "forge-tower": "Detail of the tower's illuminated fans and liquid cooling hoses.",
+    "citrine-duo": "Side view of the yellow phone with its two raised rear camera lenses.",
+    "coral-cam": "Rounded camera panel and dotted back of the coral phone.",
+    "prism-pro": "Angled view across the raised lenses and blue gradient finish.",
+    "tempo-square": "Side view showing the watch crown and the dark strap attachment.",
+    "canvas-eight": "Low-angle view of the black tablet bezel and colorful screen tiles.",
+    "folio-dock": "Side view of the folio hinge and keyboard supporting the tablet.",
+    "mint-instant": "Close-up of the pale green instant camera's round lens barrel.",
+    "finder-mirror": "Close-up of the camera's rear viewfinder and control dial.",
+    "travel-duo": "Angled view of the adapter's two round plug pins and white casing.",
+    "lounge-screen": "Detail of the television's narrow black bezel and tabletop foot.",
+    "lark-clip": "Side profile of one microphone transmitter showing the clip and foam windscreen.",
+    "rill-podcast": "Close-up of the silver microphone's mesh and side pivot.",
+    "reed-pocket": "Detail of the radio's round tuner and dark fabric grille.",
+    "switchline-65": "Side view of the orange key beside cream and slate keycaps.",
+    "framecam-1080": "Close-up of the glass lens and sliding privacy cover.",
+    "dockline-seven": "Close-up of the metal hub edge with HDMI and blue USB ports.",
+    "grain-drive": "Detail of the USB-C socket recessed into the orange bumper.",
+    "deskbeam": "Rear view showing the curved mounting clip on the monitor bar.",
+    "paperleaf": "Detail of the matte e-reader screen and textured bezel.",
+    "slate-pen": "Close-up of the stylus's fine grey tip and white tapered barrel.",
+    "kiln-65": "Straight-on view of the two USB-C outlets on the ivory charger.",
+    "reserve-10": "Detail of the navy power bank's USB-C port and four charge indicators.",
+    "loop-braid": "Metal USB-C plug and the transition to the woven cable jacket.",
+    "steadypod": "Close-up of the ball head, mounting screw and side locking knob.",
+    "glow-panel": "Side view of the amber control dial and ventilation slots.",
+    "snap-reader": "Close view of the two card slots in the teal reader.",
+    "orbit-pad": "Detail of the charging pad's woven surface, rim and indicator.",
+    "nocturne-lamp": "Close-up of the green lamp shade and adjustable metal hinge.",
+    "tick-display": "Side detail of the rounded maple case and amber clock digits."
+  },
+  "products": {
+    "hush-fold": {
+      "name": "Hush Fold wireless headphones",
+      "description": "The padded cups swivel inward to fit a commuter bag. A soft inner band spreads the weight during longer Bluetooth listening sessions.",
+      "alt": {
+        "main": "Ivory headphones with oval cushions and thin gold trim.",
+        "detail": "Padded headband and pivoting ear cup hinge.",
+        "side": "Side profile of the headphones with the headband extended."
+      }
+    },
+    "tide-fins": {
+      "name": "Tide Fins sport earbuds",
+      "description": "Soft ear fins brace each earbud during a run. The pocket case holds both buds between workouts and recharges them on the way home.",
+      "alt": {
+        "main": "Navy earbuds with turquoise fins beside an open case.",
+        "detail": "Close detail of a single ear fin and silicone tip."
+      }
+    },
+    "dot-ceramic": {
+      "name": "Dot Ceramic earbuds",
+      "description": "Tap the round outer disc to pause playback. The stemless shells sit close to the ear and nest inside a shallow charging case.",
+      "alt": {
+        "main": "Cream earbuds with bronze discs in a round case.",
+        "detail": "Bronze touch surface and the curved case lip."
+      }
+    },
+    "port-ribbon": {
+      "name": "Port Ribbon portable speaker",
+      "description": "The long grille directs sound across a desk or shelf. Lift the speaker by its side tab to move it between rooms without pausing the Bluetooth connection.",
+      "alt": {
+        "main": "Green fabric speaker on a dark base with a carrying tab.",
+        "detail": "Detail of the leather tab and woven grille."
+      }
+    },
+    "halo-talk": {
+      "name": "Halo Talk conference microphone",
+      "description": "Place the USB microphone in the middle of a small table to pick up voices from all sides. The top button mutes the room during a call.",
+      "alt": {
+        "main": "Cream desktop microphone with a round perforated grille.",
+        "detail": "Copper mute button and tiny grille perforations."
+      }
+    },
+    "marina-fm": {
+      "name": "Marina FM portable radio",
+      "description": "Tune a local FM station on the analog scale. The hinged handle folds down against the cabinet when the battery-powered radio rests on a shelf.",
+      "alt": {
+        "main": "Blue radio with two knobs, an analog dial and a carrying handle.",
+        "detail": "Close view of a tuning knob and silver analog scale."
+      }
+    },
+    "willow-fm": {
+      "name": "Willow FM pocket radio",
+      "description": "A ridged wheel makes it easy to tune the radio with one hand. Slip the cord around your wrist when listening outdoors on replaceable batteries.",
+      "alt": {
+        "main": "Olive and cream pocket radio with a wrist cord.",
+        "detail": "Ribbed side dial and wrist cord attachment."
+      }
+    },
+    "drift-compact": {
+      "name": "Drift Compact keyboard",
+      "description": "Short keys and a slim rim leave room for a mouse on a narrow desk. The Bluetooth connection keeps the workspace clear of a keyboard cable.",
+      "alt": {
+        "main": "Compact pale blue keyboard with a light rim.",
+        "detail": "Side view of the blue keycaps and long spacebar."
+      }
+    },
+    "marble-track": {
+      "name": "Marble Track trackball",
+      "description": "Move the pointer by rolling the ball with your thumb. The body stays in place, making this a useful choice for a crowded desk or a shallow keyboard tray.",
+      "alt": {
+        "main": "Gray trackball with a large red thumb ball.",
+        "detail": "Red thumb ball in its sculpted recess."
+      }
+    },
+    "quay-cube": {
+      "name": "Quay Cube mini PC",
+      "description": "A low aluminum enclosure fits under a raised monitor. Two front ports put a keyboard receiver and a flash drive within easy reach.",
+      "alt": {
+        "main": "Square silver mini PC with a dark vented base.",
+        "detail": "Front USB ports and perforated lower rim."
+      }
+    },
+    "kitebook-14": {
+      "name": "Kitebook 14 notebook",
+      "description": "The 14-inch matte display cuts reflections near a window. A wide touchpad leaves room for gestures when working away from a mouse.",
+      "alt": {
+        "main": "Open navy notebook with a dark keyboard and amber wallpaper.",
+        "detail": "Profile of the display hinge and dark blue keyboard deck."
+      }
+    },
+    "span-station": {
+      "name": "Span Station USB-C dock",
+      "description": "Keep memory cards and USB accessories at the front of the desk. The upright dock routes a display cable behind the stand and occupies little surface space.",
+      "alt": {
+        "main": "Upright graphite dock with a flat pedestal and front ports.",
+        "detail": "Card slots and front USB ports.",
+        "side": "Rear connector panel of the upright dock."
+      }
+    },
+    "creek-hub": {
+      "name": "Creek USB-C hub",
+      "description": "Connect a monitor, USB accessories and an SD card through one laptop port. The short cable detaches for packing beside a tablet or notebook.",
+      "alt": {
+        "main": "Light hub with a cork top and detachable cable.",
+        "detail": "Cork texture and the edge of the connector panel."
+      }
+    },
+    "pico-arcade": {
+      "name": "Pico Arcade handheld console",
+      "description": "The wide body puts a thumbstick on either side of the central display. Recessed controls help the console slide into a travel pouch.",
+      "alt": {
+        "main": "Purple handheld console with apricot buttons and a dark screen.",
+        "detail": "Apricot face buttons and recessed thumbstick."
+      }
+    },
+    "terra-play": {
+      "name": "Terra Play handheld console",
+      "description": "A vertical layout puts the display above the controls. The cross pad and two large action buttons are designed for short sessions of classic puzzle games.",
+      "alt": {
+        "main": "Cream game console with a dark directional pad and burgundy buttons.",
+        "detail": "Burgundy buttons and cross pad below the screen.",
+        "side": "Low angle along the lower edge of the cream console."
+      }
+    },
+    "summit-grip": {
+      "name": "Summit Grip gamepad",
+      "description": "Two aligned sticks keep the thumbs level. Ridged grips and contrasting shoulder triggers make it easy to find the controls by feel during a race.",
+      "alt": {
+        "main": "Dark blue gamepad with symmetrical thumbsticks.",
+        "detail": "Top view across the amber triggers and grip ridges."
+      }
+    },
+    "sprig-mini": {
+      "name": "Sprig Mini smartphone",
+      "description": "A satin back and a 6.1-inch screen make a compact combination for calls and maps. Choose the storage size to suit your offline music and photos.",
+      "alt": {
+        "main": "Sage phone with two separate rear camera rings.",
+        "detail": "Side angle of the two camera rings and satin rim."
+      }
+    },
+    "atlas-slate": {
+      "name": "Atlas Slate tablet",
+      "description": "The thin silver frame surrounds an eight-inch display for reading guides and watching clips. Save reference material locally for a trip without Wi-Fi.",
+      "alt": {
+        "main": "Landscape tablet with a silver edge and sand dunes on screen.",
+        "detail": "Narrow display bezel and brushed silver edge."
+      }
+    },
+    "sprout-tab": {
+      "name": "Sprout Tab tablet",
+      "description": "A thick bumper surrounds the corners and gives both hands a firm grip. The compact tablet stands out against books and papers on a shared table.",
+      "alt": {
+        "main": "Tablet in an orange bumper with mountains on the screen.",
+        "detail": "Reinforced bumper wrapping around a corner of the tablet."
+      }
+    },
+    "snow-page": {
+      "name": "Snow Page e-reader",
+      "description": "Rest your thumb on the broad side grip and turn pages with two raised buttons. The monochrome screen is designed for reading in daylight.",
+      "alt": {
+        "main": "Ivory e-reader with a winter scene and two page keys.",
+        "detail": "Two page buttons along the ivory grip."
+      }
+    },
+    "ink-sleeve": {
+      "name": "Ink Sleeve e-reader",
+      "description": "The textile cover folds over the six-inch display for travel. Use Wi-Fi to load a reading list before leaving home.",
+      "alt": {
+        "main": "Dark blue e-reader in an open folio with a sailboat illustration.",
+        "detail": "Close view of the fabric folio spine and slim reader."
+      }
+    },
+    "luna-round": {
+      "name": "Luna Round smartwatch",
+      "description": "The round dial pairs fine hour markers with a bright second hand. Choose the silicone strap length that sits comfortably against your wrist.",
+      "alt": {
+        "main": "Round silver watch with a sage strap and dark dial.",
+        "detail": "Silver crown beside the black dial and orange second hand.",
+        "side": "Watch laid flat with its green strap extended.",
+        "back": "Circular sensor on the back of the watch."
+      }
+    },
+    "stripe-fit": {
+      "name": "Stripe Fit activity band",
+      "description": "A narrow display shows daily progress as colored arcs. The perforated strap lets you adjust the fit in small steps before a walk or workout.",
+      "alt": {
+        "main": "Black activity band with a yellow strap and colored arcs.",
+        "detail": "Strap perforations and the slim screen edge."
+      }
+    },
+    "charcoal-pencil": {
+      "name": "Charcoal Pencil stylus",
+      "description": "The hexagonal barrel rests on a desk without rolling away. A side switch sits under the index finger when annotating documents on a compatible tablet.",
+      "alt": {
+        "main": "Graphite tablet pen with an orange side switch.",
+        "detail": "Pencil nib and hexagonal barrel."
+      }
+    },
+    "trail-cell": {
+      "name": "Trail Cell power bank",
+      "description": "The orange loop makes the battery easy to find in a backpack. A ribbed edge helps you hold it steady while plugging in a USB-C cable.",
+      "alt": {
+        "main": "Olive power bank with a short orange loop.",
+        "detail": "Orange strap anchored to the ribbed body."
+      }
+    },
+    "chalk-cell": {
+      "name": "Chalk Cell power bank",
+      "description": "The integrated USB-C lead reaches a phone stacked on the flat battery. Small indicator lights show the remaining charge before you head out.",
+      "alt": {
+        "main": "Thin white power bank with a short built-in lead.",
+        "detail": "Close detail of the built-in USB-C lead."
+      }
+    },
+    "split-plug": {
+      "name": "Split Plug 65 W charger",
+      "description": "Two USB-C sockets share up to 65 W. The orange outlet panel makes it easy to locate the ports behind a desk.",
+      "alt": {
+        "main": "Navy charger with round plug pins and an orange end panel.",
+        "detail": "Face-on view of the orange dual USB-C panel."
+      }
+    },
+    "dash-weave": {
+      "name": "Dash Weave USB-C cable",
+      "description": "The flexible braided jacket coils around the reusable tie. Choose a short cable for a power bank or a longer one for charging at a desk.",
+      "alt": {
+        "main": "Coiled green cable with two metal USB-C plugs.",
+        "detail": "Close-up of one silver plug and green woven jacket."
+      }
+    },
+    "rise-stand": {
+      "name": "Rise wireless charging stand",
+      "description": "The tilted charging surface holds a compatible phone within view during a call. Connect the base to a suitable USB power adapter for up to 15 W.",
+      "alt": {
+        "main": "Round black charging pad on a silver stem and oval base.",
+        "detail": "Side view of the angled pad and its support."
+      }
+    },
+    "orbit-snap": {
+      "name": "Orbit Snap instant camera",
+      "description": "Frame the scene and press the red shutter button to expose a sheet of mini instant film. The built-in flash helps with indoor portraits.",
+      "alt": {
+        "main": "Blue instant camera with a white lens barrel and red shutter.",
+        "detail": "Close view of the shutter button beside the lens."
+      }
+    },
+    "trail-tripod": {
+      "name": "Trail Tripod travel tripod",
+      "description": "Extend the legs independently on an uneven surface, then secure the twist collars. The ball head lets you level a compact camera without moving the feet.",
+      "alt": {
+        "main": "Green telescopic tripod with dark collars and a silver head.",
+        "detail": "Close view of the leg locking collars and joints.",
+        "side": "Tripod with the legs folded for storage.",
+        "back": "Ball head with a mounting screw seen from above."
+      }
+    },
+    "grip-pod": {
+      "name": "Grip Pod flexible tripod",
+      "description": "Bend the three legs to balance a small camera near the tabletop. Rubber feet help the tripod stay in place while you adjust the ball mount.",
+      "alt": {
+        "main": "Black flexible tripod with ribbed legs and teal feet.",
+        "detail": "Detail of one curved ribbed leg and a rubber foot."
+      }
+    },
+    "sun-tile": {
+      "name": "Sun Tile video light",
+      "description": "The square diffuser spreads light across small objects for a tabletop shoot. Use the side wheel to adjust brightness without reaching across the lens.",
+      "alt": {
+        "main": "Square cream video light with a turquoise dimmer.",
+        "detail": "Turquoise dimmer and white diffuser edge."
+      }
+    },
+    "line-light": {
+      "name": "Line Light camera panel",
+      "description": "The elongated diffuser casts a wide strip of soft light. Set brightness and white tone with separate controls at the end of the frame.",
+      "alt": {
+        "main": "Long rectangular camera light with a dark frame and shoe mount.",
+        "detail": "Angled view of the two controls on the short edge."
+      }
+    },
+    "pine-time": {
+      "name": "Pine Time alarm clock",
+      "description": "White digits stand out against the dark face. A broad top button is easy to locate by touch when the morning alarm rings.",
+      "alt": {
+        "main": "Green clock with a black face and a long cream button.",
+        "detail": "Close view of the top button and display rim."
+      }
+    },
+    "ring-time": {
+      "name": "Ring Time desk clock",
+      "description": "A short metal pedestal raises the round display above papers on a desk. The amber LED digits remain easy to read in a dim room.",
+      "alt": {
+        "main": "Round white desk clock with amber digits on a metal stand.",
+        "detail": "Side profile of the metal stand and the white housing."
+      }
+    },
+    "arch-task": {
+      "name": "Arch Task desk lamp",
+      "description": "The arched neck directs warm light onto an open book. Adjust the lamp from the round base without disturbing the position of the shade.",
+      "alt": {
+        "main": "Terracotta lamp with a curved neck and domed shade.",
+        "detail": "Brass knob and terracotta circular base."
+      }
+    },
+    "pocket-vault": {
+      "name": "Pocket Vault portable SSD",
+      "description": "The ribbed metal case gives the drive a secure grip. Connect it to a USB-C computer to carry project files between workspaces.",
+      "alt": {
+        "main": "Blue portable drive with diagonal metal ridges.",
+        "detail": "Detail of the USB-C socket and ribbed aluminum."
+      }
+    },
+    "slim-vault": {
+      "name": "Slim Vault portable SSD",
+      "description": "The flat case slips into a notebook sleeve beside a laptop. A contrasting end strip helps identify the connector side before plugging in.",
+      "alt": {
+        "main": "Flat silver drive with a contrasting black end strip.",
+        "detail": "Thin edge of the case and black end strip."
+      }
+    },
+    "silver-slot": {
+      "name": "Silver Slot card reader",
+      "description": "Read SD and microSD cards through a USB-C port without a separate cable. The wide and narrow slots are easy to distinguish at a glance.",
+      "alt": {
+        "main": "Silver card reader with a USB-C plug and two slots.",
+        "detail": "Close view along the two card slots."
+      }
+    },
+    "twin-stream": {
+      "name": "Twin Stream webcam",
+      "description": "Use the hinged clip to set the camera on a monitor edge. Tilt the lens to center your face for a video call or show a sketch on the desk.",
+      "alt": {
+        "main": "Cream webcam with a round dark lens and hinged clip.",
+        "detail": "Glass lens ring and monitor clip hinge."
+      }
+    },
+    "screen-arc": {
+      "name": "Screen Arc 43 TV",
+      "description": "A slim frame surrounds the 43-inch 4K panel. Two widely spaced feet leave space below the picture for a low media player.",
+      "alt": {
+        "main": "Thin television on two feet showing a mountain landscape.",
+        "detail": "Low angle of the narrow black lower bezel and one splayed foot."
+      }
+    }
+  }
+}

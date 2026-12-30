@@ -1,0 +1,1169 @@
+[
+  {
+    "slug": "hush-fold",
+    "category": "headphones",
+    "attributes": {
+      "connection": "bluetooth",
+      "driver": "40-mm",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-HFL-IVORY",
+    "variants": [
+      {
+        "sku": "FB-HFL-IVORY",
+        "options": {
+          "finish": "ivory"
+        },
+        "priceUsdCents": 11900,
+        "initialStock": 9
+      },
+      {
+        "sku": "FB-HFL-BLACK",
+        "options": {
+          "finish": "black"
+        },
+        "priceUsdCents": 12400,
+        "initialStock": 4
+      }
+    ],
+    "media": [
+      "main",
+      "detail",
+      "side"
+    ]
+  },
+  {
+    "slug": "tide-fins",
+    "category": "earbuds",
+    "attributes": {
+      "connection": "bluetooth",
+      "driver": "10-mm",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-TFN-NAVY",
+    "variants": [
+      {
+        "sku": "FB-TFN-NAVY",
+        "options": {
+          "finish": "navy"
+        },
+        "priceUsdCents": 8500,
+        "initialStock": 8
+      },
+      {
+        "sku": "FB-TFN-BLACK",
+        "options": {
+          "finish": "black"
+        },
+        "priceUsdCents": 8500,
+        "initialStock": 0
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "dot-ceramic",
+    "category": "earbuds",
+    "attributes": {
+      "connection": "bluetooth",
+      "driver": "10-mm",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-DCR-CREAM",
+    "variants": [
+      {
+        "sku": "FB-DCR-CREAM",
+        "options": {
+          "finish": "cream"
+        },
+        "priceUsdCents": 7200,
+        "initialStock": 14
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "port-ribbon",
+    "category": "speakers",
+    "attributes": {
+      "connection": "bluetooth",
+      "power": "rechargeable",
+      "format": "portable"
+    },
+    "defaultSku": "FB-PRB-GREEN",
+    "variants": [
+      {
+        "sku": "FB-PRB-GREEN",
+        "options": {
+          "finish": "green"
+        },
+        "priceUsdCents": 8700,
+        "initialStock": 10
+      },
+      {
+        "sku": "FB-PRB-GRAPHITE",
+        "options": {
+          "finish": "graphite"
+        },
+        "priceUsdCents": 9200,
+        "initialStock": 6
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "halo-talk",
+    "category": "microphones",
+    "attributes": {
+      "connection": "usb-c",
+      "pickup": "omnidirectional",
+      "power": "usb-powered"
+    },
+    "defaultSku": "FB-HTK-CREAM",
+    "variants": [
+      {
+        "sku": "FB-HTK-CREAM",
+        "options": {
+          "finish": "cream"
+        },
+        "priceUsdCents": 6500,
+        "initialStock": 8
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "marina-fm",
+    "category": "radios",
+    "attributes": {
+      "power": "replaceable-battery",
+      "tuning": "fm",
+      "format": "tabletop"
+    },
+    "defaultSku": "FB-MRF-BLUE",
+    "variants": [
+      {
+        "sku": "FB-MRF-BLUE",
+        "options": {
+          "finish": "blue"
+        },
+        "priceUsdCents": 6400,
+        "initialStock": 12
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "willow-fm",
+    "category": "radios",
+    "attributes": {
+      "power": "replaceable-battery",
+      "tuning": "fm",
+      "format": "pocket"
+    },
+    "defaultSku": "FB-WFM-GREEN",
+    "variants": [
+      {
+        "sku": "FB-WFM-GREEN",
+        "options": {
+          "finish": "green"
+        },
+        "priceUsdCents": 3400,
+        "initialStock": 7
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "drift-compact",
+    "category": "keyboards",
+    "attributes": {
+      "connection": "bluetooth",
+      "layout": "compact",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-DFC-BLUE",
+    "variants": [
+      {
+        "sku": "FB-DFC-BLUE",
+        "options": {
+          "finish": "blue"
+        },
+        "priceUsdCents": 7600,
+        "initialStock": 8
+      },
+      {
+        "sku": "FB-DFC-GRAY",
+        "options": {
+          "finish": "gray"
+        },
+        "priceUsdCents": 7400,
+        "initialStock": 3
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "marble-track",
+    "category": "mice",
+    "attributes": {
+      "connection": "bluetooth",
+      "resolution-dpi": "3200-dpi",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-MBT-GRAY",
+    "variants": [
+      {
+        "sku": "FB-MBT-GRAY",
+        "options": {
+          "finish": "gray"
+        },
+        "priceUsdCents": 7900,
+        "initialStock": 11
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "quay-cube",
+    "category": "computers",
+    "attributes": {
+      "memory": "32-gb",
+      "storage": "1-tb",
+      "power": "mains"
+    },
+    "defaultSku": "FB-QCB-SILVER",
+    "variants": [
+      {
+        "sku": "FB-QCB-SILVER",
+        "options": {
+          "finish": "silver"
+        },
+        "priceUsdCents": 64900,
+        "initialStock": 5
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "kitebook-14",
+    "category": "computers",
+    "attributes": {
+      "memory": "16-gb",
+      "storage": "512-gb",
+      "display": "14-in"
+    },
+    "defaultSku": "FB-KTB-NAVY",
+    "variants": [
+      {
+        "sku": "FB-KTB-NAVY",
+        "options": {
+          "finish": "navy"
+        },
+        "priceUsdCents": 82900,
+        "initialStock": 3
+      },
+      {
+        "sku": "FB-KTB-SILVER",
+        "options": {
+          "finish": "silver"
+        },
+        "priceUsdCents": 83900,
+        "initialStock": 1
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "span-station",
+    "category": "connectivity",
+    "attributes": {
+      "connection": "usb-c",
+      "interface": "hdmi-usb-sd",
+      "power": "usb-powered"
+    },
+    "defaultSku": "FB-SPN-GRAPHITE",
+    "variants": [
+      {
+        "sku": "FB-SPN-GRAPHITE",
+        "options": {
+          "finish": "graphite"
+        },
+        "priceUsdCents": 9900,
+        "initialStock": 6
+      }
+    ],
+    "media": [
+      "main",
+      "detail",
+      "side"
+    ]
+  },
+  {
+    "slug": "creek-hub",
+    "category": "connectivity",
+    "attributes": {
+      "connection": "usb-c",
+      "interface": "hdmi-usb-sd",
+      "power": "usb-powered"
+    },
+    "defaultSku": "FB-CRH-IVORY",
+    "variants": [
+      {
+        "sku": "FB-CRH-IVORY",
+        "options": {
+          "finish": "ivory"
+        },
+        "priceUsdCents": 6100,
+        "initialStock": 9
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "pico-arcade",
+    "category": "handhelds",
+    "attributes": {
+      "display": "5-5-in",
+      "power": "rechargeable",
+      "connection": "wi-fi"
+    },
+    "defaultSku": "FB-PCA-64-GB",
+    "variants": [
+      {
+        "sku": "FB-PCA-64-GB",
+        "options": {
+          "storage": "64-gb"
+        },
+        "priceUsdCents": 15900,
+        "initialStock": 8
+      },
+      {
+        "sku": "FB-PCA-128-GB",
+        "options": {
+          "storage": "128-gb"
+        },
+        "priceUsdCents": 17900,
+        "initialStock": 4
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "terra-play",
+    "category": "handhelds",
+    "attributes": {
+      "display": "3-5-in",
+      "power": "rechargeable",
+      "connection": "wi-fi"
+    },
+    "defaultSku": "FB-TRP-32-GB",
+    "variants": [
+      {
+        "sku": "FB-TRP-32-GB",
+        "options": {
+          "storage": "32-gb"
+        },
+        "priceUsdCents": 10900,
+        "initialStock": 11
+      },
+      {
+        "sku": "FB-TRP-64-GB",
+        "options": {
+          "storage": "64-gb"
+        },
+        "priceUsdCents": 12900,
+        "initialStock": 6
+      }
+    ],
+    "media": [
+      "main",
+      "detail",
+      "side"
+    ]
+  },
+  {
+    "slug": "summit-grip",
+    "category": "controllers",
+    "attributes": {
+      "connection": "bluetooth",
+      "power": "rechargeable",
+      "format": "gamepad"
+    },
+    "defaultSku": "FB-SMG-NAVY",
+    "variants": [
+      {
+        "sku": "FB-SMG-NAVY",
+        "options": {
+          "finish": "navy"
+        },
+        "priceUsdCents": 6700,
+        "initialStock": 10
+      },
+      {
+        "sku": "FB-SMG-BLACK",
+        "options": {
+          "finish": "black"
+        },
+        "priceUsdCents": 6900,
+        "initialStock": 6
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "sprig-mini",
+    "category": "phones",
+    "attributes": {
+      "display": "6-1-in",
+      "connection": "wi-fi",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-SPG-128-GB",
+    "variants": [
+      {
+        "sku": "FB-SPG-128-GB",
+        "options": {
+          "storage": "128-gb"
+        },
+        "priceUsdCents": 31900,
+        "initialStock": 9
+      },
+      {
+        "sku": "FB-SPG-256-GB",
+        "options": {
+          "storage": "256-gb"
+        },
+        "priceUsdCents": 37900,
+        "initialStock": 4
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "atlas-slate",
+    "category": "tablets",
+    "attributes": {
+      "display": "8-in",
+      "connection": "wi-fi",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-ATL-128-GB",
+    "variants": [
+      {
+        "sku": "FB-ATL-128-GB",
+        "options": {
+          "storage": "128-gb"
+        },
+        "priceUsdCents": 21900,
+        "initialStock": 5
+      },
+      {
+        "sku": "FB-ATL-256-GB",
+        "options": {
+          "storage": "256-gb"
+        },
+        "priceUsdCents": 25900,
+        "initialStock": 2
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "sprout-tab",
+    "category": "tablets",
+    "attributes": {
+      "display": "8-in",
+      "connection": "wi-fi",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-SRT-64-GB",
+    "variants": [
+      {
+        "sku": "FB-SRT-64-GB",
+        "options": {
+          "storage": "64-gb"
+        },
+        "priceUsdCents": 13900,
+        "initialStock": 0
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "snow-page",
+    "category": "readers",
+    "attributes": {
+      "display": "6-in",
+      "screen-tech": "e-ink",
+      "connection": "wi-fi"
+    },
+    "defaultSku": "FB-SWP-16-GB",
+    "variants": [
+      {
+        "sku": "FB-SWP-16-GB",
+        "options": {
+          "storage": "16-gb"
+        },
+        "priceUsdCents": 12900,
+        "initialStock": 7
+      },
+      {
+        "sku": "FB-SWP-32-GB",
+        "options": {
+          "storage": "32-gb"
+        },
+        "priceUsdCents": 14900,
+        "initialStock": 4
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "ink-sleeve",
+    "category": "readers",
+    "attributes": {
+      "display": "6-in",
+      "screen-tech": "e-ink",
+      "connection": "wi-fi"
+    },
+    "defaultSku": "FB-IKS-32-GB",
+    "variants": [
+      {
+        "sku": "FB-IKS-32-GB",
+        "options": {
+          "storage": "32-gb"
+        },
+        "priceUsdCents": 15900,
+        "initialStock": 8
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "luna-round",
+    "category": "wearables",
+    "attributes": {
+      "connection": "bluetooth",
+      "power": "rechargeable",
+      "screen-tech": "oled"
+    },
+    "defaultSku": "FB-LNR-SHORT",
+    "variants": [
+      {
+        "sku": "FB-LNR-SHORT",
+        "options": {
+          "band": "short"
+        },
+        "priceUsdCents": 16900,
+        "initialStock": 8
+      },
+      {
+        "sku": "FB-LNR-LONG",
+        "options": {
+          "band": "long"
+        },
+        "priceUsdCents": 17400,
+        "initialStock": 5
+      }
+    ],
+    "media": [
+      "main",
+      "detail",
+      "side",
+      "back"
+    ]
+  },
+  {
+    "slug": "stripe-fit",
+    "category": "wearables",
+    "attributes": {
+      "connection": "bluetooth",
+      "power": "rechargeable",
+      "screen-tech": "oled"
+    },
+    "defaultSku": "FB-STF-SHORT",
+    "variants": [
+      {
+        "sku": "FB-STF-SHORT",
+        "options": {
+          "band": "short"
+        },
+        "priceUsdCents": 5400,
+        "initialStock": 12
+      },
+      {
+        "sku": "FB-STF-LONG",
+        "options": {
+          "band": "long"
+        },
+        "priceUsdCents": 5400,
+        "initialStock": 6
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "charcoal-pencil",
+    "category": "tablet-accessories",
+    "attributes": {
+      "connection": "bluetooth",
+      "format": "active-stylus",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-CHP-GRAPHITE",
+    "variants": [
+      {
+        "sku": "FB-CHP-GRAPHITE",
+        "options": {
+          "finish": "graphite"
+        },
+        "priceUsdCents": 5900,
+        "initialStock": 16
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "trail-cell",
+    "category": "power-banks",
+    "attributes": {
+      "connection": "usb-c",
+      "output": "20-w",
+      "capacity": "10000-mah"
+    },
+    "defaultSku": "FB-TCL-GREEN",
+    "variants": [
+      {
+        "sku": "FB-TCL-GREEN",
+        "options": {
+          "finish": "green"
+        },
+        "priceUsdCents": 5900,
+        "initialStock": 12
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "chalk-cell",
+    "category": "power-banks",
+    "attributes": {
+      "connection": "usb-c",
+      "output": "20-w",
+      "capacity": "10000-mah"
+    },
+    "defaultSku": "FB-CCL-WHITE",
+    "variants": [
+      {
+        "sku": "FB-CCL-WHITE",
+        "options": {
+          "finish": "white"
+        },
+        "priceUsdCents": 4900,
+        "initialStock": 9
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "split-plug",
+    "category": "wall-chargers",
+    "attributes": {
+      "connection": "usb-c",
+      "output": "65-w",
+      "power": "mains"
+    },
+    "defaultSku": "FB-SPL-NAVY",
+    "variants": [
+      {
+        "sku": "FB-SPL-NAVY",
+        "options": {
+          "finish": "navy"
+        },
+        "priceUsdCents": 4700,
+        "initialStock": 7
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "dash-weave",
+    "category": "power",
+    "attributes": {
+      "connection": "usb-c",
+      "output": "60-w",
+      "format": "braided-cable"
+    },
+    "defaultSku": "FB-DWE-1-M",
+    "variants": [
+      {
+        "sku": "FB-DWE-1-M",
+        "options": {
+          "length": "1-m"
+        },
+        "priceUsdCents": 1400,
+        "initialStock": 26
+      },
+      {
+        "sku": "FB-DWE-2-M",
+        "options": {
+          "length": "2-m"
+        },
+        "priceUsdCents": 1900,
+        "initialStock": 12
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "rise-stand",
+    "category": "power",
+    "attributes": {
+      "connection": "wireless-charging",
+      "output": "15-w",
+      "power": "usb-powered"
+    },
+    "defaultSku": "FB-RIS-BLACK",
+    "variants": [
+      {
+        "sku": "FB-RIS-BLACK",
+        "options": {
+          "finish": "black"
+        },
+        "priceUsdCents": 4400,
+        "initialStock": 5
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "orbit-snap",
+    "category": "cameras",
+    "attributes": {
+      "format": "instant-film",
+      "power": "replaceable-battery",
+      "interface": "instant-film"
+    },
+    "defaultSku": "FB-OSN-BLUE",
+    "variants": [
+      {
+        "sku": "FB-OSN-BLUE",
+        "options": {
+          "finish": "blue"
+        },
+        "priceUsdCents": 9400,
+        "initialStock": 8
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "trail-tripod",
+    "category": "camera-tools",
+    "attributes": {
+      "format": "tripod",
+      "interface": "quarter-inch",
+      "power": "passive"
+    },
+    "defaultSku": "FB-TRT-GREEN",
+    "variants": [
+      {
+        "sku": "FB-TRT-GREEN",
+        "options": {
+          "finish": "green"
+        },
+        "priceUsdCents": 7800,
+        "initialStock": 4
+      }
+    ],
+    "media": [
+      "main",
+      "detail",
+      "side",
+      "back"
+    ]
+  },
+  {
+    "slug": "grip-pod",
+    "category": "camera-tools",
+    "attributes": {
+      "format": "tripod",
+      "interface": "quarter-inch",
+      "power": "passive"
+    },
+    "defaultSku": "FB-GPD-BLACK",
+    "variants": [
+      {
+        "sku": "FB-GPD-BLACK",
+        "options": {
+          "finish": "black"
+        },
+        "priceUsdCents": 3900,
+        "initialStock": 10
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "sun-tile",
+    "category": "video-lights",
+    "attributes": {
+      "format": "led-panel",
+      "interface": "cold-shoe",
+      "light": "adjustable-white"
+    },
+    "defaultSku": "FB-STL-SINGLE",
+    "variants": [
+      {
+        "sku": "FB-STL-SINGLE",
+        "options": {
+          "pack": "single"
+        },
+        "priceUsdCents": 5900,
+        "initialStock": 11
+      },
+      {
+        "sku": "FB-STL-PAIR",
+        "options": {
+          "pack": "pair"
+        },
+        "priceUsdCents": 10500,
+        "initialStock": 6
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "line-light",
+    "category": "video-lights",
+    "attributes": {
+      "format": "led-panel",
+      "interface": "cold-shoe",
+      "light": "adjustable-white"
+    },
+    "defaultSku": "FB-LLT-SINGLE",
+    "variants": [
+      {
+        "sku": "FB-LLT-SINGLE",
+        "options": {
+          "pack": "single"
+        },
+        "priceUsdCents": 7500,
+        "initialStock": 8
+      },
+      {
+        "sku": "FB-LLT-PAIR",
+        "options": {
+          "pack": "pair"
+        },
+        "priceUsdCents": 13900,
+        "initialStock": 3
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "pine-time",
+    "category": "clocks",
+    "attributes": {
+      "power": "usb-powered",
+      "screen-tech": "led",
+      "format": "tabletop"
+    },
+    "defaultSku": "FB-PNT-GREEN",
+    "variants": [
+      {
+        "sku": "FB-PNT-GREEN",
+        "options": {
+          "finish": "green"
+        },
+        "priceUsdCents": 3900,
+        "initialStock": 7
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "ring-time",
+    "category": "clocks",
+    "attributes": {
+      "power": "usb-powered",
+      "screen-tech": "led",
+      "format": "tabletop"
+    },
+    "defaultSku": "FB-RGT-WHITE",
+    "variants": [
+      {
+        "sku": "FB-RGT-WHITE",
+        "options": {
+          "finish": "white"
+        },
+        "priceUsdCents": 4900,
+        "initialStock": 11
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "arch-task",
+    "category": "lighting",
+    "attributes": {
+      "power": "mains",
+      "light": "warm-white",
+      "format": "desk-lamp"
+    },
+    "defaultSku": "FB-ATK-TERRACOTTA",
+    "variants": [
+      {
+        "sku": "FB-ATK-TERRACOTTA",
+        "options": {
+          "finish": "terracotta"
+        },
+        "priceUsdCents": 7400,
+        "initialStock": 6
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "pocket-vault",
+    "category": "external-ssds",
+    "attributes": {
+      "connection": "usb-c",
+      "interface": "usb-3-2",
+      "power": "usb-powered"
+    },
+    "defaultSku": "FB-PKV-512-GB",
+    "variants": [
+      {
+        "sku": "FB-PKV-512-GB",
+        "options": {
+          "storage": "512-gb"
+        },
+        "priceUsdCents": 8400,
+        "initialStock": 12
+      },
+      {
+        "sku": "FB-PKV-1-TB",
+        "options": {
+          "storage": "1-tb"
+        },
+        "priceUsdCents": 12900,
+        "initialStock": 8
+      },
+      {
+        "sku": "FB-PKV-2-TB",
+        "options": {
+          "storage": "2-tb"
+        },
+        "priceUsdCents": 21000,
+        "initialStock": 2
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "slim-vault",
+    "category": "external-ssds",
+    "attributes": {
+      "connection": "usb-c",
+      "interface": "usb-3-2",
+      "power": "usb-powered"
+    },
+    "defaultSku": "FB-SLV-1-TB",
+    "variants": [
+      {
+        "sku": "FB-SLV-1-TB",
+        "options": {
+          "storage": "1-tb"
+        },
+        "priceUsdCents": 12400,
+        "initialStock": 8
+      },
+      {
+        "sku": "FB-SLV-2-TB",
+        "options": {
+          "storage": "2-tb"
+        },
+        "priceUsdCents": 20500,
+        "initialStock": 4
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "silver-slot",
+    "category": "card-readers",
+    "attributes": {
+      "format": "card-reader",
+      "interface": "sd-microsd",
+      "connection": "usb-c"
+    },
+    "defaultSku": "FB-SSR-SILVER",
+    "variants": [
+      {
+        "sku": "FB-SSR-SILVER",
+        "options": {
+          "finish": "silver"
+        },
+        "priceUsdCents": 2400,
+        "initialStock": 18
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "twin-stream",
+    "category": "webcams",
+    "attributes": {
+      "format": "webcam",
+      "power": "usb-powered",
+      "resolution": "4k"
+    },
+    "defaultSku": "FB-TSW-CREAM",
+    "variants": [
+      {
+        "sku": "FB-TSW-CREAM",
+        "options": {
+          "finish": "cream"
+        },
+        "priceUsdCents": 6900,
+        "initialStock": 9
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "screen-arc",
+    "category": "displays",
+    "attributes": {
+      "display": "43-in",
+      "resolution": "4k",
+      "power": "mains"
+    },
+    "defaultSku": "FB-SCA-BLACK",
+    "variants": [
+      {
+        "sku": "FB-SCA-BLACK",
+        "options": {
+          "finish": "black"
+        },
+        "priceUsdCents": 37900,
+        "initialStock": 3
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  }
+]

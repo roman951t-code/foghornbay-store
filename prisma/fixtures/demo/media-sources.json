@@ -1,0 +1,56 @@
+{
+  "photographs": {
+    "pulse-arc": "https://images.unsplash.com/photo-1505751104546-4b63c93054b1",
+    "pocket-play": "https://images.unsplash.com/photo-1569089707420-aa6b948dde01",
+    "pebble-buds": "https://images.unsplash.com/photo-1572569979132-b4f10c9ec185",
+    "citrine-duo": "https://images.unsplash.com/photo-1574678720393-99c517a4cc75",
+    "tempo-square": "https://images.unsplash.com/photo-1579586337278-3befd40fd17a",
+    "axis-pad": "https://images.unsplash.com/photo-1586182987320-4f376d39d787",
+    "vector-mini": "https://images.unsplash.com/photo-1590721337097-51802a791de3",
+    "linen-keys": "https://images.unsplash.com/photo-1639776619743-c9c7877a72f5",
+    "folio-dock": "https://images.unsplash.com/photo-1666964991741-ba1fa9b9bdb1",
+    "mint-instant": "https://images.unsplash.com/photo-1736001685442-ab96d1b7dc9c",
+    "forge-tower": "https://images.unsplash.com/photo-1754928200374-2e6e869d6c58",
+    "fieldbook-14": "https://images.unsplash.com/photo-1758468772816-1d1d5703257a",
+    "travel-duo": "https://images.unsplash.com/photo-1758578070291-0c22ff555df9",
+    "lounge-screen": "https://images.unsplash.com/photo-1767355272538-e7177d16f979",
+    "finder-mirror": "https://images.unsplash.com/photo-1781353562403-bca7d989e33d",
+    "prism-pro": "https://images.unsplash.com/photo-1787734081259-81b373f8ecc7",
+    "relay-pad": "https://images.unsplash.com/photo-1651954396816-7a7a59df322e",
+    "ember-driver": "https://images.unsplash.com/photo-1703528696307-c9008a679141",
+    "coral-cam": "https://images.unsplash.com/photo-1752218804008-f72b9a51ddde",
+    "canvas-eight": "https://images.unsplash.com/photo-1705061972419-ecd698016d3f"
+  },
+  "generated": {
+    "prompt": "Use case: product-mockup. One square ecommerce studio photograph for the FOGHORNBAY fictional electronics catalog. Subject: SUBJECT. Isolate the complete product centered on a seamless warm-white background with a subtle contact shadow. Photorealistic soft window light, accurate material textures, three-quarter view for identifying its shape, a little breathing room around the product. No people, branding, labels, captions, frames or packaging. No image grid. Render the physical product only.",
+    "subjects": {
+      "arco-studio": "a pair of graphite closed-back over-ear studio monitoring headphones with padded headband and detachable 3.5 mm cable",
+      "lark-clip": "a compact wireless lavalier kit with two small charcoal clip-on transmitters and one matching short USB-C phone receiver, visibly separate pieces",
+      "rill-podcast": "a single brushed silver side-address desktop podcast microphone on a small low circular desk stand, dark metal mesh capsule and mute button, USB microphone",
+      "reed-pocket": "a modest rectangular portable FM radio with birch veneer cabinet, dark woven grille, single round tuning dial and a short telescopic antenna",
+      "cove-mini": "a compact blue cylindrical travel speaker with woven fabric grille, small rubber controls and a matching loop strap",
+      "switchline-65": "a compact 65 percent mechanical keyboard with cream and slate keycaps, single burnt-orange escape key, compact arrows and no number pad",
+      "slope-vertical": "a graphite vertical ergonomic computer mouse, right-handed sloped grip, thumb cradle and brass-colored scroll wheel",
+      "framecam-1080": "a black horizontal USB webcam with central glass lens, mechanical privacy shutter slid open, adjustable padded monitor mounting clip visible below",
+      "dockline-seven": "a slim silver seven-in-one USB-C laptop hub, short attached gray lead with USB-C plug, visible HDMI socket, USB ports and narrow memory-card slots",
+      "grain-drive": "a palm-sized rugged portable solid-state drive in a burnt-orange silicone bumper, charcoal top insert and short USB-C lead beside it",
+      "deskbeam": "a single long slim graphite LED monitor light bar with a compact curved counterweight clip in the center at the back, free-standing product shot without a monitor",
+      "paperleaf": "a graphite six-inch e-ink ebook reader with rounded corners, matte grayscale screen showing a simple tree line drawing, no lettering",
+      "slate-pen": "one white active tablet stylus with a fine gray removable tip, one flat edge and a small side button, shown diagonally",
+      "kiln-65": "an ivory compact USB-C wall charger with two round European plug pins and two visible USB-C output sockets, three quarter side view",
+      "reserve-10": "a slim midnight-blue rectangular portable power bank with gently rounded corners, USB-C socket and a row of four small white indicator lights",
+      "loop-braid": "a charcoal braided USB-C to USB-C charging cable neatly coiled, with both reversible oval metal plug ends clearly visible",
+      "steadypod": "a charcoal tabletop camera tripod with three short separate spread legs and a small lockable ball head with mounting screw, empty without a camera",
+      "glow-panel": "a compact rectangular on-camera LED light with a frosted white diffuser, black casing, one amber dial and a small cold-shoe mount",
+      "snap-reader": "a teal pocket memory-card reader with silver USB-C plug and full-size SD and microSD slots, isolated and no loose cards",
+      "orbit-pad": "a round sand-colored wireless charging pad with woven fabric top and a thin USB-C power lead, empty without a phone",
+      "nocturne-lamp": "a muted sage metal task lamp with a slim angled stem, compact rounded shade aimed down and a circular weighted base",
+      "tick-display": "a small pale maple rectangular digital desk clock with soft rounded hardwood edges displaying simple amber digits 07 30 on its dark front glass"
+    },
+    "detailPrompts": {
+      "arco-studio": "Create a second studio product photograph of these exact same graphite headphones. A close-up of one padded ear cup and the point where the detachable cable enters it. Preserve this design and materials, seamless neutral background, square frame. No labels or text.",
+      "cove-mini": "Produce a second studio photograph of the same exact blue speaker, close up on the fabric weave and raised side control strip. Maintain the same blue color and material, square photograph, no added letters or labels.",
+      "slope-vertical": "Make a second product photograph of the same exact graphite vertical mouse. Show a close detail of the thumb recess and the pair of side buttons above it, physically consistent with the reference. Clean neutral studio background, square image, no added text."
+    }
+  }
+}

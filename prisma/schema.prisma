@@ -1,0 +1,635 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model StoreSetting {
+  key       String   @id
+  value     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum StoreLocale {
+  uk
+  en
+}
+
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model Category {
+  id           String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  parentId     String?               @db.Uuid
+  parent       Category?             @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  children     Category[]            @relation("CategoryTree")
+  sortOrder    Int                   @default(0)
+  slugUk       String
+  slugEn       String
+  translations CategoryTranslation[]
+  products     Product[]
+
+  // Both unique indexes treat null parents as siblings at the root.
+  @@unique([parentId, slugUk])
+  @@unique([parentId, slugEn])
+  @@index([parentId, sortOrder, id])
+}
+
+model CategoryTranslation {
+  categoryId  String      @db.Uuid
+  locale      StoreLocale
+  name        String
+  description String?
+  category    Category    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([categoryId, locale])
+}
+
+model Product {
+  id                String                  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug              String                  @unique
+  status            ProductStatus           @default(DRAFT)
+  primaryCategoryId String                  @db.Uuid
+  primaryCategory   Category                @relation(fields: [primaryCategoryId], references: [id], onDelete: Restrict)
+  defaultVariantId  String?                 @db.Uuid
+  defaultVariant    ProductVariant?         @relation("DefaultVariant", fields: [id, defaultVariantId], references: [productId, id], onDelete: NoAction, onUpdate: NoAction)
+  variants          ProductVariant[]        @relation("ProductVariants")
+  translations      ProductTranslation[]
+  attributes        ProductAttribute[]
+  media             ProductMedia[]
+  wishlistEntries   WishlistItem[]
+  collections       CollectionProduct[]
+  reviews           Review[]
+  recentlyViewed    RecentlyViewedProduct[]
+  createdAt         DateTime                @default(now())
+  updatedAt         DateTime                @updatedAt
+
+  @@index([primaryCategoryId, status, id])
+}
+
+model ProductTranslation {
+  productId   String      @db.Uuid
+  locale      StoreLocale
+  name        String
+  description String
+  product     Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([productId, locale])
+}
+
+model ProductVariant {
+  id            String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  productId     String     @db.Uuid
+  product       Product    @relation("ProductVariants", fields: [productId], references: [id], onDelete: Cascade)
+  defaultFor    Product[]  @relation("DefaultVariant")
+  sku           String     @unique
+  gtin          String?
+  priceUsdCents Int
+  stock         Int
+  options       Json       @default("{}") @db.JsonB
+  cartLines     CartLine[]
+  markdown      VariantMarkdown?
+
+  @@unique([productId, id])
+  @@unique([productId, options])
+}
+
+model AttributeDefinition {
+  id           String                           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code         String                           @unique
+  translations AttributeDefinitionTranslation[]
+  values       AttributeValue[]
+}
+
+model AttributeDefinitionTranslation {
+  attributeId String              @db.Uuid
+  locale      StoreLocale
+  name        String
+  attribute   AttributeDefinition @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+
+  @@id([attributeId, locale])
+}
+
+model AttributeValue {
+  id           String                      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  attributeId  String                      @db.Uuid
+  code         String
+  attribute    AttributeDefinition         @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+  translations AttributeValueTranslation[]
+  assignments  ProductAttribute[]
+
+  @@unique([attributeId, code])
+}
+
+model AttributeValueTranslation {
+  valueId String         @db.Uuid
+  locale  StoreLocale
+  label   String
+  value   AttributeValue @relation(fields: [valueId], references: [id], onDelete: Cascade)
+
+  @@id([valueId, locale])
+}
+
+model ProductAttribute {
+  productId String         @db.Uuid
+  valueId   String         @db.Uuid
+  product   Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  value     AttributeValue @relation(fields: [valueId], references: [id], onDelete: Restrict)
+
+  @@id([productId, valueId])
+  @@index([valueId, productId])
+}
+
+model ProductMedia {
+  id           String                    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  productId    String                    @db.Uuid
+  url          String
+  sortOrder    Int                       @default(0)
+  product      Product                   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  translations ProductMediaTranslation[]
+
+  @@index([productId, sortOrder, id])
+}
+
+model ProductMediaTranslation {
+  mediaId String       @db.Uuid
+  locale  StoreLocale
+  alt     String
+  media   ProductMedia @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([mediaId, locale])
+}
+
+enum Currency {
+  USD
+  UAH
+}
+
+enum CheckoutOperation {
+  PLACE_ORDER
+}
+
+enum OrderStatus {
+  PLACED
+  COMPLETED
+  CANCELLED
+}
+
+enum FulfillmentStatus {
+  UNFULFILLED
+  SHIPPED
+  DELIVERED
+  RETURNED
+}
+
+enum DemoPaymentStatus {
+  PENDING
+  SIMULATED
+  VOIDED
+}
+
+// Better Auth generates opaque string IDs. Commerce IDs are independent UUIDs.
+model User {
+  id                  String                  @id
+  name                String
+  email               String                  @unique
+  emailVerified       Boolean                 @default(false)
+  image               String?
+  phoneNumber         String?                 @unique
+  phoneNumberVerified Boolean?                @default(false)
+  createdAt           DateTime                @default(now())
+  updatedAt           DateTime                @default(now()) @updatedAt
+  sessions            Session[]
+  accounts            Account[]
+  customer            Customer?
+  newsletter          NewsletterPreference?
+  recentlyViewed      RecentlyViewedProduct[]
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Account {
+  id                    String    @id
+  userId                String
+  accountId             String
+  providerId            String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @default(now()) @updatedAt
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  @@index([identifier])
+  @@index([expiresAt])
+}
+
+enum NotificationMethod {
+  email
+  phone
+}
+
+// Deleting the login erases the customer, including all placed demo orders.
+model Customer {
+  id         String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String?           @unique
+  user       User?             @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  firstName  String?
+  lastName   String?
+  middleName String?
+  orderEmail String?
+  orderPhone String?
+  notificationMethod NotificationMethod?
+  addresses  CustomerAddress[]
+  wishlist   WishlistItem[]
+  cart       Cart?
+  orders     Order[]
+  reviews    Review[]
+}
+
+model CustomerAddress {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerId   String   @db.Uuid
+  countryCode  String   @db.VarChar(2)
+  city         String
+  region       String?
+  postalCode   String?
+  addressLine1 String
+  addressLine2 String?
+  customer     Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+}
+
+model WishlistItem {
+  customerId String   @db.Uuid
+  productId  String   @db.Uuid
+  createdAt  DateTime @default(now())
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([customerId, productId])
+  @@index([productId])
+}
+
+// One reusable cart per customer. SQL advances its version on actual line changes.
+model Cart {
+  customerId String          @id @db.Uuid
+  version    BigInt          @default(0)
+  customer   Customer        @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  lines      CartLine[]
+  transfers  CartTransfer[]
+  quotes     CheckoutQuote[]
+}
+
+model CartTransfer {
+  id          String @id @db.Uuid
+  customerId  String @db.Uuid
+  payloadHash String
+  applied     Json
+  cart        Cart   @relation(fields: [customerId], references: [customerId], onDelete: Cascade)
+
+  @@index([customerId])
+}
+
+model CartLine {
+  id         String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerId String         @db.Uuid
+  variantId  String         @db.Uuid
+  quantity   Int
+  version    BigInt         @default(1)
+  cart       Cart           @relation(fields: [customerId], references: [customerId], onDelete: Cascade)
+  variant    ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@unique([customerId, variantId])
+  @@index([variantId])
+}
+
+model ExchangeRate {
+  version    Int             @id @default(autoincrement())
+  usdToUah   Decimal         @db.Decimal(20, 8)
+  recordedAt DateTime        @default(now()) @db.Timestamptz(3)
+  quotes     CheckoutQuote[]
+}
+
+model VariantMarkdown {
+  variantId   String         @id @db.Uuid
+  basisPoints Int
+  variant     ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+}
+
+model Coupon {
+  code                 String    @id @db.VarChar(64)
+  currency             Currency
+  fixedMinor           BigInt?
+  percentBps           Int?
+  minimumSubtotalMinor BigInt    @default(0)
+  maxDiscountMinor     BigInt?
+  maxUses              Int?
+  maxUsesPerCustomer   Int?
+  erasedUses           Int       @default(0)
+  enabled              Boolean   @default(true)
+  startsAt             DateTime? @db.Timestamptz(3)
+  endsAt               DateTime? @db.Timestamptz(3)
+}
+
+model CheckoutQuote {
+  id                  String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerId          String         @db.Uuid
+  cartVersion         BigInt
+  revision            BigInt         @default(0)
+  locale              StoreLocale
+  currency            Currency
+  fxVersion           Int
+  issuedAt            DateTime       @default(now()) @db.Timestamptz(3)
+  expiresAt           DateTime       @default(dbgenerated()) @db.Timestamptz(3)
+  consumedAt          DateTime?      @db.Timestamptz(3)
+  shippingAddress     Json?          @db.JsonB
+  shippingMethod      String?
+  shippingMinor       BigInt         @default(0)
+  couponCode          String?
+  couponDiscountMinor BigInt         @default(0)
+  cart                Cart           @relation(fields: [customerId], references: [customerId], onDelete: Cascade, onUpdate: Restrict)
+  fxRate              ExchangeRate   @relation(fields: [fxVersion], references: [version], onDelete: Restrict, onUpdate: Restrict)
+  items               CheckoutItem[]
+  order               Order?
+  draft               CheckoutDraft?
+
+  @@unique([id, customerId])
+  @@index([customerId, expiresAt])
+  @@index([couponCode])
+}
+
+// The active checkout and the exact revision explicitly accepted in it.
+model CheckoutDraft {
+  customerId        String        @id @db.Uuid
+  quoteId           String        @db.Uuid
+  confirmedRevision BigInt?
+  quote             CheckoutQuote @relation(fields: [quoteId, customerId], references: [id, customerId], onDelete: Cascade, onUpdate: Restrict)
+
+  @@unique([quoteId, customerId])
+}
+
+// A priced quote line becomes a receipt line when the order claims the quote.
+// Catalog and cart IDs here are historical values and survive source deletion.
+model CheckoutItem {
+  quoteId          String        @db.Uuid
+  variantId        String        @db.Uuid
+  productId        String        @db.Uuid
+  cartLineId       String        @db.Uuid
+  cartLineVersion  BigInt
+  sku              String
+  productName      String
+  options          Json          @db.JsonB
+  quantity         Int
+  baseUnitUsdCents Int
+  unitPriceMinor   BigInt
+  discountMinor    BigInt        @default(0)
+  orderId          String?       @db.Uuid
+  quote            CheckoutQuote @relation(fields: [quoteId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  order            Order?        @relation(fields: [orderId, quoteId], references: [id, quoteId], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([quoteId, variantId])
+  @@unique([quoteId, cartLineId])
+  @@index([orderId])
+}
+
+model Order {
+  id                String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerId        String            @db.Uuid
+  quoteId           String            @unique @db.Uuid
+  quoteRevision     BigInt
+  operation         CheckoutOperation @default(PLACE_ORDER)
+  idempotencyKey    String
+  payloadHash       String            @db.VarChar(64)
+  recipientName     String
+  contactEmail      String?
+  contactPhone      String?
+  subtotalMinor     BigInt
+  discountMinor     BigInt
+  totalMinor        BigInt
+  placedAt          DateTime          @default(now()) @db.Timestamptz(3)
+  status            OrderStatus       @default(PLACED)
+  fulfillmentStatus FulfillmentStatus @default(UNFULFILLED)
+  customer          Customer          @relation(fields: [customerId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  quote             CheckoutQuote     @relation(fields: [quoteId, customerId], references: [id, customerId], onDelete: Cascade, onUpdate: Restrict)
+  items             CheckoutItem[]
+  payment           OrderPayment?
+  events            OrderEvent[]
+  notification      OrderNotification?
+
+  @@unique([quoteId, customerId])
+  @@unique([id, quoteId])
+  @@unique([customerId, operation, idempotencyKey])
+  @@index([customerId, placedAt, id])
+}
+
+// A committed order has one pending demo confirmation for asynchronous delivery.
+model OrderNotification {
+  orderId     String    @id @db.Uuid
+  method      NotificationMethod?
+  queuedAt    DateTime  @default(now()) @db.Timestamptz(3)
+  deliveredAt DateTime? @db.Timestamptz(3)
+  order       Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([deliveredAt, queuedAt])
+}
+
+model OrderPayment {
+  orderId   String            @id @db.Uuid
+  status    DemoPaymentStatus @default(PENDING)
+  updatedAt DateTime          @default(now()) @updatedAt
+  order     Order             @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+}
+
+model OrderEvent {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId    String   @db.Uuid
+  kind       String
+  occurredAt DateTime @default(now()) @db.Timestamptz(3)
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@index([orderId, occurredAt, id])
+}
+
+// Each locale has its own publication timestamp. Null keeps a translation private.
+model ContentPage {
+  slug         String                   @id
+  translations ContentPageTranslation[]
+  related      ContentPageLink[]        @relation("RelatedFrom")
+  linkedFrom   ContentPageLink[]        @relation("RelatedTo")
+}
+
+model ContentPageTranslation {
+  pageSlug    String
+  locale      StoreLocale
+  title       String
+  sections    Json        @default("[]") @db.JsonB
+  publishedAt DateTime?   @db.Timestamptz(3)
+  updatedAt   DateTime    @default(now()) @updatedAt @db.Timestamptz(3)
+  page        ContentPage @relation(fields: [pageSlug], references: [slug], onDelete: Cascade)
+
+  @@id([pageSlug, locale])
+  @@index([locale, publishedAt])
+}
+
+model ContentPageLink {
+  pageSlug    String
+  relatedSlug String
+  sortOrder   Int         @default(0)
+  page        ContentPage @relation("RelatedFrom", fields: [pageSlug], references: [slug], onDelete: Cascade)
+  relatedPage ContentPage @relation("RelatedTo", fields: [relatedSlug], references: [slug], onDelete: Cascade)
+
+  @@id([pageSlug, relatedSlug])
+  @@index([relatedSlug])
+}
+
+model Collection {
+  slug         String                  @id
+  sortOrder    Int                     @default(0)
+  startsAt     DateTime?               @db.Timestamptz(3)
+  endsAt       DateTime?               @db.Timestamptz(3)
+  translations CollectionTranslation[]
+  products     CollectionProduct[]
+  promotions   Promotion[]
+}
+
+model CollectionTranslation {
+  collectionSlug String
+  locale         StoreLocale
+  title          String
+  description    String
+  publishedAt    DateTime?   @db.Timestamptz(3)
+  collection     Collection  @relation(fields: [collectionSlug], references: [slug], onDelete: Cascade)
+
+  @@id([collectionSlug, locale])
+  @@index([locale, publishedAt])
+}
+
+model CollectionProduct {
+  collectionSlug String
+  productId      String     @db.Uuid
+  sortOrder      Int        @default(0)
+  collection     Collection @relation(fields: [collectionSlug], references: [slug], onDelete: Cascade)
+  product        Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([collectionSlug, productId])
+  @@index([productId])
+  @@index([collectionSlug, sortOrder, productId])
+}
+
+model Promotion {
+  slug           String                 @id
+  sortOrder      Int                    @default(0)
+  startsAt       DateTime?              @db.Timestamptz(3)
+  endsAt         DateTime?              @db.Timestamptz(3)
+  collectionSlug String?
+  collection     Collection?            @relation(fields: [collectionSlug], references: [slug], onDelete: SetNull)
+  translations   PromotionTranslation[]
+
+  @@index([collectionSlug])
+}
+
+model PromotionTranslation {
+  promotionSlug String
+  locale        StoreLocale
+  title         String
+  description   String
+  actionLabel   String
+  publishedAt   DateTime?   @db.Timestamptz(3)
+  promotion     Promotion   @relation(fields: [promotionSlug], references: [slug], onDelete: Cascade)
+
+  @@id([promotionSlug, locale])
+  @@index([locale, publishedAt])
+}
+
+enum ReviewStatus {
+  PENDING
+  PUBLISHED
+  HIDDEN
+}
+
+model Review {
+  id              String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerId      String       @db.Uuid
+  productId       String       @db.Uuid
+  locale          StoreLocale
+  ratingHalfSteps Int          @db.SmallInt
+  comment         String       @db.VarChar(500)
+  advantages      String?      @db.VarChar(200)
+  disadvantages   String?      @db.VarChar(200)
+  status          ReviewStatus @default(PENDING)
+  createdAt       DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime     @default(now()) @updatedAt @db.Timestamptz(3)
+  customer        Customer     @relation(fields: [customerId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  product         Product      @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@unique([customerId, productId])
+  @@index([customerId, createdAt(sort: Desc), id(sort: Desc)])
+  @@index([productId, status, createdAt(sort: Desc), id(sort: Desc)])
+}
+
+// These preferences belong to the login and are removed when the login is deleted.
+model NewsletterPreference {
+  userId     String   @id
+  subscribed Boolean
+  updatedAt  DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model RecentlyViewedProduct {
+  userId    String
+  productId String   @db.Uuid
+  viewedAt  DateTime @default(now()) @db.Timestamptz(3)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([userId, productId])
+  @@index([userId, viewedAt(sort: Desc), productId])
+  @@index([productId])
+}
+
+// Per-policy HMAC keys. Each deadline is a UTC epoch millisecond.
+model RequestWindow {
+  key       String   @id
+  deadlines BigInt[]
+  expiresAt BigInt
+
+  @@index([expiresAt])
+}

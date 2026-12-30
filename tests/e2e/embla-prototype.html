@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel mode prototype</title>
+<style>
+  body { max-width: 36rem; margin: auto; padding: 1rem; font: 1rem/1.5 system-ui; }
+  .viewport { overflow: hidden; } .track { display: flex; touch-action: pan-y pinch-zoom; }
+  .track img { flex: 0 0 100%; min-width: 0; width: 100%; aspect-ratio: 2; object-fit: cover; }
+  button { min-height: 3rem; min-width: 3rem; } button img { width: 3.5rem; }
+  [aria-current="true"] { outline: 2px solid currentColor; } dialog img { max-width: 85vw; max-height: 70vh; }
+  @media (max-width: 40rem) { #pages img { display: none; } }
+  @media (min-width: 40.01rem) { #pages span { display: none; } }
+</style>
+<h1>Carousel mode prototype</h1>
+<section id="promotion">
+  <h2>Promotion autoplay</h2>
+  <div class="viewport"><div class="track">
+    <img src="../../public/demo-catalog/arco-studio.jpg" alt="Arco Studio">
+    <img src="../../public/demo-catalog/cove-mini.jpg" alt="Cove Mini">
+  </div></div>
+  <button id="play" type="button">Pause</button> <output id="promo-position"></output>
+</section>
+<section id="gallery">
+  <h2>Product detail gallery</h2>
+  <div class="viewport" tabindex="0" aria-label="Product photos"><div class="track">
+    <img src="../../public/demo-catalog/arco-studio.jpg" alt="Arco Studio headphones">
+    <img src="../../public/demo-catalog/arco-studio-detail.jpg" alt="Headphone detail">
+  </div></div>
+  <div id="pages"></div>
+  <button id="zoom" type="button">Enlarge selected photo</button>
+  <dialog><img alt=""><form method="dialog"><button>Close</button></form></dialog>
+</section>
+<script src="../../node_modules/embla-carousel/embla-carousel.umd.js"></script>
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const options = {align: 'start', breakpoints: {'(prefers-reduced-motion: reduce)': {duration: 0}}};
+  const promotions = EmblaCarousel(document.querySelector('#promotion .viewport'), options);
+  const play = document.querySelector('#play');
+  let timer;
+  function playback(playing) {
+    clearInterval(timer);
+    play.textContent = playing ? 'Pause' : 'Play';
+    if (playing) timer = setInterval(() => promotions.scrollTo((promotions.selectedScrollSnap() + 1) % 2), 3000);
+  }
+  function showPromotion() { document.querySelector('#promo-position').value = (promotions.selectedScrollSnap() + 1) + ' / 2'; }
+  promotions.on('select', showPromotion);
+  showPromotion();
+  playback(!reduced.matches);
+  play.onclick = () => playback(play.textContent === 'Play');
+  document.addEventListener('visibilitychange', () => { if (document.hidden) playback(false); });
+  reduced.addEventListener('change', () => { if (reduced.matches) playback(false); });
+
+  const viewport = document.querySelector('#gallery .viewport');
+  const gallery = EmblaCarousel(viewport, options);
+  const pages = document.querySelector('#pages');
+  const images = gallery.slideNodes();
+  images.forEach((image, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Photo ' + (index + 1));
+    const number = document.createElement('span');
+    number.textContent = index + 1;
+    const thumbnail = image.cloneNode();
+    thumbnail.alt = '';
+    button.append(thumbnail, number);
+    button.onclick = () => gallery.scrollTo(index);
+    pages.append(button);
+  });
+  function highlight() { Array.from(pages.children).forEach((b, i) => b.setAttribute('aria-current', String(i === gallery.selectedScrollSnap()))); }
+  gallery.on('select', highlight);
+  highlight();
+  viewport.onkeydown = event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    gallery.scrollTo((gallery.selectedScrollSnap() + (event.key === 'ArrowRight' ? 1 : -1) + images.length) % images.length);
+  };
+  const dialog = document.querySelector('dialog');
+  document.querySelector('#zoom').onclick = () => {
+    const selected = images[gallery.selectedScrollSnap()];
+    dialog.querySelector('img').src = selected.src;
+    dialog.querySelector('img').alt = selected.alt;
+    dialog.showModal();
+  };
+</script>
+</html>

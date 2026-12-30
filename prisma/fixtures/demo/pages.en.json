@@ -1,0 +1,177 @@
+{
+  "about-us": {
+    "title": "About us",
+    "sections": [
+      {
+        "anchor": "store",
+        "heading": "The store",
+        "body": "FOGHORNBAY is a demo electronics shop. Browse phones, computers and audio equipment, compare available models and save products you want to revisit."
+      },
+      {
+        "anchor": "shopping",
+        "heading": "Trying the checkout",
+        "body": "Add a product to your cart and sign in to place a test order. You can open the receipt from your account. The demo takes no payment and sends no parcels."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "sections": [
+      {
+        "anchor": "returns",
+        "heading": "How long do I have to return an item?",
+        "body": "The store’s return window is 14 days from purchase. Keep the item unused and in its original condition. You can find your order details in My orders."
+      },
+      {
+        "anchor": "delivery",
+        "heading": "Where does the store deliver?",
+        "body": "The store supports delivery within Ukraine and internationally. Checkout shows the demo shipping charge for your address before you confirm. No parcel is sent for a test order."
+      }
+    ]
+  },
+  "guarantee": {
+    "title": "Warranty",
+    "sections": [
+      {
+        "anchor": "defects",
+        "heading": "Manufacturing defects",
+        "body": "If an item has a manufacturing defect, keep its model or SKU and your proof of purchase. Your order receipt lists the purchased variant and the date."
+      },
+      {
+        "anchor": "request",
+        "heading": "Repair or replacement",
+        "body": "For a warranty request, describe the defect and identify the item on the receipt so the seller can assess repair or replacement. Demo orders do not include a physical product to send for service."
+      }
+    ]
+  },
+  "shipping-terms": {
+    "title": "Shipping terms",
+    "sections": [
+      {
+        "anchor": "destinations",
+        "heading": "Delivery destinations",
+        "body": "The store supports delivery within Ukraine and internationally. Select the destination country and enter the delivery address at checkout."
+      },
+      {
+        "anchor": "quote",
+        "heading": "Reviewing delivery",
+        "body": "Review the shipping amount in your checkout quote. Changing the address can change the total. The demo does not dispatch parcels or provide an arrival date."
+      }
+    ]
+  },
+  "return-refund": {
+    "title": "Returns and refunds",
+    "sections": [
+      {
+        "anchor": "window",
+        "heading": "Return window",
+        "body": "The return window is 14 days from purchase. An item for return should be unused and in its original condition."
+      },
+      {
+        "anchor": "receipt",
+        "heading": "Your receipt",
+        "body": "Keep the order number and identify the item when contacting the seller about a return. You can reopen the receipt in My orders. Test orders have no payment to refund."
+      }
+    ]
+  },
+  "public-offer": {
+    "title": "Public offer",
+    "sections": [
+      {
+        "anchor": "order",
+        "heading": "Placing a demo order",
+        "body": "Choose a product and quantity, then check the price, delivery and total shown at checkout. Confirm the quote and accept the displayed terms to submit the test order."
+      },
+      {
+        "anchor": "confirmation",
+        "heading": "After confirmation",
+        "body": "Your receipt records the amounts agreed for that order. Catalog prices and conditions for future orders may change. The demonstration does not collect money or arrange a shipment."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms and conditions",
+    "sections": [
+      {
+        "anchor": "account",
+        "heading": "Using your account",
+        "body": "Sign in with your own email address or Google account. We save your name and email from Google. Use a fictional number for simulated phone sign-in. Sign out on shared devices. You can review active sessions in your account."
+      },
+      {
+        "anchor": "checkout",
+        "heading": "Checkout terms",
+        "body": "Replace prefilled recipient details with fictional ones. Saving the name, contacts and address updates your profile before you confirm the order. Review your items and total. Payment and delivery are simulated. We do not charge you or ship parcels."
+      }
+    ]
+  },
+  "privacy-policy": {
+    "title": "Privacy policy",
+    "sections": [
+      {
+        "anchor": "operator",
+        "heading": "Who runs this demo",
+        "body": "Foghorn in Ukraine operates the FOGHORNBAY demo store. Orders are simulated, but we store the details you enter. Use a fictional recipient name, address, email and phone number."
+      },
+      {
+        "anchor": "account",
+        "heading": "Sign-in and profile",
+        "body": "Use your own email for email sign-in. For password login we store a password hash. Google sign-in supplies an identifier, email and profile information. Your Google name may appear in your account and at checkout. Use a fictional number for simulated phone sign-in. We save it as a contact and associate the demo profile with this browser. We send no SMS."
+      },
+      {
+        "anchor": "orders",
+        "heading": "Profile and orders",
+        "body": "This tab keeps a draft and a retry request. Saving changes updates the name, contacts and address in your profile even if you never finish checkout. Your sign-in method stays the same. Each receipt keeps the original recipient details, items and amounts."
+      },
+      {
+        "anchor": "activity",
+        "heading": "Store activity",
+        "body": "Your account keeps your cart, wishlist, viewing history and notification preferences. Newsletter subscription is a separate, optional choice. Other visitors can see the rating, text and date of published reviews. Leave personal details out of reviews."
+      },
+      {
+        "anchor": "services",
+        "heading": "Where we process data",
+        "body": "We plan to host the public demo on Netlify with a Neon database in the US. Google processes Google sign-ins. In the public demo, Resend delivers email codes. Providers may process technical request data. The store keeps coded identifiers to limit request frequency. Session recording and Sentry error reporting are off."
+      },
+      {
+        "anchor": "retention",
+        "heading": "How long we keep data",
+        "body": "We keep your profile, history and orders until you delete the account. We plan to review profiles after 90 days of inactivity without automatically deleting them. Code and session records may remain after they expire. We plan to keep independent backups for up to 7 days. Technical logs and provider records have separate retention periods."
+      },
+      {
+        "anchor": "choices",
+        "heading": "Your choices",
+        "body": "In your account you can edit your profile, addresses and reviews, clear recently viewed items, manage your subscription and end sessions. Choose Delete account in the menu and confirm to erase your account, orders and reviews from the live database. Clearing your browser does not delete the account."
+      },
+      {
+        "anchor": "contact",
+        "heading": "Requests about your data",
+        "body": "To access, correct or delete your data, or to ask a question, contact Foghorn through the form. If the form is unavailable, use the backup email. We’ll check that the account belongs to you first. Never send a password, sign-in code or recipient details."
+      }
+    ]
+  },
+  "cookie-policy": {
+    "title": "Cookie policy",
+    "sections": [
+      {
+        "anchor": "session",
+        "heading": "Essential cookies",
+        "body": "The store uses cookies to sign you in, including through Google, and maintain your session. A language cookie can remember the selected language for the browser session. Signing out ends the current sign-in session. Blocking these cookies can prevent sign-in and checkout."
+      },
+      {
+        "anchor": "phone",
+        "heading": "Simulated phone sign-in",
+        "body": "In the public demo, a separate cookie links the number to this browser for 7 days. It can remain after sign-out. If you remove it or it expires, you cannot sign back into this profile by phone. Delete the account from the menu first if you wish to remove it."
+      },
+      {
+        "anchor": "storage",
+        "heading": "Other browser storage",
+        "body": "Your browser keeps your theme, recent searches, guest wishlist and guest cart until changed or cleared. Each tab temporarily stores a draft with recipient details and requests for interrupted checkout or reordering. Open tabs clear those records when they confirm sign-out."
+      },
+      {
+        "anchor": "controls",
+        "heading": "Shared devices",
+        "body": "Finish checkout or check your orders before clearing site data. On a shared device, sign out, close the store tabs and clear the site data. This also removes local preferences and guest lists."
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+.home-promotions, .home-promotions .carousel-viewport, .home-promotions .carousel-track {height: 100%;}
+.home-promotions .carousel-track {gap: .625rem;}
+.home-promo {position: relative; isolation: isolate; display: flex; flex: 0 0 100%; min-width: 0; align-items: end; overflow: hidden; min-height: clamp(20rem, 65vh, 35.75rem); padding: clamp(.85rem, 2vw, 1.5rem); border: 1px solid var(--border); border-radius: .5rem; background: var(--muted);}
+.home-promo-copy {width: fit-content; max-width: min(100%, 24rem); padding: clamp(.875rem, 1.6vw, 1.25rem); border: 1px solid rgb(255 255 255 / 20%); border-radius: .5rem; background: rgb(18 18 18 / 82%); color: white; overflow-wrap: anywhere;}
+.home-promo-copy h2 {font-size: clamp(1rem, .75rem + 1.05vw, 1.25rem); font-weight: 600;}
+.home-promo-copy p {margin-top: .45rem;}
+.home-promo-copy a {display: inline-flex; align-items: center; min-height: 3rem; margin-top: .75rem; padding: .4rem .8rem; border: 1px solid #f5bd41; border-radius: .35rem; font-size: var(--text-sm); font-weight: 500; white-space: nowrap;}
+.home-promo-copy a:hover {background: rgb(255 255 255 / 12%);}
+.home-promo-controls {position: absolute; z-index: 1; inset-block-start: .65rem; inset-inline-end: .65rem; display: flex; padding: 2px; border-radius: .5rem; background: rgb(18 18 18 / 82%); color: white;}
+.home-promo-controls button {display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .35rem;}
+.home-promo-controls button:hover {background: rgb(255 255 255 / 16%);}
+.home-promo-controls svg {width: 1.15rem;}
+@media (min-width: 690px) and (max-width: 767.98px), (min-width: 1100px) {
+  .home-promo {flex-basis: calc((100% - .625rem) / 2);}
+}
+.home-promo:only-child {flex-basis: 100%;}
+@media (min-width: 1440px) {
+  .home-promotions .carousel-track:has(> :nth-child(3)) > .home-promo {flex-basis: calc((100% - 1.25rem) / 3);}
+}
+
+.home-activity {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: 1rem; margin-top: var(--store-section-space);}
+.home-activity-card {display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; min-width: 0; padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--border); border-radius: .75rem; background: var(--surface);}
+.home-activity-card > svg {flex: none; width: 1.5rem; height: 1.5rem;}
+.home-activity-card > div {flex: 1 1 11rem; min-width: 0;}
+.home-activity-card h2 {font-size: 1.125rem; font-weight: 600;}
+.home-activity-card p {margin-top: .25rem; color: var(--muted-foreground); font-size: var(--text-sm);}
+.home-activity-card > a {margin-inline-start: auto;}
+@media (max-width: 39.99rem) {.home-activity-card > a {width: 100%;}}

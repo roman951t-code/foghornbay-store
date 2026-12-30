@@ -1,0 +1,24 @@
+.store-dialog.product-dialog {
+  --product-gutter: clamp(1rem, 4vw, 1.5rem);
+  color: var(--catalog-ink);
+  background: var(--dialog-surface);
+  border-radius: .875rem;
+}
+.product-dialog > div { padding: 1.25rem var(--product-gutter); }
+.product-dialog > div:first-child { gap: .5rem; padding-block: 1rem; }
+.product-dialog > div:first-child button { border: 0; flex: none; color: var(--muted-foreground); }
+.product-dialog-heading { display: flex; align-items: center; gap: .875rem; min-width: 0; overflow-wrap: anywhere; }
+.product-dialog-heading .card-photo {
+  flex: none;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  border-radius: .5rem;
+  overflow: hidden;
+}
+.product-dialog-heading span { display: block; font-size: var(--text-caption); color: var(--muted-foreground); }
+.product-dialog-heading strong { display: block; font-size: 1.125rem; line-height: 1.35; margin-top: .125rem; }
+@media (max-width: 399.98px) {
+  .product-dialog-heading { gap: .625rem; }
+  .product-dialog-heading .card-photo { width: 2.75rem; }
+  .product-dialog-heading strong { font-size: 1rem; }
+}

@@ -1,0 +1,1 @@
+ALTER TYPE "FulfillmentStatus" ADD VALUE 'RETURNED';

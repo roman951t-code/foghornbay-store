@@ -1,0 +1,372 @@
+{
+  "categories": [
+    {
+      "key": "electronics",
+      "parent": null
+    },
+    {
+      "key": "audio",
+      "parent": "electronics"
+    },
+    {
+      "key": "listening",
+      "parent": "audio"
+    },
+    {
+      "key": "headphones",
+      "parent": "listening",
+      "requiredAttributes": [
+        "connection",
+        "driver"
+      ]
+    },
+    {
+      "key": "earbuds",
+      "parent": "listening",
+      "requiredAttributes": [
+        "connection",
+        "driver"
+      ]
+    },
+    {
+      "key": "speakers",
+      "parent": "audio",
+      "requiredAttributes": [
+        "connection",
+        "power"
+      ]
+    },
+    {
+      "key": "microphones",
+      "parent": "audio",
+      "requiredAttributes": [
+        "connection",
+        "pickup"
+      ]
+    },
+    {
+      "key": "radios",
+      "parent": "audio",
+      "requiredAttributes": [
+        "power",
+        "tuning"
+      ]
+    },
+    {
+      "key": "computing",
+      "parent": "electronics"
+    },
+    {
+      "key": "input",
+      "parent": "computing"
+    },
+    {
+      "key": "keyboards",
+      "parent": "input",
+      "requiredAttributes": [
+        "connection",
+        "layout"
+      ]
+    },
+    {
+      "key": "mice",
+      "parent": "input",
+      "requiredAttributes": [
+        "connection",
+        "resolution-dpi"
+      ]
+    },
+    {
+      "key": "computers",
+      "parent": "computing",
+      "requiredAttributes": [
+        "memory",
+        "storage"
+      ]
+    },
+    {
+      "key": "connectivity",
+      "parent": "computing",
+      "requiredAttributes": [
+        "connection",
+        "interface"
+      ]
+    },
+    {
+      "key": "gaming",
+      "parent": "electronics"
+    },
+    {
+      "key": "handhelds",
+      "parent": "gaming",
+      "requiredAttributes": [
+        "display",
+        "power"
+      ]
+    },
+    {
+      "key": "controllers",
+      "parent": "gaming",
+      "requiredAttributes": [
+        "connection",
+        "power"
+      ]
+    },
+    {
+      "key": "mobile",
+      "parent": "electronics"
+    },
+    {
+      "key": "phones",
+      "parent": "mobile",
+      "requiredAttributes": [
+        "display",
+        "connection"
+      ]
+    },
+    {
+      "key": "tablets",
+      "parent": "mobile",
+      "requiredAttributes": [
+        "display",
+        "connection"
+      ]
+    },
+    {
+      "key": "readers",
+      "parent": "mobile",
+      "requiredAttributes": [
+        "display",
+        "screen-tech"
+      ]
+    },
+    {
+      "key": "wearables",
+      "parent": "mobile",
+      "requiredAttributes": [
+        "connection",
+        "power"
+      ]
+    },
+    {
+      "key": "tablet-accessories",
+      "parent": "mobile",
+      "requiredAttributes": [
+        "connection",
+        "format"
+      ]
+    },
+    {
+      "key": "power",
+      "parent": "mobile",
+      "requiredAttributes": [
+        "connection",
+        "output"
+      ]
+    },
+    {
+      "key": "imaging",
+      "parent": "electronics"
+    },
+    {
+      "key": "cameras",
+      "parent": "imaging",
+      "requiredAttributes": [
+        "format",
+        "power"
+      ]
+    },
+    {
+      "key": "camera-tools",
+      "parent": "imaging",
+      "requiredAttributes": [
+        "format",
+        "interface"
+      ]
+    },
+    {
+      "key": "home",
+      "parent": "electronics"
+    },
+    {
+      "key": "displays",
+      "parent": "home",
+      "requiredAttributes": [
+        "display",
+        "resolution"
+      ]
+    },
+    {
+      "key": "lighting",
+      "parent": "home",
+      "requiredAttributes": [
+        "power",
+        "light"
+      ]
+    },
+    {
+      "key": "clocks",
+      "parent": "home",
+      "requiredAttributes": [
+        "power",
+        "screen-tech"
+      ]
+    },
+    {
+      "key": "charging",
+      "parent": "electronics"
+    },
+    {
+      "key": "wall-chargers",
+      "parent": "charging",
+      "requiredAttributes": [
+        "connection",
+        "output"
+      ]
+    },
+    {
+      "key": "power-banks",
+      "parent": "charging",
+      "requiredAttributes": [
+        "capacity",
+        "output"
+      ]
+    },
+    {
+      "key": "storage-devices",
+      "parent": "electronics"
+    },
+    {
+      "key": "external-ssds",
+      "parent": "storage-devices",
+      "requiredAttributes": [
+        "interface",
+        "connection"
+      ]
+    },
+    {
+      "key": "card-readers",
+      "parent": "storage-devices",
+      "requiredAttributes": [
+        "interface",
+        "format"
+      ]
+    },
+    {
+      "key": "streaming",
+      "parent": "electronics"
+    },
+    {
+      "key": "webcams",
+      "parent": "streaming",
+      "requiredAttributes": [
+        "resolution",
+        "format"
+      ]
+    },
+    {
+      "key": "video-lights",
+      "parent": "streaming",
+      "requiredAttributes": [
+        "format",
+        "interface"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "slug": "demo-desk-essentials",
+      "productSlugs": [
+        "fieldbook-14",
+        "linen-keys",
+        "slope-vertical",
+        "grain-drive",
+        "dockline-seven",
+        "deskbeam",
+        "nocturne-lamp",
+        "tick-display"
+      ]
+    },
+    {
+      "slug": "demo-weekend-bag",
+      "productSlugs": [
+        "paperleaf",
+        "pebble-buds",
+        "pocket-play",
+        "reserve-10",
+        "loop-braid",
+        "kiln-65",
+        "mint-instant",
+        "tempo-square"
+      ]
+    },
+    {
+      "slug": "demo-creator-bench",
+      "productSlugs": [
+        "lark-clip",
+        "finder-mirror",
+        "steadypod",
+        "glow-panel",
+        "snap-reader",
+        "rill-podcast",
+        "framecam-1080",
+        "grain-drive"
+      ]
+    },
+    {
+      "slug": "demo-listening-corner",
+      "productSlugs": [
+        "arco-studio",
+        "pulse-arc",
+        "pebble-buds",
+        "cove-mini",
+        "reed-pocket",
+        "ember-driver",
+        "rill-podcast"
+      ]
+    },
+    {
+      "slug": "demo-game-night",
+      "productSlugs": [
+        "axis-pad",
+        "relay-pad",
+        "pocket-play",
+        "lounge-screen",
+        "forge-tower",
+        "pulse-arc"
+      ]
+    }
+  ],
+  "promotions": [
+    {
+      "slug": "demo-workspace",
+      "collection": "demo-desk-essentials",
+      "startsAt": "2026-01-01T00:00:00Z",
+      "endsAt": "2027-03-01T00:00:00Z"
+    },
+    {
+      "slug": "demo-travel-kit",
+      "collection": "demo-weekend-bag",
+      "startsAt": "2026-04-01T00:00:00Z",
+      "endsAt": "2027-02-01T00:00:00Z"
+    },
+    {
+      "slug": "demo-sound-studio",
+      "collection": "demo-listening-corner",
+      "startsAt": "2026-09-01T00:00:00Z",
+      "endsAt": "2027-04-01T00:00:00Z"
+    },
+    {
+      "slug": "demo-recording",
+      "collection": "demo-creator-bench",
+      "startsAt": "2026-11-01T00:00:00Z",
+      "endsAt": "2027-04-01T00:00:00Z"
+    },
+    {
+      "slug": "demo-play",
+      "collection": "demo-game-night",
+      "startsAt": "2026-12-01T00:00:00Z",
+      "endsAt": "2027-04-01T00:00:00Z"
+    }
+  ]
+}
