@@ -1,10 +1,10 @@
 import {Suspense} from 'react';
 import {Shape} from '@/components/ui/loading';
-import {ButtonIcon} from '@/components/ui/button';
+import {ButtonIcon, buttonVariants} from '@/components/ui/button';
 import {publicMetadata} from '@/lib/store-seo';
 import {StoreImage} from '@/components/ui/store-image';
 import {FiTruck} from '@/components/ui/store-icons';
-import {Undo2} from 'lucide-react';
+import {CloudOff, Undo2} from 'lucide-react';
 import {hasLocale} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
@@ -15,10 +15,12 @@ import {ProductRail} from '@/components/catalog/product-rail';
 import {HomeCatalog} from '@/components/home-catalog';
 import {HomePromotions, LaterPromotionPhoto} from '@/components/home-promotions';
 import {Link} from '@/i18n/navigation';
-import {routing, type StoreLocale} from '@/i18n/routing';
+import {routing, storePath, type StoreLocale} from '@/i18n/routing';
 import {cardData, promotionalSelection} from '@/lib/catalog-query';
 import {getCatalogDirectory} from '@/server/catalog/category-tree';
 import {getPublicHomeFeatures, type HomeHighlights} from '@/server/content/public-content';
+import {CatalogConnectionError} from '@/server/db/catalog-pool';
+import {storeSignal} from '@/server/diagnostics/store-signal';
 import {getCatalogDatabase} from '@/server/catalog/publication';
 import '@/components/home.css';
 
@@ -41,10 +43,35 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const [t, directoryText] = await Promise.all([getTranslations('Home'), getTranslations('Directory')]);
-  const db = await getCatalogDatabase();
+  const db = await getCatalogDatabase().catch(error => {
+    if (error instanceof CatalogConnectionError) return null;
+    throw error;
+  });
+  if (!db) {
+    // A fresh document retries publication and pricing. Do not seed a stale
+    // catalog, start personalized requests or treat an outage as an empty store.
+    return <StoreShell scope="home">
+      <section data-catalog-unavailable className="recovery-panel my-6" aria-labelledby="recovery-title">
+        <span className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground">
+          <CloudOff aria-hidden="true" />
+        </span>
+        <h1 id="recovery-title">{directoryText('unavailable')}</h1>
+        <p role="status">{t('retryCatalog')}</p>
+        <div className="recovery-actions">
+          <a className={buttonVariants()} href={storePath(locale, '/')}>
+            <ButtonIcon action="retry" />{directoryText('retry')}
+          </a>
+          <Link className={buttonVariants({variant: 'outline'})} href="/catalog">
+            <ButtonIcon action="catalog" />{t('browse')}
+          </Link>
+        </div>
+      </section>
+    </StoreShell>;
+  }
   const highlights = Promise.withResolvers<HomeHighlights>();
   const features = getPublicHomeFeatures(db, locale, new Date(), highlights.resolve).catch(() => {
     // A failed promotion read must settle the first screen as well as the remaining rows.
+    storeSignal('HOME_CONTENT_UNAVAILABLE');
     highlights.resolve({promotions: [], promotional: []});
     return null;
   });
