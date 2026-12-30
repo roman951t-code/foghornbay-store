@@ -69,7 +69,7 @@ function GuestCheckout({locale, carrier, onCarrier}: {locale: StoreLocale; carri
       {(cart === 'failed' || data === null) && <p role="status">{cartText('failed')}</p>}
       {data && <ul className="checkout-lines">{data.lines.map(line => <li key={line.variantId}>
         <div className="checkout-thumb">{line.image ? <StorefrontImage src={line.image.url} width={112} height={112} alt="" /> : <ImageOff size={20} />}</div>
-        <div>{line.name ?? cartText('unavailableName')}<CheckoutLineMeta line={line} />
+        <div>{line.name ?? cartText('unavailableName')}<CheckoutLineMeta line={line} compactSku />
           <strong>{line.lineTotal && formatMoney(locale, line.lineTotal)}</strong></div></li>)}</ul>}
       <p>{typeof cart === 'object' && t('items', {count: cart.lines.reduce((n, l) => n + l.quantity, 0)})}</p>
       <dl className="checkout-amounts"><div><dt>{t('merchandiseTotal')}</dt><dd>{data?.totals ? formatMoney(locale, data.totals.total) : '—'}</dd></div>
@@ -355,7 +355,7 @@ function AccountCheckout({owner, locale, profile: initial, countries, guestCarri
       <ul className="checkout-lines">{quote.lines.map(line => <li key={line.variantId}>
         <div className="checkout-thumb">{line.image ? <StorefrontImage src={line.image} width={112} height={112} alt="" /> : <ImageOff size={20} />}</div>
         <div><Link href={'/p/' + line.slug + '?sku=' + encodeURIComponent(line.sku)}>{line.name}</Link>
-          <CheckoutLineMeta line={line} /><strong>{formatMoney(locale, line.net)}</strong></div>
+          <CheckoutLineMeta line={line} compactSku /><strong>{formatMoney(locale, line.net)}</strong></div>
       </li>)}</ul>
       <p>{t('items', {count: quote.lines.reduce((n,line) => n + line.quantity, 0)})}</p>
       <dl className="checkout-amounts">

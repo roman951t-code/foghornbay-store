@@ -5,6 +5,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {ArrowUpRight, ChevronRight, ImageOff, Plus, RotateCcw, Search, Sparkles, X} from 'lucide-react';
 import {formatMoney} from '@/i18n/format';
 import {storePath, type StoreLocale} from '@/i18n/routing';
+import {loadComparisonCatalog} from '@/lib/comparison-request';
 import {compareProducts, type ComparisonItem as Item} from '@/lib/comparison';
 import {onCatalogReturn} from '@/lib/catalog-return';
 import {StorefrontImage} from './ui/store-image';
@@ -162,7 +163,7 @@ function Result({items, select, products}: {items: [Item, Item]; select: Selecti
 }
 
 export default function Comparison({selection, select}: Selection) {
-  const locale = useLocale();
+  const locale = useLocale() as StoreLocale;
   const t = useTranslations('Compare');
   const store = useTranslations('Store');
   const [catalog, setCatalog] = useState<Item[] | 'error' | null>(null);
@@ -176,12 +177,8 @@ export default function Comparison({selection, select}: Selection) {
     async function load() {
       await Promise.resolve();
       if (controller.signal.aborted) return;
-      const response = await fetch('/api/catalog/compare?locale=' + locale, {
-        signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'
-      });
-      if (!response.ok) throw new Error();
-      const data = await response.json();
-      if (!controller.signal.aborted) setCatalog(Array.isArray(data) ? data : 'error');
+      const data = await loadComparisonCatalog(locale, controller.signal);
+      if (!controller.signal.aborted) setCatalog(data);
     }
     load().catch(() => {
       if (!controller.signal.aborted) setCatalog('error');

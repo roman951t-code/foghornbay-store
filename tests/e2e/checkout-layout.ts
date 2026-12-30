@@ -25,7 +25,7 @@ export async function compareCheckout(page: Page, artifacts: string, guest: bool
     const response = await page.goto(path);
     const copy = locale === 'uk' ? uk : en;
     const variant = (locale === 'uk' ? ukAttributes : enAttributes).finish.values.silver;
-    await root.locator('.checkout-lines').getByText(variant + ' · ' + copy.Cart.sku.replace('{sku}', 'FB-ARS-SLV'), {exact: true}).waitFor();
+    await root.locator('.checkout-lines').getByText(variant + ' · ' + copy.Checkout.sku.replace('{sku}', 'FB-ARS-SLV'), {exact: true}).waitFor();
     if (guest) assert.equal(await root.locator('[name=middle]').count(), 0);
     else {
       await root.locator('#checkout-code').waitFor();

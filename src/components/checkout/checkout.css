@@ -96,7 +96,7 @@
 .checkout-lines strong {display: block; font-size: 1rem; font-weight: 500; margin-top: .625rem;}
 .checkout-lines a {font-size: 1rem; text-decoration: underline; text-underline-offset: .15rem;}
 .checkout-lines small, .receipt-lines small {display: flex; align-items: baseline; flex-wrap: wrap; gap: .125rem .5rem; margin-block-start: .25rem;}
-.checkout-thumb {display: grid; place-items: center; width: clamp(5rem, 24vw, 7rem); aspect-ratio: 1; border-radius: .25rem; border: 1px solid var(--border); background: var(--muted); overflow: hidden;}
+.checkout-thumb {display: grid; place-items: center; width: clamp(4.5rem, 21.6vw, 6.3rem); aspect-ratio: 1; border-radius: .25rem; border: 1px solid var(--border); background: var(--muted); overflow: hidden;}
 .checkout-thumb img {width: 100%; height: 100%; object-fit: contain;}
 .checkout-amounts > div {display: flex; justify-content: space-between; gap: .7rem; padding-block: .2rem;}
 .checkout-amounts dd {text-align: end; font-variant-numeric: tabular-nums;}
@@ -134,7 +134,7 @@
 @media (min-width: 60rem) {
   .checkout-layout {grid-template-columns: minmax(0,1fr) 22.5rem;}
   .checkout-summary {padding: 1rem; background: var(--catalog-surface); border: 1px solid var(--catalog-line); border-radius: .5rem;}
-  .checkout-lines li {padding-inline: .75rem;}
+  .checkout-lines li {padding-inline: 0;}
 }
 /* Keep enough space for names and address fields when only text is enlarged. */
 .checkout-page {container: checkout / inline-size;}

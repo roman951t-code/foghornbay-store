@@ -11,11 +11,13 @@ export async function register() {
 }
 
 export const onRequestError: Instrumentation.onRequestError = async (error, _request, context) => {
-  if (process.env.NEXT_RUNTIME !== 'nodejs') return;
-  try {
-    const {reportFailure} = await import('./server/diagnostics/report');
-    reportFailure(context.routeType, context.routePath, error);
-  } catch {
-    // A failed diagnostics import must preserve the original response.
+  // Keep the PostgreSQL dependency out of Webpack's Edge instrumentation bundle.
+  if (process.env.NEXT_RUNTIME === 'nodejs') {
+    try {
+      const {reportFailure} = await import('./server/diagnostics/report');
+      reportFailure(context.routeType, context.routePath, error);
+    } catch {
+      // A failed diagnostics import must preserve the original response.
+    }
   }
 };

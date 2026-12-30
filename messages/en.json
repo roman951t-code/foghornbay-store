@@ -237,6 +237,7 @@
     "policy": "Privacy policy"
   },
   "Checkout": {
+    "sku": "SKU {sku}",
     "contactRequired": "Enter at least one way to reach the recipient, either an email or a phone number with a country code.",
     "emailInvalid": "Enter a valid email address or leave it blank if you provide a phone number.",
     "saveHelp": "Save your name, contact details and address to your profile.",
