@@ -1,0 +1,12 @@
+export {AiFillInstagram} from 'react-icons/ai';
+export {BsArrowRepeat, BsChevronRight} from 'react-icons/bs';
+export {FaFacebookSquare, FaHeart, FaShare, FaTelegramPlane, FaTruck, FaViber} from 'react-icons/fa';
+export {FcGoogle} from 'react-icons/fc';
+export {FiEdit2, FiFileText, FiHeart, FiHelpCircle, FiInfo, FiList, FiLogIn, FiLogOut, FiMenu, FiMessageSquare, FiMinusCircle, FiPlusCircle, FiRefreshCcw, FiSearch, FiShield, FiShoppingCart, FiTrash2, FiTruck, FiUser, FiUserCheck, FiUserX} from 'react-icons/fi';
+export {GrMail} from 'react-icons/gr';
+export {IoIosArrowDown, IoMdArrowBack, IoMdCheckmarkCircleOutline, IoMdPhonePortrait} from 'react-icons/io';
+export {IoBagCheckOutline, IoFilter, IoMailOutline, IoPricetagsOutline} from 'react-icons/io5';
+export {MdGavel, MdOutlineManageSearch, MdStar} from 'react-icons/md';
+export {RiBankCardFill} from 'react-icons/ri';
+export {TbCategory2} from 'react-icons/tb';
+export {VscFeedback} from 'react-icons/vsc';

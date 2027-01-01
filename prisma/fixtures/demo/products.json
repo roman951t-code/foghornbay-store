@@ -1,0 +1,1187 @@
+[
+  {
+    "slug": "pulse-arc",
+    "category": "headphones",
+    "attributes": {
+      "connection": "bluetooth",
+      "driver": "40-mm",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-PAR-BLK",
+    "variants": [
+      {
+        "sku": "FB-PAR-BLK",
+        "options": {
+          "finish": "black"
+        },
+        "priceUsdCents": 8900,
+        "initialStock": 12
+      },
+      {
+        "sku": "FB-PAR-IVR",
+        "options": {
+          "finish": "ivory"
+        },
+        "priceUsdCents": 9400,
+        "initialStock": 0
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "pebble-buds",
+    "category": "earbuds",
+    "attributes": {
+      "connection": "bluetooth",
+      "driver": "10-mm",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-PBD-WHT",
+    "variants": [
+      {
+        "sku": "FB-PBD-WHT",
+        "options": {
+          "finish": "white"
+        },
+        "priceUsdCents": 6900,
+        "initialStock": 23
+      },
+      {
+        "sku": "FB-PBD-BLK",
+        "options": {
+          "finish": "black"
+        },
+        "priceUsdCents": 6900,
+        "initialStock": 5
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "ember-driver",
+    "category": "speakers",
+    "attributes": {
+      "connection": "speaker-terminals",
+      "power": "passive",
+      "driver": "100-mm"
+    },
+    "defaultSku": "FB-EDR-ONE",
+    "variants": [
+      {
+        "sku": "FB-EDR-ONE",
+        "options": {
+          "pack": "single"
+        },
+        "priceUsdCents": 3900,
+        "initialStock": 12
+      },
+      {
+        "sku": "FB-EDR-PAIR",
+        "options": {
+          "pack": "pair"
+        },
+        "priceUsdCents": 7200,
+        "initialStock": 3
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "pocket-play",
+    "category": "handhelds",
+    "attributes": {
+      "display": "5-5-in",
+      "power": "rechargeable",
+      "connection": "wi-fi"
+    },
+    "defaultSku": "FB-PPH-YEL",
+    "variants": [
+      {
+        "sku": "FB-PPH-YEL",
+        "options": {
+          "finish": "yellow"
+        },
+        "priceUsdCents": 18900,
+        "initialStock": 4
+      },
+      {
+        "sku": "FB-PPH-GRY",
+        "options": {
+          "finish": "gray"
+        },
+        "priceUsdCents": 18900,
+        "initialStock": 0
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "axis-pad",
+    "category": "controllers",
+    "attributes": {
+      "connection": "bluetooth",
+      "power": "rechargeable",
+      "format": "gamepad"
+    },
+    "defaultSku": "FB-AXP-BLK",
+    "variants": [
+      {
+        "sku": "FB-AXP-BLK",
+        "options": {
+          "finish": "black"
+        },
+        "priceUsdCents": 5900,
+        "initialStock": 16
+      },
+      {
+        "sku": "FB-AXP-WHT",
+        "options": {
+          "finish": "white"
+        },
+        "priceUsdCents": 6200,
+        "initialStock": 1
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "relay-pad",
+    "category": "controllers",
+    "attributes": {
+      "connection": "usb-c",
+      "power": "usb-powered",
+      "format": "gamepad"
+    },
+    "defaultSku": "FB-RPD-STD",
+    "variants": [
+      {
+        "sku": "FB-RPD-STD",
+        "options": {},
+        "priceUsdCents": 4400,
+        "initialStock": 9
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "vector-mini",
+    "category": "mice",
+    "attributes": {
+      "connection": "usb-receiver",
+      "resolution-dpi": "1600-dpi",
+      "power": "replaceable-battery"
+    },
+    "defaultSku": "FB-VCM-BLU",
+    "variants": [
+      {
+        "sku": "FB-VCM-BLU",
+        "options": {
+          "finish": "blue"
+        },
+        "priceUsdCents": 2200,
+        "initialStock": 19
+      },
+      {
+        "sku": "FB-VCM-RED",
+        "options": {
+          "finish": "red"
+        },
+        "priceUsdCents": 2200,
+        "initialStock": 7
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "linen-keys",
+    "category": "keyboards",
+    "attributes": {
+      "connection": "bluetooth",
+      "layout": "compact",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-LNK-WHT",
+    "variants": [
+      {
+        "sku": "FB-LNK-WHT",
+        "options": {
+          "finish": "white"
+        },
+        "priceUsdCents": 6900,
+        "initialStock": 10
+      },
+      {
+        "sku": "FB-LNK-GRY",
+        "options": {
+          "finish": "gray"
+        },
+        "priceUsdCents": 6900,
+        "initialStock": 5
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "fieldbook-14",
+    "category": "computers",
+    "attributes": {
+      "memory": "16-gb",
+      "storage": "512-gb",
+      "display": "14-in"
+    },
+    "defaultSku": "FB-FBK-GRA",
+    "variants": [
+      {
+        "sku": "FB-FBK-GRA",
+        "options": {
+          "finish": "graphite"
+        },
+        "priceUsdCents": 89900,
+        "initialStock": 5
+      },
+      {
+        "sku": "FB-FBK-SLV",
+        "options": {
+          "finish": "silver"
+        },
+        "priceUsdCents": 91900,
+        "initialStock": 2
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "forge-tower",
+    "category": "computers",
+    "attributes": {
+      "memory": "32-gb",
+      "storage": "1-tb",
+      "power": "mains"
+    },
+    "defaultSku": "FB-FGT-STD",
+    "variants": [
+      {
+        "sku": "FB-FGT-STD",
+        "options": {},
+        "priceUsdCents": 129900,
+        "initialStock": 2
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "citrine-duo",
+    "category": "phones",
+    "attributes": {
+      "display": "6-1-in",
+      "connection": "wi-fi",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-CTD-Y64",
+    "variants": [
+      {
+        "sku": "FB-CTD-Y64",
+        "options": {
+          "finish": "yellow",
+          "storage": "64-gb"
+        },
+        "priceUsdCents": 29900,
+        "initialStock": 7
+      },
+      {
+        "sku": "FB-CTD-B128",
+        "options": {
+          "finish": "black",
+          "storage": "128-gb"
+        },
+        "priceUsdCents": 32900,
+        "initialStock": 3
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "coral-cam",
+    "category": "phones",
+    "attributes": {
+      "display": "6-5-in",
+      "connection": "wi-fi",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-CRC-128",
+    "variants": [
+      {
+        "sku": "FB-CRC-128",
+        "options": {
+          "storage": "128-gb"
+        },
+        "priceUsdCents": 36900,
+        "initialStock": 6
+      },
+      {
+        "sku": "FB-CRC-256",
+        "options": {
+          "storage": "256-gb"
+        },
+        "priceUsdCents": 40900,
+        "initialStock": 1
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "prism-pro",
+    "category": "phones",
+    "attributes": {
+      "display": "6-7-in",
+      "connection": "wi-fi",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-PRP-256",
+    "variants": [
+      {
+        "sku": "FB-PRP-256",
+        "options": {
+          "storage": "256-gb"
+        },
+        "priceUsdCents": 58900,
+        "initialStock": 4
+      },
+      {
+        "sku": "FB-PRP-512",
+        "options": {
+          "storage": "512-gb"
+        },
+        "priceUsdCents": 65900,
+        "initialStock": 0
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "tempo-square",
+    "category": "wearables",
+    "attributes": {
+      "connection": "bluetooth",
+      "power": "rechargeable",
+      "screen-tech": "oled"
+    },
+    "defaultSku": "FB-TPS-S",
+    "variants": [
+      {
+        "sku": "FB-TPS-S",
+        "options": {
+          "band": "short"
+        },
+        "priceUsdCents": 12900,
+        "initialStock": 8
+      },
+      {
+        "sku": "FB-TPS-L",
+        "options": {
+          "band": "long"
+        },
+        "priceUsdCents": 12900,
+        "initialStock": 4
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "canvas-eight",
+    "category": "tablets",
+    "attributes": {
+      "display": "8-in",
+      "connection": "wi-fi",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-CVE-64",
+    "variants": [
+      {
+        "sku": "FB-CVE-64",
+        "options": {
+          "storage": "64-gb"
+        },
+        "priceUsdCents": 18900,
+        "initialStock": 14
+      },
+      {
+        "sku": "FB-CVE-128",
+        "options": {
+          "storage": "128-gb"
+        },
+        "priceUsdCents": 21900,
+        "initialStock": 6
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "folio-dock",
+    "category": "tablet-accessories",
+    "attributes": {
+      "connection": "bluetooth",
+      "format": "keyboard-folio",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-FLD-10",
+    "variants": [
+      {
+        "sku": "FB-FLD-10",
+        "options": {
+          "fit": "10-in"
+        },
+        "priceUsdCents": 7900,
+        "initialStock": 8
+      },
+      {
+        "sku": "FB-FLD-11",
+        "options": {
+          "fit": "11-in"
+        },
+        "priceUsdCents": 8500,
+        "initialStock": 3
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "mint-instant",
+    "category": "cameras",
+    "attributes": {
+      "format": "instant-film",
+      "power": "replaceable-battery",
+      "interface": "instant-film"
+    },
+    "defaultSku": "FB-MNT-LIM",
+    "variants": [
+      {
+        "sku": "FB-MNT-LIM",
+        "options": {
+          "finish": "lime"
+        },
+        "priceUsdCents": 8900,
+        "initialStock": 0
+      },
+      {
+        "sku": "FB-MNT-CRM",
+        "options": {
+          "finish": "cream"
+        },
+        "priceUsdCents": 8900,
+        "initialStock": 0
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "finder-mirror",
+    "category": "cameras",
+    "attributes": {
+      "format": "mirrorless",
+      "power": "rechargeable",
+      "interface": "sd-card"
+    },
+    "defaultSku": "FB-FDM-BODY",
+    "variants": [
+      {
+        "sku": "FB-FDM-BODY",
+        "options": {
+          "kit": "body"
+        },
+        "priceUsdCents": 56900,
+        "initialStock": 3
+      },
+      {
+        "sku": "FB-FDM-LENS",
+        "options": {
+          "kit": "standard-lens"
+        },
+        "priceUsdCents": 69900,
+        "initialStock": 2
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "travel-duo",
+    "category": "wall-chargers",
+    "attributes": {
+      "connection": "usb-c",
+      "output": "45-w",
+      "power": "mains"
+    },
+    "defaultSku": "FB-TRD-EU",
+    "variants": [
+      {
+        "sku": "FB-TRD-EU",
+        "options": {},
+        "priceUsdCents": 2900,
+        "initialStock": 21
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "lounge-screen",
+    "category": "displays",
+    "attributes": {
+      "display": "43-in",
+      "resolution": "4k",
+      "power": "mains"
+    },
+    "defaultSku": "FB-LSC-STD",
+    "variants": [
+      {
+        "sku": "FB-LSC-STD",
+        "options": {},
+        "priceUsdCents": 33900,
+        "initialStock": 2
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "arco-studio",
+    "category": "headphones",
+    "attributes": {
+      "connection": "audio-jack",
+      "driver": "50-mm",
+      "power": "passive"
+    },
+    "defaultSku": "FB-ARS-GRA",
+    "variants": [
+      {
+        "sku": "FB-ARS-GRA",
+        "options": {
+          "finish": "graphite"
+        },
+        "priceUsdCents": 10900,
+        "initialStock": 6
+      },
+      {
+        "sku": "FB-ARS-SLV",
+        "options": {
+          "finish": "silver"
+        },
+        "priceUsdCents": 11400,
+        "initialStock": 2
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "lark-clip",
+    "category": "microphones",
+    "attributes": {
+      "connection": "usb-c",
+      "pickup": "omnidirectional",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-LKC-DUO",
+    "variants": [
+      {
+        "sku": "FB-LKC-DUO",
+        "options": {},
+        "priceUsdCents": 9900,
+        "initialStock": 5
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "rill-podcast",
+    "category": "microphones",
+    "attributes": {
+      "connection": "usb-c",
+      "pickup": "cardioid",
+      "power": "usb-powered"
+    },
+    "defaultSku": "FB-RIL-SLV",
+    "variants": [
+      {
+        "sku": "FB-RIL-SLV",
+        "options": {
+          "finish": "silver"
+        },
+        "priceUsdCents": 7900,
+        "initialStock": 8
+      },
+      {
+        "sku": "FB-RIL-BLK",
+        "options": {
+          "finish": "black"
+        },
+        "priceUsdCents": 7900,
+        "initialStock": 6
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "reed-pocket",
+    "category": "radios",
+    "attributes": {
+      "power": "replaceable-battery",
+      "tuning": "fm",
+      "format": "tabletop"
+    },
+    "defaultSku": "FB-RDR-STD",
+    "variants": [
+      {
+        "sku": "FB-RDR-STD",
+        "options": {},
+        "priceUsdCents": 4900,
+        "initialStock": 7
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "cove-mini",
+    "category": "speakers",
+    "attributes": {
+      "connection": "bluetooth",
+      "power": "rechargeable",
+      "format": "portable"
+    },
+    "defaultSku": "FB-CVM-BLU",
+    "variants": [
+      {
+        "sku": "FB-CVM-BLU",
+        "options": {
+          "finish": "blue"
+        },
+        "priceUsdCents": 4900,
+        "initialStock": 20
+      },
+      {
+        "sku": "FB-CVM-SND",
+        "options": {
+          "finish": "sand"
+        },
+        "priceUsdCents": 5200,
+        "initialStock": 0
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "switchline-65",
+    "category": "keyboards",
+    "attributes": {
+      "connection": "usb-c",
+      "layout": "65-percent",
+      "switch-type": "mechanical"
+    },
+    "defaultSku": "FB-SWK-LIN",
+    "variants": [
+      {
+        "sku": "FB-SWK-LIN",
+        "options": {
+          "switch-feel": "linear"
+        },
+        "priceUsdCents": 8900,
+        "initialStock": 11
+      },
+      {
+        "sku": "FB-SWK-TAC",
+        "options": {
+          "switch-feel": "tactile"
+        },
+        "priceUsdCents": 9500,
+        "initialStock": 4
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "slope-vertical",
+    "category": "mice",
+    "attributes": {
+      "connection": "bluetooth",
+      "resolution-dpi": "3200-dpi",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-SLM-R",
+    "variants": [
+      {
+        "sku": "FB-SLM-R",
+        "options": {},
+        "priceUsdCents": 5200,
+        "initialStock": 7
+      }
+    ],
+    "media": [
+      "main",
+      "detail"
+    ]
+  },
+  {
+    "slug": "framecam-1080",
+    "category": "webcams",
+    "attributes": {
+      "format": "webcam",
+      "power": "usb-powered",
+      "resolution": "1080p"
+    },
+    "defaultSku": "FB-FCM-STD",
+    "variants": [
+      {
+        "sku": "FB-FCM-STD",
+        "options": {},
+        "priceUsdCents": 4900,
+        "initialStock": 14
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "dockline-seven",
+    "category": "connectivity",
+    "attributes": {
+      "connection": "usb-c",
+      "interface": "hdmi-usb-sd",
+      "power": "usb-powered"
+    },
+    "defaultSku": "FB-DLS-SLV",
+    "variants": [
+      {
+        "sku": "FB-DLS-SLV",
+        "options": {
+          "finish": "silver"
+        },
+        "priceUsdCents": 5900,
+        "initialStock": 13
+      },
+      {
+        "sku": "FB-DLS-GRA",
+        "options": {
+          "finish": "graphite"
+        },
+        "priceUsdCents": 5900,
+        "initialStock": 3
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "grain-drive",
+    "category": "external-ssds",
+    "attributes": {
+      "connection": "usb-c",
+      "interface": "usb-3-2",
+      "power": "usb-powered"
+    },
+    "defaultSku": "FB-GRD-512",
+    "variants": [
+      {
+        "sku": "FB-GRD-512",
+        "options": {
+          "storage": "512-gb"
+        },
+        "priceUsdCents": 6900,
+        "initialStock": 10
+      },
+      {
+        "sku": "FB-GRD-1TB",
+        "options": {
+          "storage": "1-tb"
+        },
+        "priceUsdCents": 9900,
+        "initialStock": 6
+      },
+      {
+        "sku": "FB-GRD-2TB",
+        "options": {
+          "storage": "2-tb"
+        },
+        "priceUsdCents": 16900,
+        "initialStock": 1
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "deskbeam",
+    "category": "lighting",
+    "attributes": {
+      "power": "usb-powered",
+      "light": "adjustable-white",
+      "format": "monitor-bar"
+    },
+    "defaultSku": "FB-DBM-STD",
+    "variants": [
+      {
+        "sku": "FB-DBM-STD",
+        "options": {},
+        "priceUsdCents": 5500,
+        "initialStock": 9
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "paperleaf",
+    "category": "readers",
+    "attributes": {
+      "display": "6-in",
+      "screen-tech": "e-ink",
+      "connection": "wi-fi"
+    },
+    "defaultSku": "FB-PPL-16",
+    "variants": [
+      {
+        "sku": "FB-PPL-16",
+        "options": {
+          "storage": "16-gb"
+        },
+        "priceUsdCents": 11900,
+        "initialStock": 8
+      },
+      {
+        "sku": "FB-PPL-32",
+        "options": {
+          "storage": "32-gb"
+        },
+        "priceUsdCents": 13900,
+        "initialStock": 5
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "slate-pen",
+    "category": "tablet-accessories",
+    "attributes": {
+      "connection": "bluetooth",
+      "format": "active-stylus",
+      "power": "rechargeable"
+    },
+    "defaultSku": "FB-SLP-STD",
+    "variants": [
+      {
+        "sku": "FB-SLP-STD",
+        "options": {},
+        "priceUsdCents": 4900,
+        "initialStock": 18
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "kiln-65",
+    "category": "wall-chargers",
+    "attributes": {
+      "connection": "usb-c",
+      "output": "65-w",
+      "power": "mains"
+    },
+    "defaultSku": "FB-KLN-WHT",
+    "variants": [
+      {
+        "sku": "FB-KLN-WHT",
+        "options": {
+          "finish": "white"
+        },
+        "priceUsdCents": 3900,
+        "initialStock": 16
+      },
+      {
+        "sku": "FB-KLN-BLK",
+        "options": {
+          "finish": "black"
+        },
+        "priceUsdCents": 3900,
+        "initialStock": 3
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "reserve-10",
+    "category": "power-banks",
+    "attributes": {
+      "connection": "usb-c",
+      "output": "20-w",
+      "capacity": "10000-mah"
+    },
+    "defaultSku": "FB-RSV-NVY",
+    "variants": [
+      {
+        "sku": "FB-RSV-NVY",
+        "options": {
+          "finish": "navy"
+        },
+        "priceUsdCents": 3900,
+        "initialStock": 22
+      },
+      {
+        "sku": "FB-RSV-SND",
+        "options": {
+          "finish": "sand"
+        },
+        "priceUsdCents": 3900,
+        "initialStock": 2
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "loop-braid",
+    "category": "power",
+    "attributes": {
+      "connection": "usb-c",
+      "output": "60-w",
+      "format": "braided-cable"
+    },
+    "defaultSku": "FB-LPB-1M",
+    "variants": [
+      {
+        "sku": "FB-LPB-1M",
+        "options": {
+          "length": "1-m"
+        },
+        "priceUsdCents": 1200,
+        "initialStock": 35
+      },
+      {
+        "sku": "FB-LPB-2M",
+        "options": {
+          "length": "2-m"
+        },
+        "priceUsdCents": 1700,
+        "initialStock": 12
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "steadypod",
+    "category": "camera-tools",
+    "attributes": {
+      "format": "tripod",
+      "interface": "quarter-inch",
+      "power": "passive"
+    },
+    "defaultSku": "FB-STP-STD",
+    "variants": [
+      {
+        "sku": "FB-STP-STD",
+        "options": {},
+        "priceUsdCents": 3200,
+        "initialStock": 11
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "glow-panel",
+    "category": "video-lights",
+    "attributes": {
+      "format": "led-panel",
+      "interface": "cold-shoe",
+      "light": "adjustable-white"
+    },
+    "defaultSku": "FB-GLP-ONE",
+    "variants": [
+      {
+        "sku": "FB-GLP-ONE",
+        "options": {
+          "pack": "single"
+        },
+        "priceUsdCents": 4900,
+        "initialStock": 6
+      },
+      {
+        "sku": "FB-GLP-PAIR",
+        "options": {
+          "pack": "pair"
+        },
+        "priceUsdCents": 8900,
+        "initialStock": 1
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "snap-reader",
+    "category": "card-readers",
+    "attributes": {
+      "format": "card-reader",
+      "interface": "sd-microsd",
+      "connection": "usb-c"
+    },
+    "defaultSku": "FB-SNR-STD",
+    "variants": [
+      {
+        "sku": "FB-SNR-STD",
+        "options": {},
+        "priceUsdCents": 1900,
+        "initialStock": 24
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "orbit-pad",
+    "category": "power",
+    "attributes": {
+      "connection": "wireless-charging",
+      "output": "15-w",
+      "power": "usb-powered"
+    },
+    "defaultSku": "FB-ORB-SND",
+    "variants": [
+      {
+        "sku": "FB-ORB-SND",
+        "options": {
+          "finish": "sand"
+        },
+        "priceUsdCents": 2900,
+        "initialStock": 12
+      },
+      {
+        "sku": "FB-ORB-GRA",
+        "options": {
+          "finish": "graphite"
+        },
+        "priceUsdCents": 2900,
+        "initialStock": 4
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "nocturne-lamp",
+    "category": "lighting",
+    "attributes": {
+      "power": "mains",
+      "light": "warm-white",
+      "format": "desk-lamp"
+    },
+    "defaultSku": "FB-NTL-SGE",
+    "variants": [
+      {
+        "sku": "FB-NTL-SGE",
+        "options": {
+          "finish": "sage"
+        },
+        "priceUsdCents": 5900,
+        "initialStock": 5
+      },
+      {
+        "sku": "FB-NTL-CRM",
+        "options": {
+          "finish": "cream"
+        },
+        "priceUsdCents": 5900,
+        "initialStock": 0
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  },
+  {
+    "slug": "tick-display",
+    "category": "clocks",
+    "attributes": {
+      "power": "usb-powered",
+      "screen-tech": "led",
+      "format": "tabletop"
+    },
+    "defaultSku": "FB-TKD-STD",
+    "variants": [
+      {
+        "sku": "FB-TKD-STD",
+        "options": {},
+        "priceUsdCents": 3400,
+        "initialStock": 0
+      }
+    ],
+    "media": [
+      "main"
+    ]
+  }
+]

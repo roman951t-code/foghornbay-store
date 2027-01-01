@@ -1,0 +1,67 @@
+.newsletter-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-top: clamp(3rem, 7vw, 6rem);
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--newsletter-rule);
+  border-radius: .75rem;
+  background: var(--dialog-surface);
+}
+.newsletter-heading, .newsletter-form { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+.newsletter-heading h2 { font-size: 1.125rem; line-height: 1.45; font-weight: 500; }
+.newsletter-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--newsletter-action);
+  color: var(--primary-foreground);
+}
+.newsletter-form { display: grid; grid-template-columns: minmax(0, 1fr) 20.125rem; width: min(100%, 38.625rem); }
+.newsletter-form input {
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  padding-inline: .75rem;
+  border: 1px solid var(--control-border);
+  border-radius: .5rem;
+  background: var(--newsletter-field);
+  font-size: var(--store-input-size, .9375rem);
+}
+.newsletter-panel .newsletter-action {
+  min-height: 2.5rem;
+  min-width: min(17.5rem, 100%);
+  font-weight: 500;
+  background: var(--newsletter-action);
+}
+.newsletter-action svg { width: 1.125rem; height: 1.125rem; flex: none; }
+.newsletter-form .newsletter-action { min-width: min(20.125rem, 100%); padding-inline: 1.125rem; }
+.newsletter-form .newsletter-action:disabled { cursor: default; }
+.newsletter-compact-label { display: none; }
+.newsletter-feedback { flex-basis: 100%; font-size: var(--text-sm); }
+@media (max-width: 80rem) {
+  .newsletter-panel { justify-content: center; }
+  .newsletter-form { justify-content: center; }
+}
+@media (44rem < width < 1200px) {
+  .newsletter-form { grid-template-columns: minmax(0, 1fr) max-content; }
+}
+@media (max-width: 44rem) {
+  .newsletter-panel { align-items: stretch; }
+  .newsletter-heading { width: 100%; gap: .75rem; }
+  .newsletter-form { flex: 1 1 100%; grid-template-columns: minmax(0, 1fr); }
+  .newsletter-form input, .newsletter-panel .newsletter-action { width: 100%; }
+  .newsletter-panel .newsletter-action { min-height: 2.75rem; }
+}
+@media (max-width: 440px) {
+  .newsletter-full-label { display: none; }
+  .newsletter-compact-label { display: inline; }
+  .newsletter-form .newsletter-action { gap: .5rem; padding-inline: 1rem; }
+}
+@media (max-width: 375px) {
+  .newsletter-panel { padding: .875rem .625rem; }
+}

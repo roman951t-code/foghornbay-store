@@ -1,0 +1,38 @@
+{
+  "demo-desk-essentials": [
+    "quay-cube",
+    "marble-track",
+    "span-station",
+    "arch-task",
+    "drift-compact",
+    "pine-time"
+  ],
+  "demo-weekend-bag": [
+    "trail-cell",
+    "dash-weave",
+    "willow-fm",
+    "snow-page",
+    "luna-round",
+    "sprout-tab"
+  ],
+  "demo-creator-bench": [
+    "trail-tripod",
+    "sun-tile",
+    "silver-slot",
+    "twin-stream",
+    "pocket-vault"
+  ],
+  "demo-listening-corner": [
+    "hush-fold",
+    "tide-fins",
+    "marina-fm",
+    "port-ribbon",
+    "dot-ceramic"
+  ],
+  "demo-game-night": [
+    "terra-play",
+    "summit-grip",
+    "pico-arcade",
+    "screen-arc"
+  ]
+}

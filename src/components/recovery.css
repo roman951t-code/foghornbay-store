@@ -1,0 +1,18 @@
+.recovery-frame {min-height: 100svh; display: flex; flex-direction: column; background: var(--canvas); color: var(--foreground);}
+.recovery-frame header {display: grid; place-items: center; min-height: 4.5rem;}
+.recovery-center {display: grid; flex: 1; place-items: center; padding: clamp(1rem, 4vw, 3rem);}
+.recovery-panel {
+  display: grid; justify-items: center; gap: .875rem; width: min(100%, 32.5rem); min-width: 0; margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2.5rem); color: var(--catalog-ink); background: var(--catalog-surface);
+  border: 1px solid var(--catalog-line); border-radius: .75rem; text-align: center; overflow-wrap: anywhere;
+}
+.recovery-code {font-size: 2rem; font-weight: 600;}
+.recovery-panel h1 {font-size: clamp(1.25rem, 4vw, 1.5rem); font-weight: 600; line-height: 1.3; text-wrap: balance;}
+.recovery-panel p {color: var(--muted-foreground); font-size: .9375rem; line-height: 1.55; text-wrap: pretty;}
+.recovery-actions {display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; width: 100%; margin-top: .625rem;}
+.recovery-actions .store-button {min-height: 2.75rem; padding-inline: 1.125rem; font-weight: 500;}
+.recovery-actions .store-button:first-child {background: var(--catalog-action);}
+.recovery-actions svg {width: 1.125rem; height: 1.125rem;}
+@media (max-width: 29.99rem) {
+  .recovery-actions .store-button {width: 100%;}
+}
