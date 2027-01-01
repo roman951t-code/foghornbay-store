@@ -72,7 +72,8 @@ it('uses only the configured production origin and allows clean presentation rou
   const meta = publicMetadata('en', '/faq', copy);
   expect(meta).toMatchObject({robots: null, alternates: {
     canonical, languages: {en: canonical, uk: productionOrigin + '/uk/faq'}},
-    openGraph: {url: canonical, locale: 'en_US', images: [productionOrigin + '/brand/foghornbay-mark.png']}});
+    openGraph: {url: canonical, locale: 'en_US', images: [{url: productionOrigin + '/brand/foghornbay-share.png',
+      width: 640, height: 640, type: 'image/png', alt: 'FOGHORNBAY'}]}});
   expect(publicMetadata('en', '/faq', {...copy, alternate: null}).alternates.languages).toEqual({en: canonical});
   expect(publicMetadata('uk', '/', {...copy, hasQuery: true}).robots).toEqual({index: false, follow: true});
   for (const path of ['/catalog', '/future-page', '/constructor', '/terms/extra']) {

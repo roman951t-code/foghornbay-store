@@ -37,18 +37,21 @@ export function VerificationFields({challenge, localEmail, demo = false, profile
   const t = useTranslations('Auth');
   const id = useId();
   const phone = challenge.kind === 'phone';
+  const mailbox = challenge.kind === 'demoMailbox';
+  // The hosted phone demo displays a server-issued value for confirmation only.
+  const fixedCode = demo && phone && !profile && challenge.prefilled;
   const reset = challenge.kind === 'reset';
   return <div className="auth-verification">
     <div>
-      <h3>{t(profile ? 'confirmCode' : demo ? 'demoCodeTitle' : phone ? 'confirmPhoneTitle' : reset ? 'recover' : 'confirmCode')}</h3>
-      <p className="mt-1 wrap-anywhere text-muted-foreground">
-        {challenge.kind === 'demoMailbox' ? t('demoMailbox') : t.rich(demo ? 'demoCodeFor' : reset ? 'resetSent' : 'codeSent', {destination: challenge.destination, strong: text => <strong>{text}</strong>})}
+      <h3>{t(mailbox ? 'demoMailboxTitle' : profile ? 'confirmCode' : demo ? 'demoCodeTitle' : phone ? 'confirmPhoneTitle' : reset ? 'recover' : 'confirmCode')}</h3>
+      <p role={mailbox ? 'status' : undefined} className="mt-1 wrap-anywhere text-muted-foreground">
+        {mailbox ? t('demoMailbox') : t.rich(demo ? 'demoCodeFor' : reset ? 'resetSent' : 'codeSent', {destination: challenge.destination, strong: text => <strong>{text}</strong>})}
       </p>
     </div>
     <div className="auth-info" id={id}>
       <FiInfo size={18} aria-hidden="true" />
       <div>
-        <p className="font-medium">{t(!demo && phone ? 'phoneInstructions' : 'code')}</p>
+        <p className="font-medium">{t(mailbox ? 'mailboxCode' : !demo && phone ? 'phoneInstructions' : 'code')}</p>
         <p>{t(demo ? profile ? 'demoContactHint' : 'demoCodeHint' : 'attemptHint')}</p>
         {!demo && (phone || localEmail) && <p className="text-muted-foreground">
           {t(phone ? (challenge.prefilled ? 'demoPhone' : 'localPhone') : (challenge.prefilled ? 'demoEmail' : 'localEmail'))}
@@ -58,16 +61,19 @@ export function VerificationFields({challenge, localEmail, demo = false, profile
       </div>
     </div>
     <div className="auth-code">
-      <input name="code" aria-label={t('code')} aria-describedby={id} autoComplete={demo ? 'off' : 'one-time-code'} inputMode="numeric"
-        required pattern="[0-9]{6}" value={remaining ? code : ''} readOnly={!remaining}
+      <input name="code" aria-label={t(mailbox ? 'mailboxCode' : 'code')} aria-describedby={id} autoComplete={demo ? 'off' : 'one-time-code'} inputMode="numeric"
+        required={!fixedCode} pattern="[0-9]{6}" value={remaining ? code : ''} readOnly={fixedCode || !remaining}
         onPaste={event => {
+          if (fixedCode) return;
           const digits = event.clipboardData.getData('text').replace(/\D/g, '');
           if (remaining && digits.length === 6) {
             event.preventDefault();
             onCode(digits);
           }
         }}
-        onChange={event => onCode(event.target.value.replace(/\D/g, '').slice(0, 6))} />
+        onChange={event => {
+          if (!fixedCode) onCode(event.target.value.replace(/\D/g, '').slice(0, 6));
+        }} />
     </div>
   </div>;
 }

@@ -47,7 +47,8 @@ async function documentInfo(page: Page, path: string) {
         .map(el => [el.getAttribute('hreflang'), el.getAttribute('href')])),
       share: Object.fromEntries([...doc.querySelectorAll('meta[property^="og:"]')]
         .map(el => [el.getAttribute('property'), el.getAttribute('content')])),
-      card: doc.querySelector('meta[name="twitter:card"]')?.getAttribute('content')
+      card: doc.querySelector('meta[name="twitter:card"]')?.getAttribute('content'),
+      cardImage: doc.querySelector('meta[name="twitter:image"]')?.getAttribute('content')
     };
   }, await response.text());
   return {...data, status: response.status(), header: response.headers()['x-robots-tag'] ?? ''};
@@ -83,8 +84,14 @@ async function checkPages(page: Page, origin: string) {
         assert.equal(info.share['og:title'], info.title, url);
         assert.equal(info.share['og:description'], info.description, url);
         assert.equal(info.share['og:locale'], locale === 'uk' ? 'uk_UA' : 'en_US', url);
-        const image = path === '/p/deskbeam' ? '/demo-catalog/deskbeam.jpg' : '/brand/foghornbay-mark.png';
+        const image = path === '/p/deskbeam' ? '/demo-catalog/deskbeam.jpg' : '/brand/foghornbay-share.png';
         assert.equal(info.share['og:image'], origin + image, url);
+        assert.equal(info.cardImage, origin + image, url);
+        if (path !== '/p/deskbeam') {
+          assert.equal(info.share['og:image:width'], '640');
+          assert.equal(info.share['og:image:height'], '640');
+          assert.equal(info.share['og:image:type'], 'image/png');
+        }
         assert.equal(info.card, 'summary', url);
         if (!suffix && paths.includes(path)) {
           assert.doesNotMatch(info.header + ' ' + info.robots, /\bnoindex\b/, url);
@@ -105,7 +112,7 @@ async function checkPages(page: Page, origin: string) {
       assert.match(info.robots, /\bnoindex\b/, path);
     }
   }
-  for (const image of ['/brand/foghornbay-mark.png', '/demo-catalog/deskbeam.jpg']) {
+  for (const image of ['/brand/foghornbay-share.png', '/demo-catalog/deskbeam.jpg']) {
     const file = await page.request.get(image, {maxRedirects: 0});
     assert.equal(file.status(), 200);
     assert.match(file.headers()['content-type'], /^image\//);

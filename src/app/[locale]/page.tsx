@@ -90,12 +90,12 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       <HomePromotions>{promotions.map((promo, i) => {
         const target = promo.action.collectionSlug;
         const photo = promo.image ?? defaultImage;
-        const image = photo && <StoreImage src={photo} alt="" fill preload={i === 0} className="-z-2 object-cover"
+        const image = photo && <StoreImage src={photo} alt="" draggable={false} fill preload={i === 0} className="-z-2 object-cover"
           sizes="(min-width: 1440px) 400px, (min-width: 1100px) min(50vw - 160px, 600px), (min-width: 768px) calc(100vw - 326px), (min-width: 690px) 50vw, calc(100vw - 3rem)" />;
         return <article key={promo.slug} className="home-promo" data-promo={promo.slug}>
           {i < 3 ? image : <LaterPromotionPhoto>{image}</LaterPromotionPhoto>}
           <div className="home-promo-copy"><h2>{promo.title}</h2>{promo.description && <p>{promo.description}</p>}
-            <Link href={target ? {pathname: '/catalog', query: {collection: target}} : '/catalog'}>
+            <Link draggable={false} href={target ? {pathname: '/catalog', query: {collection: target}} : '/catalog'}>
               <ButtonIcon action={target ? 'next' : 'catalog'} />{target ? promo.action.label : t('browse')}</Link>
           </div>
         </article>;

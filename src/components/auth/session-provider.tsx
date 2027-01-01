@@ -1,11 +1,12 @@
 'use client';
 
-import {createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode} from 'react';
+import {createContext, useCallback, useContext, useEffect, useEffectEvent, useRef, useState, type ReactNode} from 'react';
 import {useLocale} from 'next-intl';
 import {useRouter} from '@/i18n/navigation';
 import {readDocumentSession} from '@/app/actions/store-auth';
 import {discardOtherReorders} from '@/lib/reorder-attempt';
 import {discardOtherCheckout} from '@/lib/checkout-session';
+import {canSkipSessionCheck} from '@/lib/session-return';
 import {authRequest, sessionFromResponse, type AuthFeatures, type StoreSession} from '@/lib/auth';
 
 type SessionContextValue = {
@@ -27,12 +28,13 @@ export function SessionProvider({initialSession, features, children}: {
   const [previous, setPrevious] = useState(initialSession);
   const [checking, setChecking] = useState(!initialSession);
   const pending = useRef<Promise<StoreSession> | null>(null);
+  const checkedAt = useRef<number | null>(null);
   const channel = useRef<BroadcastChannel | null>(null);
   if (initialSession !== previous) { setPrevious(initialSession); setSession(initialSession ?? unresolved); }
 
-  const refresh = useCallback(async (changed = false) => {
-    // Mutations wait for any older read before obtaining an authoritative result.
-    if (pending.current) {
+  const refresh = useCallback(async (changed: boolean | 'external' = false) => {
+    // Changes in this tab or another must not reuse a read started before the change.
+    while (pending.current) {
       if (!changed) return pending.current;
       await pending.current;
     }
@@ -48,6 +50,7 @@ export function SessionProvider({initialSession, features, children}: {
         }
       }
       catch { next = {status: 'unavailable'}; }
+      checkedAt.current = next.status === 'unavailable' ? null : Date.now();
       setSession(next);
       setChecking(false);
       pending.current = null;
@@ -55,13 +58,22 @@ export function SessionProvider({initialSession, features, children}: {
     })();
     pending.current = request;
     const next = await request;
-    if (changed) { channel.current?.postMessage('changed'); router.refresh(); }
+    if (changed === true) channel.current?.postMessage('changed');
+    if (changed) router.refresh();
     return next;
   }, [locale, router, features]);
 
+  const checkOnReturn = useEffectEvent(() => {
+    if (document.visibilityState !== 'visible') return;
+    // Without cross-tab notifications a sign-out could otherwise go unnoticed.
+    if (channel.current && canSkipSessionCheck(session, checkedAt.current, Date.now(), window.location.pathname)) return;
+    void refresh();
+  });
+
   useEffect(() => {
     if (!initialSession) void refresh();
-    const onFocus = () => { if (document.visibilityState === 'visible') void refresh(); };
+    else if (initialSession.status !== 'unavailable') checkedAt.current ??= Date.now();
+    const onFocus = () => checkOnReturn();
     const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) void refresh(); };
     window.addEventListener('focus', onFocus);
     document.addEventListener('visibilitychange', onFocus);
@@ -69,7 +81,7 @@ export function SessionProvider({initialSession, features, children}: {
     if ('BroadcastChannel' in window) {
       const updates = new BroadcastChannel('foghorn-session');
       channel.current = updates;
-      updates.onmessage = () => { void refresh(); router.refresh(); };
+      updates.onmessage = () => { void refresh('external'); };
     }
     return () => {
       window.removeEventListener('focus', onFocus);

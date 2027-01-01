@@ -69,13 +69,16 @@ async function checkPromotions(page: Page, prefix: string, theme: string, artifa
   const promo = page.locator('.home-promotions');
   const links = await promo.locator('.home-promo a').evaluateAll(items => items.map(item => item.getAttribute('href')));
   assert.deepEqual(links, promotions.map(p => prefix + '/catalog?collection=' + p.collection));
+  assert.ok(await promo.evaluate(el => getComputedStyle(el).userSelect === 'none' &&
+    [...el.querySelectorAll<HTMLImageElement | HTMLAnchorElement>('.home-promo img, .home-promo a')]
+      .every(node => !node.draggable)), 'Swiping a promotion must not select text or drag links and photos');
   for (const width of [320, 689, 690, 691, 767, 768, 769, 1099, 1100, 1101, 1439, 1440, 1441, 1564, 1920]) {
     await page.setViewportSize({width, height: 900});
     await checkTypography(page);
     const expected = width >= 1440 ? 3 : width >= 1100 || (width >= 690 && width < 768) ? 2 : 1;
     const layout = await promo.evaluate(el => {
       const viewport = el.querySelector('.carousel-viewport')!.getBoundingClientRect();
-      const gap = parseFloat(getComputedStyle(el.querySelector('.carousel-track')!).columnGap);
+      const gap = parseFloat(getComputedStyle(el.querySelector('.home-promo-slide')!).paddingInlineStart);
       const cards = [...el.querySelectorAll<HTMLElement>('.home-promo')];
       const columns = (viewport.width + gap) / (cards[0].getBoundingClientRect().width + gap);
       const fits = cards.every(card => {
@@ -88,13 +91,25 @@ async function checkPromotions(page: Page, prefix: string, theme: string, artifa
     assert.ok(layout.fits && Math.abs(layout.columns - expected) < .01, width + ' ' + JSON.stringify(layout));
   }
   const viewport = promo.locator('.carousel-viewport');
-  await promo.locator('.home-promo-controls [aria-live]').filter({hasText: '1 / 3'}).waitFor();
+  const position = promo.locator('.home-promo-controls [aria-live]');
+  const first = position.filter({hasText: '1 / ' + links.length});
+  const last = position.filter({hasText: links.length + ' / ' + links.length});
+  await first.waitFor();
   if (prefix) await capture(page.locator('.home-catalog'), join(artifacts, 'home-promos-' + theme + '.png'));
   await viewport.press('End');
-  await promo.locator('.home-promo-controls [aria-live]').filter({hasText: /^3\D/}).waitFor();
+  await last.waitFor();
   await promo.locator('.home-promo').last().locator('img').evaluate((image: HTMLImageElement) => image.decode());
   await viewport.press('Home');
-  await promo.locator('.home-promo-controls [aria-live]').filter({hasText: /^1\D/}).waitFor();
+  await first.waitFor();
+  await viewport.press('ArrowLeft');
+  await last.waitFor();
+  const seam = await promo.evaluate(root => {
+    const cards = root.querySelectorAll('.home-promo');
+    return cards[0].getBoundingClientRect().left - cards[cards.length - 1].getBoundingClientRect().right;
+  });
+  assert.ok(Math.abs(seam - 10) < 1, 'Keep a full card gap across the loop');
+  await viewport.press('ArrowRight');
+  await first.waitFor();
 }
 
 async function checkBackToTop(page: Page, label: string, theme: string, artifacts: string, keyboard: boolean) {

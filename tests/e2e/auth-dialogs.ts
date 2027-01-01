@@ -5,6 +5,7 @@ import {createHash, randomBytes, randomInt} from 'node:crypto';
 import {readFile, rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import type {Locator, Page} from 'playwright-core';
+import {resendDelaySeconds} from '../../src/lib/auth';
 import en from '../../messages/en.json';
 import uk from '../../messages/uk.json';
 
@@ -218,6 +219,7 @@ export async function compareDialogs(page: Page, artifacts: string) {
 }
 
 async function checkHostedDialog(page: Page, artifacts: string) {
+  await page.clock.install();
   // Static pages ask for the server's public auth flags after hydration. Only substitute
   // those flags on this guest page. The integration suite exercises the actual hosted handler.
   await page.route(/\/terms(?:\?|$)/, async route => {
@@ -229,7 +231,7 @@ async function checkHostedDialog(page: Page, artifacts: string) {
   });
   await page.route('**/api/auth/sign-in/social', route => route.fulfill({status: 503, json: {}}));
   await page.route('**/api/auth/demo/request-code', route => route.fulfill({json: {demoCode: '012345'}}));
-  await page.route('**/api/auth/demo/confirm-code', route => route.fulfill({status: 400, json: {code: 'INVALID_OTP'}}));
+  await page.route('**/api/auth/demo/confirm-code', route => route.fulfill({json: {requiresEmail: true}}));
   await page.route('**/api/auth/email-otp/send-verification-otp',
     route => route.fulfill({json: {success: true, devOtp: '012345'}}));
   const dialog = page.locator('.auth-dialog');
@@ -274,10 +276,34 @@ async function checkHostedDialog(page: Page, artifacts: string) {
       await dialog.screenshot({path: join(artifacts, 'hosted-code-' + label + '.png')});
       await page.setViewportSize({width: 320, height: 568});
       await checkFullCode(code);
-      const confirm = page.waitForRequest('**/api/auth/demo/confirm-code');
+      assert.equal(await code.isEditable(), false);
+      await code.press('Backspace');
+      assert.equal(await code.inputValue(), '012345');
+      for (const [reason, message, replacement] of [
+        ['INVALID_OTP', t.errors.invalidDemoCode, '654321'],
+        ['OTP_EXPIRED', t.errors.expired, '123456']
+      ]) {
+        const current = await code.inputValue();
+        await page.route('**/api/auth/demo/confirm-code', route =>
+          route.fulfill({status: 400, json: {code: reason}}), {times: 1});
+        const confirm = page.waitForRequest('**/api/auth/demo/confirm-code');
+        await action(t.confirmDemoCode).tap();
+        assert.equal((await confirm).postDataJSON().code, current);
+        await dialog.getByText(message, {exact: true}).waitFor();
+        assert.equal(await code.count(), 0);
+        assert.equal(await dialog.getByText(t.demoCodeHint).count(), 0);
+        await page.clock.fastForward((resendDelaySeconds + 1) * 1000);
+        await page.route('**/api/auth/demo/request-code', route =>
+          route.fulfill({json: {demoCode: replacement}}), {times: 1});
+        await action(t.newDemoCode).tap();
+        await code.waitFor();
+        assert.equal(await code.inputValue(), replacement);
+      }
       await action(t.confirmDemoCode).tap();
-      assert.equal((await confirm).postDataJSON().code, '012345');
-      await dialog.getByText(t.errors.invalidCode).waitFor();
+      await dialog.getByRole('heading', {name: t.demoMailboxTitle}).waitFor();
+      const mailbox = dialog.getByRole('textbox', {name: t.mailboxCode, exact: true});
+      assert.equal(await mailbox.inputValue(), '');
+      assert.ok(await mailbox.isEditable());
       await page.keyboard.press('Escape');
       await dialog.waitFor({state: 'hidden'});
       await page.setViewportSize({width: 1440, height: 900});

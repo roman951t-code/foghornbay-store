@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 import type {Client} from 'pg';
-import type {APIRequestContext, Page} from 'playwright-core';
+import type {APIRequestContext, Page, Request} from 'playwright-core';
 import en from '../../messages/en.json';
 import {articles} from '../../scripts/verification/artifact.mjs';
 
@@ -74,6 +74,42 @@ async function documents(request: APIRequestContext, owner: number) {
   }
 }
 
+async function checkSessionReturns(tab: Page, seconds: number) {
+  const endpoint = '**/api/auth/get-session';
+  let reads = 0;
+  const count = (request: Request) => {
+    if (new URL(request.url()).pathname === '/api/auth/get-session') reads++;
+  };
+  await tab.goto('/catalog', {waitUntil: 'networkidle'});
+  tab.on('request', count);
+  try {
+    // Shift only this document's clock. Keep the auth server and expiry timers on real time.
+    const start = await tab.evaluate(() => Date.now());
+    const focus = (elapsed: number) => tab.evaluate(time => {
+      Date.now = () => time;
+      document.dispatchEvent(new Event('visibilitychange'));
+      window.dispatchEvent(new Event('focus'));
+    }, start + elapsed * 1000);
+    await focus(0);
+    await focus(seconds - 10);
+    assert.equal(reads, 0);
+    const [due] = await Promise.all([tab.waitForResponse(endpoint), focus(seconds)]);
+    assert.equal(due.status(), 200);
+    await due.finished();
+    await tab.waitForLoadState('networkidle');
+    await focus(seconds + 1);
+    assert.equal(reads, 1);
+    const [restored] = await Promise.all([tab.waitForResponse(endpoint), tab.evaluate(() => {
+      window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}));
+    })]);
+    assert.equal(restored.status(), 200);
+    assert.equal(reads, 2);
+  } finally {
+    tab.off('request', count);
+    await tab.goto('about:blank');
+  }
+}
+
 export async function checkPrivateViews([first, second, guest]: Page[], sql: Client, nonce: string,
   signIn: SignIn, signOut: (page: Page) => Promise<void>) {
   let violations = 0;
@@ -107,7 +143,9 @@ export async function checkPrivateViews([first, second, guest]: Page[], sql: Cli
     assert.ok(markers.every(marker => !data.includes(marker)));
   }
 
-  console.log('PASSED private and shared document matrix');
+  await checkSessionReturns(guest, 300);
+  await checkSessionReturns(first, 60);
+  console.log('PASSED private and shared document matrix and session returns');
   const firstRead = await first.goto('/cabinet');
   const secondRead = await first.reload();
   const policy = secondRead!.headers()['content-security-policy'];

@@ -8,6 +8,8 @@ The [home query](../src/server/content/public-content.ts) reads one exchange rat
 
 ## Navigation requests
 
+When a shopper returns to a public catalog tab, the [session provider](../src/components/auth/session-provider.tsx) can skip a repeat check for five minutes for guests or one minute for signed-in shoppers. The window starts at the last successful check. This requires cross-tab notifications. Sign-in, sign-out, expiry and restoring a page from browser history trigger fresh checks. The server still authorizes each private request.
+
 [Localized links](../src/i18n/navigation.ts) default to loading destinations on navigation. This keeps a visible menu from fetching every linked page. A cold click can take longer. The [catalog browser test](../tests/e2e/hosted-catalog.ts) checks for speculative route requests.
 
 ## Follow the first image

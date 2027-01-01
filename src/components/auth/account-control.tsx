@@ -20,7 +20,7 @@ import {AuthOptions} from './auth-options';
 import {useStoreSession} from './session-provider';
 import './auth.css';
 
-type ErrorKey = ReturnType<typeof authErrorKey> | 'mismatch' | 'name' | 'google' | 'googleCancelled' | 'signOutFailed';
+type ErrorKey = ReturnType<typeof authErrorKey> | 'mismatch' | 'name' | 'google' | 'googleCancelled' | 'signOutFailed' | 'invalidDemoCode';
 
 // The header already has a separate wishlist shortcut.
 const dialogDestinations = accountDestinations.filter(({id}) => id !== 'wishlist');
@@ -131,8 +131,12 @@ export function AccountControl({inMenu = false, checkout = false}: {inMenu?: boo
         else setBlockedUntil(time + failure.retryAfter * 1000);
       }
       if (dismissedDuringRequest.current) return;
-      if (key === 'expired' || key === 'attempts') setChallenge(current => current && {...current, expiresAt: 0, exhausted: key === 'attempts'});
-      showError(key);
+      // A rejected prefilled code cannot be corrected by the shopper.
+      const invalidDemo = key === 'invalidCode' && hosted && challenge?.kind === 'phone' && challenge.prefilled;
+      if (invalidDemo || key === 'expired' || key === 'attempts') {
+        setChallenge(current => current && {...current, expiresAt: 0, exhausted: key === 'attempts'});
+      }
+      showError(invalidDemo ? 'invalidDemoCode' : key);
       if (key === 'network' || key === 'unavailable' || key === 'signOutFailed') toast('error', t('errors.' + key), 'inline');
     } finally { running.current = false; setBusy(false); }
   }
@@ -209,6 +213,7 @@ export function AccountControl({inMenu = false, checkout = false}: {inMenu?: boo
   }
 
   const demoPhone = hosted && isPhone && challenge?.kind !== 'demoMailbox';
+  const endedDemo = demoPhone && challenge?.kind === 'phone' && !remaining;
   const label = checking ? 'checking' : authenticated ? 'account' : unavailable ? 'sessionUnavailable' : 'signin';
   const title = session.status !== 'guest' || checking ? t(label) : t(registration ? 'register' : 'signin');
   const passwordFields = <>
@@ -286,7 +291,8 @@ export function AccountControl({inMenu = false, checkout = false}: {inMenu?: boo
             <p className="sr-only">{t('intro')}</p>
             {demoPhone && !challenge && <p className="auth-notice">{t('demoDetails')}</p>}
             {notice === 'resetDone' && <p role="status" className="auth-notice">{t('resetDone')}</p>}
-            <form ref={formRef} onSubmit={submit} key={challenge?.kind ?? mode}>
+            {endedDemo && !error && <p role="status" className="auth-notice">{t(challenge.exhausted ? 'errors.attempts' : 'errors.expired')}</p>}
+            {!endedDemo && <form ref={formRef} onSubmit={submit} key={challenge?.kind ?? mode}>
               <fieldset disabled={busy}>
                 <legend className="sr-only">{t(demoPhone ? submitLabel : challenge ? 'confirmCode' : mode)}</legend>
                 <div className="auth-fields">
@@ -318,13 +324,13 @@ export function AccountControl({inMenu = false, checkout = false}: {inMenu?: boo
                   <input type="checkbox" name="consent" required checked={accepted} onChange={e => setAccepted(e.target.checked)} />
                 </label>}
               </fieldset>
-            </form>
+            </form>}
             {feedback}
             {(waiting || challenge && resendWait > 0) && <p role="timer" aria-live="off" className="auth-countdown">
               {t(demoPhone ? 'newDemoCodeAfter' : 'resendAfter')} <span>{countdown(resendWait)}</span>
             </p>}
             {challenge ? <>
-              {!resendWait && <Button icon="retry" variant="outline" disabled={busy}
+              {!resendWait && <Button icon="retry" variant={endedDemo ? 'default' : 'outline'} disabled={busy}
                 onClick={() => void run(() => sendCode(challenge.kind, challenge.destination, challenge.name), 'resend')}>{t(demoPhone ? 'newDemoCode' : 'resend')}</Button>}
               <Button icon={mode === 'phone' ? 'back' : 'edit'} variant="outline" disabled={busy} onClick={() => changeMode(mode)}>
                 {t(mode === 'phone' ? 'back' : 'changeDetails')}

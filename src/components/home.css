@@ -1,5 +1,11 @@
 .home-promotions, .home-promotions .carousel-viewport, .home-promotions .carousel-track {height: 100%;}
-.home-promotions .carousel-track {gap: .625rem;}
+.home-promotions {-webkit-user-select: none; user-select: none;}
+/* Keep the same gap between the last and first cards as between any other pair. */
+.home-promotions .carousel-track {--promo-gap: .625rem; margin-inline-start: calc(-1 * var(--promo-gap));}
+.home-promo-slide {display: flex; flex: 0 0 100%; min-width: 0; padding-inline-start: var(--promo-gap);}
+.home-promotions .carousel-viewport[tabindex] {cursor: grab;}
+.home-promotions .carousel-viewport[tabindex]:active {cursor: grabbing;}
+.home-promo img {pointer-events: none;}
 .home-promo {position: relative; isolation: isolate; display: flex; flex: 0 0 100%; min-width: 0; align-items: end; overflow: hidden; min-height: clamp(20rem, 65vh, 35.75rem); padding: clamp(.85rem, 2vw, 1.5rem); border: 1px solid var(--border); border-radius: .5rem; background: var(--muted);}
 .home-promo-copy {width: fit-content; max-width: min(100%, 24rem); padding: clamp(.875rem, 1.6vw, 1.25rem); border: 1px solid rgb(255 255 255 / 20%); border-radius: .5rem; background: rgb(18 18 18 / 82%); color: white; overflow-wrap: anywhere;}
 .home-promo-copy h2 {font-size: clamp(1rem, .75rem + 1.05vw, 1.25rem); font-weight: 600;}
@@ -11,11 +17,10 @@
 .home-promo-controls button:hover {background: rgb(255 255 255 / 16%);}
 .home-promo-controls svg {width: 1.15rem;}
 @media (min-width: 690px) and (max-width: 767.98px), (min-width: 1100px) {
-  .home-promo {flex-basis: calc((100% - .625rem) / 2);}
+  .home-promo-slide:not(:only-child) {flex-basis: 50%;}
 }
-.home-promo:only-child {flex-basis: 100%;}
 @media (min-width: 1440px) {
-  .home-promotions .carousel-track:has(> :nth-child(3)) > .home-promo {flex-basis: calc((100% - 1.25rem) / 3);}
+  .home-promotions .carousel-track:has(> :nth-child(3)) > .home-promo-slide {flex-basis: calc(100% / 3);}
 }
 
 .home-activity {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: 1rem; margin-top: var(--store-section-space);}

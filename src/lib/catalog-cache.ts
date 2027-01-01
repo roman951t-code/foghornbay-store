@@ -70,10 +70,16 @@ export function clearCatalogCache() {
   suggestions.clear();
 }
 
-// Only these screens carry live offers in their server-rendered payload. Personal
-// wishlists, cart and checkout own their own reads. Never replace a checkout draft.
+const withoutLocale = (pathname: string) => pathname.replace(/^\/(?:uk|en)(?=\/|$)/, '') || '/';
+
+export function isPublicCatalogPath(pathname: string) {
+  const path = withoutLocale(pathname);
+  return path === '/' || path === '/catalog' || path.startsWith('/p/') || path.startsWith('/c/');
+}
+
+// Personal wishlists, cart and checkout own their own reads. Never replace a checkout draft.
 export function hasServerOffers({pathname, search}: Pick<Location, 'pathname' | 'search'>) {
-  const path = pathname.replace(/^\/(?:uk|en)(?=\/|$)/, '') || '/';
-  return path === '/' || path === '/catalog' || path.startsWith('/p/') || path.startsWith('/c/') ||
-    path === '/cabinet/reviewed' || (path === '/wishlist' && new URLSearchParams(search).has('shared'));
+  if (isPublicCatalogPath(pathname)) return true;
+  const path = withoutLocale(pathname);
+  return path === '/cabinet/reviewed' || (path === '/wishlist' && new URLSearchParams(search).has('shared'));
 }

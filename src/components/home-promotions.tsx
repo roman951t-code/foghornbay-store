@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useId, useRef, useState, type ReactNode} from 'react';
+import {Children, useEffect, useId, useRef, useState, type ReactNode} from 'react';
 import {ChevronLeft, ChevronRight, Pause, Play} from 'lucide-react';
 import {useTranslations} from 'next-intl';
 import {useStoreCarousel} from './catalog/use-store-carousel';
@@ -29,7 +29,7 @@ export function LaterPromotionPhoto({children}: {children: ReactNode}) {
 export function HomePromotions({children}: {children: ReactNode[]}) {
   const t = useTranslations('Home');
   const card = useTranslations('ProductCard');
-  const {viewport, count, selected, step, onKey} = useStoreCarousel();
+  const {viewport, count, selected, step, onKey} = useStoreCarousel({loop: true});
   const [paused, rememberPause] = useAnimationPause('promotions');
   const [stopped, setStopped] = useState(() => typeof window === 'undefined' ||
     window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -76,7 +76,9 @@ export function HomePromotions({children}: {children: ReactNode[]}) {
       <span className="sr-only" aria-live={playing ? 'off' : 'polite'}>{card('position', {current: selected + 1, count})}</span>
     </div>}
     <div id={viewportId} ref={viewport} className="carousel-viewport" tabIndex={count > 1 ? 0 : undefined}>
-      <div className="carousel-track">{children}</div>
+      <div className="carousel-track">
+        {Children.map(children, child => <div className="home-promo-slide">{child}</div>)}
+      </div>
     </div>
   </section>;
 }

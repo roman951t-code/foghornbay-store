@@ -859,7 +859,7 @@ a.text-store-link {font-size: var(--store-link-size);}
   border-radius: 0 0 .75rem .75rem;
   background: var(--card-surface);
   box-shadow: 0 10px 16px -12px var(--card-spec-name);
-  font-size: .875rem;
+  font-size: var(--text-sm);
   line-height: 1.4;
   overflow-wrap: anywhere;
   visibility: hidden;
